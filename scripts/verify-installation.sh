@@ -3,7 +3,7 @@
 set -u
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=lib/gateway.sh
+# shellcheck source=./scripts/lib/gateway.sh
 . "$script_dir/lib/gateway.sh"
 
 pass=0
@@ -38,7 +38,7 @@ fi
 if [[ -n "${ANTHROPIC_BASE_URL-}" ]]; then report PASS 'ANTHROPIC_BASE_URL is SET'; else report WARN 'ANTHROPIC_BASE_URL is UNSET'; fi
 if [[ -n "${ANTHROPIC_AUTH_TOKEN-}" ]]; then report PASS 'ANTHROPIC_AUTH_TOKEN is SET'; else report WARN 'ANTHROPIC_AUTH_TOKEN is UNSET'; fi
 
-gateway_run_checks verify
+gateway_run_checks
 pass=$((pass + GATEWAY_PASS))
 warn=$((warn + GATEWAY_WARN))
 fail=$((fail + GATEWAY_FAIL))
