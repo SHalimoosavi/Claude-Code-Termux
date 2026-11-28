@@ -3,7 +3,7 @@
 set -u
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-# shellcheck source=lib/gateway.sh
+# shellcheck source=./scripts/lib/gateway.sh
 . "$root/scripts/lib/gateway.sh"
 
 command -v python3 >/dev/null 2>&1 || { printf 'FAIL: python3 is required for mock-server tests\n'; exit 1; }
@@ -164,7 +164,7 @@ assert_catalogue() {
   output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
-    printf 'PASS: %s (exit=0)\n' "$name"; tests_passed=$((tests_passed + 1))
+    printf 'PASS: %s (exit=%s)\n' "$name" "$rc"; tests_passed=$((tests_passed + 1))
   else
     printf 'FAIL: %s (exit=%s)\n%s\n' "$name" "$rc" "$output"; tests_failed=$((tests_failed + 1))
   fi
@@ -184,6 +184,19 @@ for url in 'http://127.0.0.1@evil.com' 'http://localhost.evil.com' 'https://exam
   if ! gateway_is_loopback_url "$url"; then printf 'PASS: rejected %s\n' "$url"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: accepted unsafe %s\n' "$url"; tests_failed=$((tests_failed + 1)); fi
 done
 
+printf '\nPrivate auth header check:\n'
+gateway_install_traps
+if gateway_prepare_auth "$sentinel"; then
+  header_mode=$(stat -c '%a' "$GATEWAY_HEADER_FILE")
+  if [[ "$header_mode" == '600' ]] && grep -Fq 'Authorization: Bearer ' "$GATEWAY_HEADER_FILE"; then
+    printf 'PASS: Authorization Bearer header has mode 600\n'; tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: auth header mode or format\n'; tests_failed=$((tests_failed + 1))
+  fi
+else
+  printf 'FAIL: could not create auth header\n'; tests_failed=$((tests_failed + 1))
+fi
+
 printf '\nEnvironment detection with env -i:\n'
 expected='Linux/other'
 if [[ -r /etc/os-release ]] && grep -qi '^ID=kali$' /etc/os-release; then expected='Kali Linux'; fi
@@ -194,6 +207,21 @@ else
   env_output=$(env -i PATH="$PATH" HOME="$HOME" bash "$root/scripts/preflight.sh")
   if grep -Fq 'Environment:' <<< "$env_output"; then printf 'PASS: env -i detection runs with PREFIX unset (host is not Kali)\n'; tests_passed=$((tests_passed + 1)); else printf 'FAIL: env -i detection\n'; tests_failed=$((tests_failed + 1)); fi
 fi
+
+for script in preflight.sh verify-installation.sh diagnose.sh; do
+  clean_output=$(env -i PATH="$PATH" HOME="$HOME" bash "$root/scripts/$script" 2>&1)
+  if [[ "$expected" == 'Kali Linux' ]]; then
+    if grep -Fq 'Kali Linux' <<< "$clean_output"; then
+      printf 'PASS: %s detects Kali from /etc/os-release with PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
+    else
+      printf 'FAIL: %s did not detect Kali with env -i\n' "$script"; tests_failed=$((tests_failed + 1))
+    fi
+  elif [[ -n "$clean_output" ]]; then
+    printf 'PASS: %s runs with env -i and PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: %s env -i output empty\n' "$script"; tests_failed=$((tests_failed + 1))
+  fi
+done
 
 printf '\nSecret sentinel checks across all three scripts:\n'
 for script in preflight.sh verify-installation.sh diagnose.sh; do
