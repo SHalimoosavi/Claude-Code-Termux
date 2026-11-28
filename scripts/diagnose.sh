@@ -3,7 +3,7 @@
 set -u
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=lib/gateway.sh
+# shellcheck source=./scripts/lib/gateway.sh
 . "$script_dir/lib/gateway.sh"
 
 say() { printf '%s\n' "$*"; }
@@ -56,8 +56,8 @@ fi
 
 say ''
 say 'Gateway diagnostic:'
-gateway_run_checks diagnose
-printf 'Gateway summary: %d PASS, %d WARN, %d FAIL\\n' "$GATEWAY_PASS" "$GATEWAY_WARN" "$GATEWAY_FAIL"
+gateway_run_checks
+printf 'Gateway summary: %d PASS, %d WARN, %d FAIL\n' "$GATEWAY_PASS" "$GATEWAY_WARN" "$GATEWAY_FAIL"
 
 say ''
 say 'No listener scan was attempted. ss/netlink permissions are not required.'
