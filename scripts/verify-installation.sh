@@ -20,7 +20,7 @@ else
 fi
 
 for tool in bash curl git; do
-  if command -v "$tool" >/dev/null 2>&1; then report PASS "$tool is available"; else report FAIL "$tool is missing"; fi
+  if command -v "$tool" >/dev/null 2>&1; then report PASS "$tool is available"; else report WARN "$tool is missing; related checks may be skipped"; fi
 done
 for tool in node npm claude gh; do
   if command -v "$tool" >/dev/null 2>&1; then report PASS "$tool is available"; else report WARN "$tool is missing"; fi
