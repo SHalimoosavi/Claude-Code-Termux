@@ -1,1 +1,1 @@
-# Calude-Code-Termux
+# Claude-Code-Termux
