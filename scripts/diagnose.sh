@@ -57,7 +57,9 @@ fi
 say ''
 say 'Gateway diagnostic:'
 gateway_run_checks diagnose
+printf 'Gateway summary: %d PASS, %d WARN, %d FAIL\\n' "$GATEWAY_PASS" "$GATEWAY_WARN" "$GATEWAY_FAIL"
 
 say ''
 say 'No listener scan was attempted. ss/netlink permissions are not required.'
 say 'Diagnostic complete. Review output before sharing; paths and environment details may be identifying.'
+gateway_exit_code
