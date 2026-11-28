@@ -153,7 +153,7 @@ fi
 assert_catalogue() {
   local name="$1" scenario="$2" expected="$3"
   local output rc
-  output=$(env ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" -u ANTHROPIC_MODEL bash "$root/scripts/verify-installation.sh" 2>&1)
+  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq 0 ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=0)\n' "$name"; tests_passed=$((tests_passed + 1))
