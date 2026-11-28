@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Read-only diagnostic summary; never prints credential values.
+# Read-only diagnostic summary; never prints credential values or Git identity data.
 set -u
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/gateway.sh
+. "$script_dir/lib/gateway.sh"
 
 say() { printf '%s\n' "$*"; }
 version_or_missing() {
-  local tool="$1" flag="$2"
+  local label="$1" tool="$2" flag="$3" output
   if command -v "$tool" >/dev/null 2>&1; then
-    "$tool" "$flag" 2>/dev/null | head -n 1
+    output=$("$tool" "$flag" 2>/dev/null | head -n 1)
+    printf '%s version: %s\n' "$label" "${output:-unknown}"
   else
-    printf '%s: not installed\n' "$tool"
+    printf '%s version: not installed\n' "$label"
   fi
 }
 
@@ -23,20 +28,20 @@ fi
 say 'Claude Code Termux — diagnostic report'
 printf 'Environment: %s\n' "$environment"
 printf 'Architecture: %s\n' "$(uname -m 2>/dev/null || printf 'unknown')"
-printf 'Kernel: %s\n' "$(uname -r 2>/dev/null || printf 'unknown')"
-printf 'HOME: %s\n' "${HOME:-UNSET}"
+printf 'Kernel version: %s (under proot this is the Android host kernel)\n' "$(uname -r 2>/dev/null || printf 'unknown')"
+printf 'HOME path: %s\n' "${HOME:-UNSET}"
 
 say ''
-say 'Versions:'
-printf 'Bash: %s\n' "${BASH_VERSION:-unknown}"
-version_or_missing node --version
-version_or_missing npm --version
-version_or_missing git --version
-version_or_missing claude --version
-version_or_missing gh --version
+say 'Tool versions:'
+printf 'Bash version: %s\n' "${BASH_VERSION:-unknown}"
+version_or_missing Node node --version
+version_or_missing npm npm --version
+version_or_missing Git git --version
+version_or_missing 'Claude Code' claude --version
+version_or_missing 'GitHub CLI' gh --version
 
 say ''
-say 'Environment variables (presence only):'
+say 'Environment variables (presence only; values are never displayed):'
 for name in ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_MODEL; do
   if [[ -n "${!name-}" ]]; then printf '%s: SET\n' "$name"; else printf '%s: UNSET\n' "$name"; fi
 done
@@ -44,41 +49,14 @@ done
 say ''
 say 'GitHub CLI:'
 if command -v gh >/dev/null 2>&1; then
-  if gh auth status >/dev/null 2>&1; then say 'Authentication: active (details suppressed)'; else say 'Authentication: not active or unavailable'; fi
+  if gh auth status >/dev/null 2>&1; then say 'Authentication: active (details suppressed)'; else say 'Authentication: not active or unavailable (details suppressed)'; fi
 else
   say 'Authentication: not checked (gh is unavailable)'
 fi
 
 say ''
 say 'Gateway diagnostic:'
-if ! command -v curl >/dev/null 2>&1; then
-  say 'WARN: curl unavailable; no gateway request made.'
-elif [[ -z "${ANTHROPIC_BASE_URL-}" ]]; then
-  say 'WARN: ANTHROPIC_BASE_URL is UNSET; no gateway request made.'
-elif [[ -z "${ANTHROPIC_AUTH_TOKEN-}" ]]; then
-  say 'WARN: ANTHROPIC_AUTH_TOKEN is UNSET; no authenticated gateway request made.'
-else
-  base_url="${ANTHROPIC_BASE_URL%/}"
-  case "$base_url" in
-    http://localhost|https://localhost|http://127.0.0.1|https://127.0.0.1|http://\[::1\]|https://\[::1\]|http://localhost:*|https://localhost:*|http://127.0.0.1:*|https://127.0.0.1:*|http://\[::1\]:*|https://\[::1\]:*)
-      header_file=''
-      if ! header_file=$(mktemp); then
-        say 'WARN: could not create private temporary header file; no gateway request made.'
-      else
-        (umask 077; printf 'Authorization: Bearer %s\n' "$ANTHROPIC_AUTH_TOKEN" > "$header_file")
-        chmod 600 "$header_file"
-        code=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
-          --request POST "$base_url/v1/messages" --header "@$header_file" \
-          --header 'Content-Type: application/json' \
-          --header 'anthropic-version: 2023-06-01' --data '{}' 2>/dev/null) || code='000'
-        rm -f -- "$header_file"
-        if [[ "$code" == '000' ]]; then say 'WARN: transport failure contacting the Messages API route.';
-        else printf 'Messages API route HTTP status: %s (route probe only; not a model-success test)\n' "$code"; fi
-      fi
-      ;;
-    *) say 'WARN: configured base URL is not loopback; refusing to send credentials to a remote host.' ;;
-  esac
-fi
+gateway_run_checks diagnose
 
 say ''
 say 'No listener scan was attempted. ss/netlink permissions are not required.'
