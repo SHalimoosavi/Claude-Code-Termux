@@ -1,0 +1,86 @@
+# Verification and test expectations
+
+This document describes the read-only checks in `scripts/`. Commands do not install software or change user configuration.
+
+## Gateway checks
+
+The scripts read `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and optionally `ANTHROPIC_MODEL`. Values are never printed. Gateway requests are only sent to loopback URLs accepted by the strict URL validator: `localhost`, `127.0.0.1`, and bracketed IPv6 loopback `[::1]`, optionally with a port and path. Userinfo and lookalike hostnames are rejected. The token is sent in the Claude Code-compatible `Authorization: Bearer` header, with `anthropic-version: 2023-06-01`. Curl uses both `--connect-timeout` and `--max-time`.
+
+The scripts send requests to `/v1/messages` and `/v1/models`. The Messages route is the expected Anthropic Messages API path for compatible clients; however, the exact FreeLLMAPI source/build endpoint contract has not been independently verified in this repository. Treat compatibility with a particular FreeLLMAPI revision as **UNVERIFIED** until its source or docs are pinned and reviewed. The owner's successful Claude Code request and device-run checks are separate empirical evidence for that installed build.
+
+### Messages API status mapping when ANTHROPIC_MODEL is set
+
+| HTTP/response result | Script result | Exit effect |
+|---|---|---|
+| 2xx + valid JSON with `type: "message"` and `content` array | PASS | no failure |
+| 2xx + invalid JSON or wrong response shape | WARN | no failure |
+| 401 or 403 | FAIL — gateway rejected credentials | non-zero |
+| 404 | FAIL — model not found or route unavailable | non-zero |
+| 429 | WARN — reachable, rate-limited | zero unless another check fails |
+| 5xx | FAIL — gateway/provider error | non-zero |
+| Connection refused, DNS/TLS failure, timeout | FAIL — transport failure | non-zero |
+| Other status codes | WARN — model success not established | zero unless another check fails |
+
+A PASS proves that the gateway accepted and answered a request for the selected model with a structurally valid Messages response. It does **not** prove that the model is suitable for coding, instruction following, or any particular workload.
+
+### Route-only probe when ANTHROPIC_MODEL is unset
+
+The route-only probe POSTs an intentionally invalid empty JSON object to `/v1/messages`. It can elicit a route-level response, but **it cannot confirm that the token is valid**. Only a successful 2xx model request can confirm token acceptance and model response.
+
+| HTTP/transport result | Script result | Exit effect |
+|---|---|---|
+| 400 | WARN — route responded; token validity not confirmed | zero |
+| 401 or 403 | FAIL — gateway rejected credentials | non-zero |
+| 5xx | FAIL — gateway/provider error | non-zero |
+| Connection refused, DNS/TLS failure, timeout | FAIL — transport failure | non-zero |
+| 404, 429, other status | WARN — route/model success not established | zero unless another check fails |
+
+A route-only probe never reports PASS.
+
+### Model catalogue: GET /v1/models
+
+The scripts also make an authenticated GET request to `/v1/models`. The following fields are **observed on one FreeLLMAPI build** and are not assumed to be universal gateway fields:
+
+- `available` (boolean)
+- `unavailable_reason` (for example, `no_key`)
+- `execution_status` (for example, `needsKey`)
+
+The script uses `available` and `unavailable_reason` only when present with the expected types. It prints counts and validated model IDs, never credentials or raw response bodies. Missing expected fields, invalid JSON, or an unfamiliar schema degrade to WARN.
+
+| Catalogue result | Script result | Exit effect |
+|---|---|---|
+| HTTP 200, valid data array, at least one `available=true` | PASS — token accepted and available entry exists | no failure |
+| Empty list | WARN — catalogue empty | zero |
+| No entries with `available=true` | WARN — unavailable reason counts shown where present | zero |
+| One or more entries missing boolean `available` | WARN — build-specific field absent | zero |
+| 401 or 403 | FAIL — gateway rejected credentials | non-zero |
+| Connection/DNS/TLS/timeout error | FAIL — catalogue transport failure | non-zero |
+| Other non-200 response | WARN unless 5xx, which is FAIL | as mapped |
+
+When `ANTHROPIC_MODEL` is unset, available IDs are printed as suggestions. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models; select a model appropriate to the intended task.
+
+### Credentials and temporary files
+
+The scripts set `umask 077` before creating temporary files, write the bearer header to a private temporary file, and register cleanup for EXIT, INT, and TERM. The files are removed during normal exit and handled signals. A forced process kill or device crash can bypass shell traps; temporary files are still created with restrictive permissions. No credentials are written to logs or output.
+
+## Environment and version interpretation
+
+Kali detection reads `/etc/os-release`; it does not require `PREFIX`. Termux detection uses Termux-specific environment/path indicators. Tool versions vary between Termux and Kali and are informational, not single-version requirements.
+
+Inside proot, the kernel reported by `uname` is the Android host kernel, not a separate Kali kernel. This is expected and must not be interpreted as a Kali kernel version.
+
+## Local regression tests
+
+Run the local mock HTTP server suite from the repository root:
+
+```bash
+bash scripts/test-gateway.sh
+```
+
+The test suite uses a local loopback server and a fake sentinel token. It covers valid and invalid Messages responses, 401, 403, 404, 429, 500, timeout, connection refusal, model catalogue availability/empty/missing fields, strict loopback URL validation, environment detection with `env -i`, and secret-sentinel output checks. It does not contact a real provider.
+
+CI runs `bash -n` on all shell scripts, the mock regression suite, and ShellCheck with `--severity=style`.
+
+## Owner device validation
+
+The mock suite does not replace device validation. Run the scripts on both Termux and Kali/NetHunter after reviewing the PR. Device behavior remains UNTESTED by maintainers until those runs are independently reproduced. The owner has reported successful runs on Android aarch64, including a 200 model response, but those are owner-provided results for the owner's installed environment.
