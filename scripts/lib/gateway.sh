@@ -51,13 +51,15 @@ gateway_temp_file() {
 gateway_request() {
   local method="$1" endpoint="$2" request_body="$3" timeout="$4"
   GATEWAY_RESPONSE_FILE=$(gateway_temp_file) || return 1
+  local -a body_args=()
+  if [[ -n "$request_body" ]]; then body_args=(--data "$request_body"); fi
   GATEWAY_HTTP_CODE=$(curl --silent --show-error --connect-timeout 3 --max-time "$timeout" \
     --output "$GATEWAY_RESPONSE_FILE" --write-out '%{http_code}' \
     --request "$method" "$endpoint" \
     --header "@$GATEWAY_HEADER_FILE" \
     --header 'Content-Type: application/json' \
     --header 'anthropic-version: 2023-06-01' \
-    ${request_body:+--data "$request_body"} 2>/dev/null) || GATEWAY_HTTP_CODE='000'
+    "${body_args[@]}" 2>/dev/null) || GATEWAY_HTTP_CODE='000'
 }
 
 gateway_prepare_auth() {
@@ -178,7 +180,7 @@ import json, sys
 print(json.dumps({"model": sys.argv[1], "max_tokens": 1, "messages": [{"role": "user", "content": "Reply with OK."}]}))
 PY
 ) || { gateway_report WARN 'Model request skipped: python3 is unavailable to encode the JSON request safely.'; return; }
-  gateway_request POST "$base_url/v1/messages" "$payload" 20
+  gateway_request POST "$base_url/v1/messages" "$payload" "${GATEWAY_MESSAGE_TIMEOUT:-20}"
   case "$GATEWAY_HTTP_CODE" in
     000) gateway_report FAIL 'Messages API request failed: connection refused, DNS, TLS, or timeout error.';;
     401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
