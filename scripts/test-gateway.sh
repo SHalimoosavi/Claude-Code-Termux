@@ -31,6 +31,8 @@ port_file = sys.argv[1]
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
+    def auth_ok(self):
+        return self.headers.get("Authorization") == "Bearer TEST_SENTINEL_DO_NOT_PRINT_9f6c2d" and self.headers.get("anthropic-version") == "2023-06-01"
     def send_json(self, code, value, raw=False):
         body = value if raw else json.dumps(value)
         if isinstance(body, str):
@@ -41,6 +43,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
     def do_GET(self):
+        if not self.auth_ok():
+            self.send_json(401, {"error":"missing or incorrect auth/version headers"})
+            return
         scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
         if self.path.endswith("/v1/models"):
             if scenario == "models-available":
@@ -60,6 +65,9 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_json(404, {"error":"not found"})
     def do_POST(self):
+        if not self.auth_ok():
+            self.send_json(401, {"error":"missing or incorrect auth/version headers"})
+            return
         scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
         length = int(self.headers.get("Content-Length", "0"))
         self.rfile.read(length)
@@ -151,11 +159,11 @@ else
 fi
 
 assert_catalogue() {
-  local name="$1" scenario="$2" expected="$3"
+  local name="$1" scenario="$2" expected="$3" expected_exit="${4:-0}"
   local output rc
   output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
-  if [[ "$rc" -eq 0 ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
+  if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=0)\n' "$name"; tests_passed=$((tests_passed + 1))
   else
     printf 'FAIL: %s (exit=%s)\n%s\n' "$name" "$rc" "$output"; tests_failed=$((tests_failed + 1))
@@ -165,8 +173,8 @@ assert_catalogue '/v1/models available entry' models-available 'PASS  Models cat
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing the available boolean'
-assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).'
-assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).'
+assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
+assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
 printf '\nLoopback URL validation:\n'
 for url in 'http://localhost' 'http://localhost:3001' 'http://127.0.0.1:3001' 'http://[::1]:3001'; do
