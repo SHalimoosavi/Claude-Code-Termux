@@ -118,13 +118,19 @@ if not data:
     print("EMPTY")
     raise SystemExit
 available = 0
-missing = 0
+missing_available = 0
+missing_reason = 0
+missing_execution = 0
 reasons = collections.Counter()
 ids = []
 for item in data:
     if not isinstance(item, dict) or not isinstance(item.get("available"), bool):
-        missing += 1
+        missing_available += 1
         continue
+    if "unavailable_reason" not in item:
+        missing_reason += 1
+    if "execution_status" not in item:
+        missing_execution += 1
     if item["available"]:
         available += 1
         ident = item.get("id")
@@ -136,12 +142,12 @@ for item in data:
             reasons[reason] += 1
         else:
             reasons["unspecified"] += 1
-print(f"COUNTS total={len(data)} available={available} unavailable={len(data)-available} missing_available={missing}")
+print(f"COUNTS total={len(data)} available={available} unavailable={len(data)-available} missing_available={missing_available} missing_unavailable_reason={missing_reason} missing_execution_status={missing_execution}")
 for reason, count in sorted(reasons.items()):
     print(f"REASON {reason}={count}")
 for ident in sorted(set(ids)):
     print(f"MODEL {ident}")
-if missing:
+if missing_available or missing_reason or missing_execution:
     print("SCHEMA_MISSING")
 elif available:
     print("HAS_AVAILABLE")
