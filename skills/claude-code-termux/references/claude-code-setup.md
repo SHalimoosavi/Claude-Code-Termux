@@ -1,6 +1,6 @@
 # Claude Code setup with a third-party gateway
 
-This guide installs the official Claude Code CLI and configures it to use a separately installed FreeLLMAPI gateway. FreeLLMAPI is a third-party gateway, not an Anthropic service. Compatibility with every Claude Code feature is **not guaranteed**.
+This guide installs the official Claude Code CLI in the project's owner-validated Kali proot environment and configures it to use a separately installed FreeLLMAPI gateway. FreeLLMAPI is a third-party gateway, not an Anthropic service. Compatibility with every Claude Code feature is **not guaranteed**.
 
 ## Install Claude Code
 
@@ -34,7 +34,15 @@ claude --version
 
 To persist PATH, add the export line to the startup file for the shell you actually use (for Bash, usually `~/.bashrc`; for Zsh, usually `~/.zshrc`). Open a new shell afterward. Do not assume the installer succeeded if `command -v claude` returns nothing.
 
-**Platform limitation:** Anthropic's published installation matrix does not explicitly list Android Termux or Kali NetHunter proot as supported platforms. The owner's Kali device has Claude Code 2.1.332 at `~/.local/bin/claude`, but that observation is not an official support guarantee. Termux compatibility is **UNVERIFIED**.
+## Termux platform status
+
+**Official requirements checked: 30 November 2026.** Anthropic's [Claude Code setup page](https://code.claude.com/docs/en/setup), in its “System requirements” section, names macOS 13.0+, Windows 10 1809+ or Windows Server 2019+, Ubuntu 20.04+, Debian 10+, and Alpine Linux 3.19+. It specifies 4 GB+ RAM on x64 or ARM64, an internet connection, and Bash, Zsh, PowerShell, or CMD. Android and Termux are not included in that list. The same page's additional-dependencies section says ripgrep is usually included and Git is optional. These are Anthropic's published requirements as read on the date above; check the official page for later changes.
+
+The project's validated Claude Code path is the owner's Kali NetHunter environment under proot: Claude Code 2.1.332 and one successful request through the configured gateway. This is owner-observed evidence for that environment, not an Anthropic support designation or a guarantee of general compatibility.
+
+Native Claude Code in Termux is **UNVERIFIED** and is **not recommended by this project**. The owner has not installed or tested it there. Third-party community installers and patched-binary methods exist, but community reports conflict: some describe successful use while others report install or runtime failures. The project does not endorse these approaches. Some community methods pipe a remotely fetched script directly into a shell; this project will not recommend such a method unless the reader first downloads and reviews the script. No third-party installer or patched-binary command is provided here.
+
+Termux's role in this project is the repository checkout, project scripts, optional FreeLLMAPI gateway, and launcher into Kali under proot. Any direct Claude Code experiment in Termux must be logged separately with actual device details, versions, commands, and output. An owner experiment is not evidence of a project-supported installation. See the upstream [Anthropic Android/Termux compatibility issue](https://github.com/anthropics/claude-code/issues/50270) for the ongoing discussion; it is not an installation recommendation.
 
 ## Configure the gateway
 
@@ -51,8 +59,8 @@ Verify only whether the variables are set; never print their values:
 
 ```bash
 # [KALI LINUX]
-if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\n'; fi
-if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\n'; fi
+if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\\n'; fi
+if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\\n'; fi
 command -v claude
 claude --version
 ```
@@ -64,7 +72,7 @@ Start Claude Code from the repository you intend to work in:
 claude
 ```
 
-**Observed owner test:** Claude Code 2.1.332 returned `FREE LLM API CONNECTION SUCCESSFUL` through the owner's gateway. This confirms that one tested connection path worked; it does not establish broad feature compatibility.
+**Observed owner test:** Claude Code 2.1.332 returned exactly `CLAUDE_GATEWAY_OK` once through the owner's gateway. This confirms one successful request; it does not establish which upstream model answered or prove broad feature compatibility.
 
 ## Limitations and recovery
 
