@@ -47,6 +47,7 @@ Use the same block in Termux and Kali, in the matching environment. It runs in a
 
 ```bash
 bash <<'EOF'
+# [TERMUX]
 set -e
 find scripts -type f -name '*.sh' -exec bash -n {} +
 if command -v shellcheck >/dev/null 2>&1; then
@@ -64,6 +65,7 @@ EOF
 
 ```bash
 bash <<'EOF'
+# [KALI LINUX]
 set -e
 find scripts -type f -name '*.sh' -exec bash -n {} +
 if command -v shellcheck >/dev/null 2>&1; then
@@ -111,7 +113,7 @@ Do not report a check as passing unless you ran it and observed its result. For 
 
 The current `scripts/lint_assets.py` policy is authoritative. Every SVG must:
 
-- Be valid UTF-8 and smaller than 100 KB.
+- Be valid UTF-8 and no larger than 100 KB (102,400 bytes).
 - Contain a `<title>` element.
 - Contain no `<script>`, `<foreignObject>`, or `<image>` elements.
 - Contain no inline `on*` event handlers or CSS `@import`.
