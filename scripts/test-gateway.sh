@@ -76,9 +76,9 @@ class Handler(BaseHTTPRequestHandler):
             elif scenario == "models-field-absent":
                 self.send_json(200, {"data":[{"id":"unknown-model"}]})
             elif scenario == "models-reason-absent":
-                self.send_json(200, {"data":[{"id":"model-a","available":False,"execution_status":"needsKey"}]})
+                self.send_json(200, {"data":[{"id":"model-a","available":True}]})
             elif scenario == "models-execution-absent":
-                self.send_json(200, {"data":[{"id":"model-a","available":False,"unavailable_reason":"no_key"}]})
+                self.send_json(200, {"data":[{"id":"model-a","available":True,"unavailable_reason":None}]})
             elif scenario == "models-unauthorized":
                 self.send_json(401, {"error":"unauthorized"})
             elif scenario == "models-forbidden":
@@ -217,8 +217,8 @@ assert_catalogue '/v1/models realistic 337-entry fixture' models-fixture 'COUNTS
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Some catalogue entries lack a boolean available field'
-assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'WARN  Models catalogue is reachable, but no entries have available=true.'
-assert_catalogue '/v1/models missing execution_status' models-execution-absent 'WARN  Models catalogue is reachable, but no entries have available=true.'
+assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
+assert_catalogue '/v1/models missing execution_status' models-execution-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
