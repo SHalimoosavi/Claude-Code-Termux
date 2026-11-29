@@ -5,43 +5,67 @@ This guide documents the upstream FreeLLMAPI source pinned by the project owner:
 - Repository: [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)
 - Reviewed revision: [6e48fe981ad088f80ae5c6597f8bdf99c234b3f5](https://github.com/tashfeenahmed/freellmapi/tree/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5)
 
-Re-check this exact revision when reproducing the steps. Upstream `main` may differ.
+Use this exact revision when reproducing the steps. Do not install from a moving branch or a different, unreviewed revision.
 
 ## Install and start the local development build
 
-The upstream [Local development section](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L85-L113) specifies Node.js 20+, npm, dependency installation, an encryption key, and `npm run dev`. The pinned root `package.json` declares Node.js `>=20.18.0 <25.0.0` and npm `>=10.0.0`; use that manifest range for this revision rather than interpreting the guide's shorter prerequisite line as an unlimited version range. The monorepo root `dev` script starts the server and dashboard together ([root package.json](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/package.json)).
+The upstream [Local development section](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L85-L113) describes Node.js, npm, dependency installation, encryption setup, and `npm run dev`. The pinned root `package.json` declares this exact engine range:
 
-For an existing checkout:
+```json
+"engines": {
+  "node": ">=20.18.0 <25.0.0",
+  "npm": ">=10.0.0"
+}
+```
+
+That upper bound matters. On the owner's Termux setup, the `nodejs` package provides Node.js 26, which is **outside** this pinned FreeLLMAPI revision's declared range. The owner's tested `nodejs-lts` Node.js 24 line is **inside** the declared range. These are owner-device observations, not a claim that every Termux installation has the same package versions. Check your installed Node.js version against the manifest before installing dependencies. Source: [pinned root package.json](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/package.json).
+
+**Security and revision gate:** do not run FreeLLMAPI as root. Before `npm install`, review the pinned repository's package manifests, lockfile, lifecycle scripts, and dependency install scripts. `npm install` may execute package lifecycle scripts. Stop if the checkout is not at the reviewed commit or if you have not reviewed the install-time code. The upstream repository's own `.gitignore` does not make executing unreviewed code safe.
+
+For an existing checkout, run these steps from its repository root:
+
+1. Confirm the checkout is exactly the reviewed revision and that the process is not running as root.
+2. Review the root and workspace package manifests, lockfile, and install scripts before dependency installation.
+3. Install dependencies.
+4. Initialize the database schema before the first development start.
+5. Start the development server and dashboard.
 
 ```bash
 # [KALI LINUX]
 cd "$HOME/freellmapi"
+test "$(git rev-parse HEAD)" = "6e48fe981ad088f80ae5c6597f8bdf99c234b3f5" || { printf 'STOP: checkout is not the reviewed revision\n' >&2; exit 1; }
+if [ "$(id -u)" -eq 0 ]; then printf 'STOP: do not run FreeLLMAPI as root\n' >&2; exit 1; fi
+# Review package.json, workspace package.json files, package-lock.json,
+# and dependency lifecycle/install scripts before proceeding.
 npm install
+npm run db:migration:up
 npm run dev
 ```
 
-The owner reports using `~/freellmapi` and starting it with `npm run dev`. On that device, the observed API client endpoint was `127.0.0.1:3001` and the Vite dashboard was `localhost:5173`. These are owner observations for that setup, not a universal bind-address guarantee.
-
-**First-run encryption:** FreeLLMAPI uses `ENCRYPTION_KEY` to encrypt stored provider credentials. Its source documents AES-256-GCM with a 32-byte key, represented as 64 hexadecimal characters. Production startup requires an explicit key. In non-production mode, the application can generate a development key and persist it in a `.encryption-key` file beside the SQLite database; do not rely on this fallback for real provider credentials. See the pinned [installation guide](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L109-L113) and [crypto implementation](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/crypto.ts#L9-L52).
-
-**Important:** do not replace, delete, or regenerate an existing encryption key casually. Existing encrypted provider keys depend on it. Changing it without the upstream re-encryption procedure makes stored secrets unreadable. Back up the database and follow upstream's [key-rotation procedure](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L115-L142) before rotating.
+The root `dev` script starts the server and dashboard together ([pinned root package.json](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/package.json)). On the owner's device, the observed API client endpoint was `127.0.0.1:3001` and the Vite dashboard was `localhost:5173`; those are client URLs, not proof of the process's effective bind address.
 
 ## Database initialization
 
-The server initializes SQLite during startup: `server/src/index.ts` calls `initDb()` before the HTTP listener starts. The default database path is `server/data/freeapi.db`; `FREEAPI_DB_PATH` can override it. In non-development mode, `initDb()` applies pending migrations. In development mode, it checks that the migration schema already exists and exits with an instruction to run `npm run db:migration:up` if it does not. Sources: [server startup](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L32-L50), [database path](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L14-L28), [migration initialization behavior](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L207-L238).
+The server calls `initDb()` during startup. The default SQLite database path is `server/data/freeapi.db`; `FREEAPI_DB_PATH` can override it. In non-development mode, startup applies pending migrations. In development mode, startup checks that the migration schema exists and exits if it does not. The pinned source emits the exact message **“Database not initialised. Run:”**, followed by `npm run db:migration:up` and **“Then restart the server.”** This is the failure the migration step above prevents. Sources: [server startup](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L32-L50), [database path and initialization](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L14-L28), [migration check and exact error](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L207-L238).
 
-For a fresh development checkout, install dependencies and initialize the schema once before the first `npm run dev`:
+The migration command changes the local database. Back up existing data before migration or reset operations. Do not run destructive reset commands to solve a startup error.
 
-```bash
-# [KALI LINUX]
-npm run db:migration:up
-```
+## Encryption key and backups
 
-This migration command changes the local database. Back up any existing database before running migration or reset operations; do not run destructive migration/reset commands to solve a startup error.
+FreeLLMAPI uses `ENCRYPTION_KEY` to encrypt stored provider credentials. The pinned source uses AES-256-GCM and a 32-byte key. In non-production mode, when no explicit key is supplied, the application can create a development `.encryption-key` file beside the SQLite database. The default pair is therefore:
+
+- Database: `server/data/freeapi.db`
+- Development key: `server/data/.encryption-key`
+
+**Back up the database file and its matching key file together as one recovery set.** Restoring the database without the key that encrypted its provider credentials prevents those credentials from being decrypted. The owner observed both files protected with mode `600` on the local Kali instance; preserve restrictive permissions on backups and restored files. Never print, display, paste, or commit the key file or its contents.
+
+At the pinned revision, upstream `.gitignore` contains `server/data/`, which ignores the database directory and its key file; it also contains a standalone `.encryption-key` pattern. The owner confirmed that Git reports both `server/data/.encryption-key` and `server/data/freeapi.db` as ignored on the local checkout. This is an ignore rule, not a substitute for checking `git status` before commits. Source: [pinned upstream .gitignore](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/.gitignore).
+
+Do not replace, delete, or regenerate an existing encryption key casually. Existing encrypted provider keys depend on it. Changing it without the upstream re-encryption procedure makes stored secrets unreadable. Follow upstream's [key-rotation procedure](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L115-L142) before rotating. Production startup requires an explicit key; do not rely on the development fallback for real provider credentials. See the pinned [crypto implementation](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/crypto.ts#L9-L52).
 
 ## Dashboard, provider credentials, and unified key
 
-Open the local development dashboard at `http://localhost:5173` in the same environment where the Vite development server is running. The API development server's observed local endpoint is `http://127.0.0.1:3001`.
+Open the local development dashboard at `http://localhost:5173` in the same environment where the Vite development server is running.
 
 1. Complete the dashboard's first-run account setup if prompted.
 2. Open **Keys** and add provider credentials that you personally control. Some upstream integrations may offer keyless access; others require your own provider account and credential.
@@ -56,14 +80,16 @@ The unified key authenticates your client to your FreeLLMAPI instance. Provider 
 
 The pinned upstream source confirms:
 
-- `POST /v1/messages` is implemented by the Anthropic-compatible router and uses the shared request-routing path. See [anthropic route](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L41-L53) and [handler registration](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L533-L550).
+- `POST /v1/messages` is implemented by the Anthropic-compatible router and uses the shared request-routing path. See [Anthropic route](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L41-L53) and [handler registration](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L533-L550).
 - The app mounts the Anthropic router under the versioned API path. See [app route mounting](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/app.ts#L358-L368).
 - `GET /v1/models` is content-negotiated: the Anthropic-shaped listing is selected when the request includes `anthropic-version`; otherwise the request continues to the OpenAI-compatible model-listing route. See [Anthropic model route](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L1422-L1445) and [API reference](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/api/01-rest-api.md#L357-L377).
 
-The owner observed different `/v1/models` response shapes with and without `anthropic-version` on the installed build. The upstream documentation describes the content-negotiated behavior. Catalogue availability is not a guarantee that a later Messages request will succeed.
+The owner observed different `/v1/models` response shapes with and without `anthropic-version` on the installed build. Catalogue availability is not a guarantee that a later Messages request will succeed.
+
+## Bind address
+
+At this pinned revision, the server reads `HOST` from the environment and otherwise defaults to the IPv6 unspecified address `::`. If IPv6 is unavailable and `HOST` is unset, the startup code retries on `0.0.0.0` (IPv4). An explicit `HOST` overrides that default. See the pinned [configuration source](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L130-L145) and [IPv4 fallback](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L95-L105). This describes upstream defaults, not the effective bind address on the owner's device; that runtime value remains **UNVERIFIED**. The observed `127.0.0.1:3001` is a client endpoint only.
 
 ## Stop, restart, and diagnose
 
-Stop the foreground development process with Ctrl+C in the terminal where it is running. Restart it from the checkout with `npm run dev`. If startup fails, preserve the error output without exposing credentials; check the pinned upstream install guide and the project's [verification documentation](../../../docs/verification.md).
-
-Do not infer a service bind address from the observed client URL. The gateway's bind address is **UNVERIFIED** for the owner's setup.
+Stop the foreground development process with Ctrl+C in the terminal where it is running. Restart it from the reviewed checkout with `npm run dev`. If startup fails, preserve the error output without exposing credentials; check the pinned upstream install guide and the project's [verification documentation](../../../docs/verification.md).
