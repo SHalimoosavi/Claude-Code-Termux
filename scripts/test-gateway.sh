@@ -64,7 +64,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
         if self.path.endswith("/v1/models"):
-            if scenario == "models-fixture":
+            if scenario == "models-invalid-json":
+                self.send_json(200, "not-json", raw=True)
+            elif scenario == "models-fixture":
                 with open(fixture_file, encoding='utf-8') as fixture:
                     self.send_json(200, json.load(fixture))
             elif scenario == "models-available":
@@ -206,6 +208,10 @@ assert_catalogue() {
     grep -Fq 'Unavailable reason count: no_key=1' <<< "$output" || extra_ok=0
     grep -Fq 'Unavailable reason count: needsKey=1' <<< "$output" || extra_ok=0
   fi
+  if [[ "$scenario" == 'models-invalid-json' ]]; then
+    grep -Fq 'Could not parse catalogue' <<< "$output" || extra_ok=0
+    if grep -Fq 'COUNTS ' <<< "$output"; then extra_ok=0; fi
+  fi
   if [[ "$rc" -eq "$expected_exit" && "$extra_ok" -eq 1 ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=%s)\n' "$name" "$rc"; tests_passed=$((tests_passed + 1))
   else
@@ -216,6 +222,7 @@ assert_catalogue '/v1/models available entry' models-available 'PASS  Models cat
 assert_catalogue '/v1/models realistic 337-entry fixture' models-fixture 'COUNTS total=337 available=102 unavailable=235 missing_available=0'
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
+assert_catalogue '/v1/models invalid JSON emits no counts' models-invalid-json 'WARN  Could not parse catalogue JSON or expected top-level data array; counts were not reported.'
 assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Some catalogue entries lack a boolean available field'
 assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models missing execution_status' models-execution-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
