@@ -175,12 +175,12 @@ PY
   esac
 
   local counts
-  counts=$(printf '%s\\n' "$parsed" | grep '^COUNTS ' || true)
+  counts=$(printf '%s\n' "$parsed" | grep '^COUNTS ' || true)
   [[ -n "$counts" ]] && gateway_report INFO "$counts"
   while IFS= read -r line; do
     case "$line" in
-      REASON\\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
-      MODEL\\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
+      REASON\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
+      MODEL\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
     esac
   done <<< "$parsed"
 
