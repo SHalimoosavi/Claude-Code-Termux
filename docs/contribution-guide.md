@@ -53,7 +53,7 @@ find scripts -type f -name '*.sh' -exec bash -n {} +
 if command -v shellcheck >/dev/null 2>&1; then
   find scripts -type f -name '*.sh' -exec shellcheck --severity=style {} +
 else
-  printf '%s\\n' 'NOT RUN: ShellCheck is not installed'
+  printf '%s\n' 'NOT RUN: ShellCheck is not installed'
 fi
 find scripts -type f -name '*.py' -exec python3 -m py_compile {} +
 bash scripts/test-gateway.sh
@@ -71,7 +71,7 @@ find scripts -type f -name '*.sh' -exec bash -n {} +
 if command -v shellcheck >/dev/null 2>&1; then
   find scripts -type f -name '*.sh' -exec shellcheck --severity=style {} +
 else
-  printf '%s\\n' 'NOT RUN: ShellCheck is not installed'
+  printf '%s\n' 'NOT RUN: ShellCheck is not installed'
 fi
 find scripts -type f -name '*.py' -exec python3 -m py_compile {} +
 bash scripts/test-gateway.sh
