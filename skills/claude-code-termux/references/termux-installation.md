@@ -32,7 +32,8 @@ If Node.js is already installed (`nodejs` or `nodejs-lts`), skip the Node.js ins
 ```bash
 # [TERMUX]
 pkg update
-pkg install git nodejs npm
+pkg install git nodejs
+pkg install npm
 ```
 
 **Warning before switching:** if the package check shows `nodejs-lts` and you choose to switch to the recommended `nodejs`, expect Termux to remove `nodejs-lts`. Review the package manager's proposed changes and cancel if you do not intend to replace your current runtime. The reverse applies when switching from `nodejs` to `nodejs-lts`. Do not run a switching command just to satisfy this guide; keep an already-working installation unless you have a reason to change it.
