@@ -9,10 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 ### Merged pull requests
 
 - **PR #1 — Phase 1: security foundation and verified environment evidence:** added secret/artifact ignore rules, the repository security policy, and security guidance for credentials, trust boundaries, network exposure, and safe diagnostics.
-- **PR #2 — Phase 2: Termux/Kali diagnostics, gateway validation and consolidated CI:** added environment preflight, gateway verification and diagnostics, shared gateway helpers, synthetic fixtures and regression tests, verification/status documentation, and the shell/Python quality workflow.
+- **PR #2 — Phase 2: Termux/Kali diagnostics, gateway status checks and consolidated CI:** added environment preflight, gateway verification and diagnostics, shared gateway helpers, synthetic fixtures and regression tests, verification/status documentation, and the shell/Python quality workflow.
 - **PR #3 — Phase 3a: Termux and Kali installation documentation:** added the installation overview and Termux/Kali environment references.
 - **PR #4 — Phase 3b: document gateway setup and credential safety:** documented the pinned FreeLLMAPI setup, Claude Code gateway configuration, persistent credential handling, and provider-neutral dashboard configuration.
-- **PR #5 — Phase 3b follow-up: document how to restrict the FreeLLMAPI bind with `HOST=127.0.0.1` (effective bind on the owner's device UNVERIFIED):** documented the upstream bind behavior, its IPv4 fallback conditions, and explicit loopback-only startup guidance while keeping the owner's effective runtime bind status unverified.
+- **PR #5 — Phase 3b follow-up: document how to restrict the FreeLLMAPI bind with `HOST=127.0.0.1` (effective bind on the owner's device UNVERIFIED):** documented the upstream bind defaults, IPv4 fallback conditions, and the procedure for explicitly restricting the bind with `HOST=127.0.0.1`; the effective bind on the owner's device remains UNVERIFIED.
 - **PR #6 — Phase 3c: GitHub CLI and troubleshooting documentation:** added architecture and FAQ documentation, GitHub CLI setup guidance, and evidence-based troubleshooting.
 - **PR #7 — Phase 4: add Termux environment support skill:** added the `claude-code-termux` skill and its consent, credential-safety, verification, and workflow guidance.
 - **PR #8 — Phase 4b: refine Termux/Kali detection and consent guidance:** refined when the skill checks Termux-side launchers, clarified Kali/proot behavior, and strengthened gateway request consent and permission-mode guidance.
