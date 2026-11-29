@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
-
 MAX_BYTES = 100 * 1024
 ALLOWED_XMLNS = {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
 FORBIDDEN_TAG = re.compile(r"<\s*(?:script|foreignObject|image)\b", re.IGNORECASE)
@@ -15,7 +14,6 @@ XMLNS_ATTR = re.compile(r"\bxmlns(?::[A-Za-z_][\w.-]*)?\s*=\s*(['\"])(.*?)\1", r
 REFERENCE = re.compile(r"(?:\b(?:xlink:)?href\s*=\s*(['\"])(.*?)\1)|(?:\burl\(\s*(['\"]?)(.*?)\3\s*\))", re.IGNORECASE)
 TITLE = re.compile(r"<\s*title(?:\s|>)", re.IGNORECASE)
 REDUCED_MOTION = re.compile(r"prefers-reduced-motion", re.IGNORECASE)
-
 def lint_file(path: Path) -> list[str]:
     violations = []
     try:
@@ -49,7 +47,6 @@ def lint_file(path: Path) -> list[str]:
     if not path.name.endswith("-static.svg") and not REDUCED_MOTION.search(content):
         violations.append(f"{path}: animated SVG lacks a prefers-reduced-motion rule")
     return violations
-
 def main() -> int:
     if len(sys.argv) != 2:
         print("Usage: python3 scripts/lint_assets.py <svg-directory>", file=sys.stderr)
@@ -73,6 +70,5 @@ def main() -> int:
             print(f"PASS {path}: SVG policy checks passed")
     print(f"SVG lint: {len(files)} file(s), {failures} violation(s)")
     return 1 if failures else 0
-
 if __name__ == "__main__":
     raise SystemExit(main())

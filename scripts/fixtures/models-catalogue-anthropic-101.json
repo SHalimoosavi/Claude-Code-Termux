@@ -1,0 +1,613 @@
+{
+  "data": [
+    {
+      "type": "model",
+      "id": "anthropic-fixture-001",
+      "display_name": "Synthetic Anthropic Model 001",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-002",
+      "display_name": "Synthetic Anthropic Model 002",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-003",
+      "display_name": "Synthetic Anthropic Model 003",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-004",
+      "display_name": "Synthetic Anthropic Model 004",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-005",
+      "display_name": "Synthetic Anthropic Model 005",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-006",
+      "display_name": "Synthetic Anthropic Model 006",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-007",
+      "display_name": "Synthetic Anthropic Model 007",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-008",
+      "display_name": "Synthetic Anthropic Model 008",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-009",
+      "display_name": "Synthetic Anthropic Model 009",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-010",
+      "display_name": "Synthetic Anthropic Model 010",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-011",
+      "display_name": "Synthetic Anthropic Model 011",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-012",
+      "display_name": "Synthetic Anthropic Model 012",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-013",
+      "display_name": "Synthetic Anthropic Model 013",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-014",
+      "display_name": "Synthetic Anthropic Model 014",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-015",
+      "display_name": "Synthetic Anthropic Model 015",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-016",
+      "display_name": "Synthetic Anthropic Model 016",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-017",
+      "display_name": "Synthetic Anthropic Model 017",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-018",
+      "display_name": "Synthetic Anthropic Model 018",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-019",
+      "display_name": "Synthetic Anthropic Model 019",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-020",
+      "display_name": "Synthetic Anthropic Model 020",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-021",
+      "display_name": "Synthetic Anthropic Model 021",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-022",
+      "display_name": "Synthetic Anthropic Model 022",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-023",
+      "display_name": "Synthetic Anthropic Model 023",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-024",
+      "display_name": "Synthetic Anthropic Model 024",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-025",
+      "display_name": "Synthetic Anthropic Model 025",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-026",
+      "display_name": "Synthetic Anthropic Model 026",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-027",
+      "display_name": "Synthetic Anthropic Model 027",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-028",
+      "display_name": "Synthetic Anthropic Model 028",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-029",
+      "display_name": "Synthetic Anthropic Model 029",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-030",
+      "display_name": "Synthetic Anthropic Model 030",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-031",
+      "display_name": "Synthetic Anthropic Model 031",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-032",
+      "display_name": "Synthetic Anthropic Model 032",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-033",
+      "display_name": "Synthetic Anthropic Model 033",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-034",
+      "display_name": "Synthetic Anthropic Model 034",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-035",
+      "display_name": "Synthetic Anthropic Model 035",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-036",
+      "display_name": "Synthetic Anthropic Model 036",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-037",
+      "display_name": "Synthetic Anthropic Model 037",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-038",
+      "display_name": "Synthetic Anthropic Model 038",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-039",
+      "display_name": "Synthetic Anthropic Model 039",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-040",
+      "display_name": "Synthetic Anthropic Model 040",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-041",
+      "display_name": "Synthetic Anthropic Model 041",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-042",
+      "display_name": "Synthetic Anthropic Model 042",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-043",
+      "display_name": "Synthetic Anthropic Model 043",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-044",
+      "display_name": "Synthetic Anthropic Model 044",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-045",
+      "display_name": "Synthetic Anthropic Model 045",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-046",
+      "display_name": "Synthetic Anthropic Model 046",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-047",
+      "display_name": "Synthetic Anthropic Model 047",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-048",
+      "display_name": "Synthetic Anthropic Model 048",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-049",
+      "display_name": "Synthetic Anthropic Model 049",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-050",
+      "display_name": "Synthetic Anthropic Model 050",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-051",
+      "display_name": "Synthetic Anthropic Model 051",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-052",
+      "display_name": "Synthetic Anthropic Model 052",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-053",
+      "display_name": "Synthetic Anthropic Model 053",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-054",
+      "display_name": "Synthetic Anthropic Model 054",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-055",
+      "display_name": "Synthetic Anthropic Model 055",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-056",
+      "display_name": "Synthetic Anthropic Model 056",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-057",
+      "display_name": "Synthetic Anthropic Model 057",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-058",
+      "display_name": "Synthetic Anthropic Model 058",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-059",
+      "display_name": "Synthetic Anthropic Model 059",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-060",
+      "display_name": "Synthetic Anthropic Model 060",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-061",
+      "display_name": "Synthetic Anthropic Model 061",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-062",
+      "display_name": "Synthetic Anthropic Model 062",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-063",
+      "display_name": "Synthetic Anthropic Model 063",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-064",
+      "display_name": "Synthetic Anthropic Model 064",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-065",
+      "display_name": "Synthetic Anthropic Model 065",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-066",
+      "display_name": "Synthetic Anthropic Model 066",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-067",
+      "display_name": "Synthetic Anthropic Model 067",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-068",
+      "display_name": "Synthetic Anthropic Model 068",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-069",
+      "display_name": "Synthetic Anthropic Model 069",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-070",
+      "display_name": "Synthetic Anthropic Model 070",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-071",
+      "display_name": "Synthetic Anthropic Model 071",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-072",
+      "display_name": "Synthetic Anthropic Model 072",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-073",
+      "display_name": "Synthetic Anthropic Model 073",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-074",
+      "display_name": "Synthetic Anthropic Model 074",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-075",
+      "display_name": "Synthetic Anthropic Model 075",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-076",
+      "display_name": "Synthetic Anthropic Model 076",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-077",
+      "display_name": "Synthetic Anthropic Model 077",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-078",
+      "display_name": "Synthetic Anthropic Model 078",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-079",
+      "display_name": "Synthetic Anthropic Model 079",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-080",
+      "display_name": "Synthetic Anthropic Model 080",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-081",
+      "display_name": "Synthetic Anthropic Model 081",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-082",
+      "display_name": "Synthetic Anthropic Model 082",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-083",
+      "display_name": "Synthetic Anthropic Model 083",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-084",
+      "display_name": "Synthetic Anthropic Model 084",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-085",
+      "display_name": "Synthetic Anthropic Model 085",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-086",
+      "display_name": "Synthetic Anthropic Model 086",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-087",
+      "display_name": "Synthetic Anthropic Model 087",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-088",
+      "display_name": "Synthetic Anthropic Model 088",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-089",
+      "display_name": "Synthetic Anthropic Model 089",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-090",
+      "display_name": "Synthetic Anthropic Model 090",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-091",
+      "display_name": "Synthetic Anthropic Model 091",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-092",
+      "display_name": "Synthetic Anthropic Model 092",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-093",
+      "display_name": "Synthetic Anthropic Model 093",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-094",
+      "display_name": "Synthetic Anthropic Model 094",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-095",
+      "display_name": "Synthetic Anthropic Model 095",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-096",
+      "display_name": "Synthetic Anthropic Model 096",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-097",
+      "display_name": "Synthetic Anthropic Model 097",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-098",
+      "display_name": "Synthetic Anthropic Model 098",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-099",
+      "display_name": "Synthetic Anthropic Model 099",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-100",
+      "display_name": "Synthetic Anthropic Model 100",
+      "created_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "type": "model",
+      "id": "anthropic-fixture-101",
+      "display_name": "Synthetic Anthropic Model 101",
+      "created_at": "2026-11-28T00:00:00Z"
+    }
+  ],
+  "has_more": true,
+  "first_id": "anthropic-fixture-001",
+  "last_id": "anthropic-fixture-101"
+}
