@@ -4,9 +4,11 @@ This document describes the read-only checks in `scripts/`. Commands do not inst
 
 ## Gateway checks
 
-The scripts read `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and optionally `ANTHROPIC_MODEL`. Values are never printed. Gateway requests are only sent to loopback URLs accepted by the strict URL validator: `localhost`, `127.0.0.1`, and bracketed IPv6 loopback `[::1]`, optionally with a port and path. Userinfo and lookalike hostnames are rejected. The token is sent in the Claude Code-compatible `Authorization: Bearer` header, with `anthropic-version: 2023-06-01`. Curl uses both `--connect-timeout` and `--max-time`.
+The scripts read `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and optionally `ANTHROPIC_MODEL`. Values are never printed. Gateway requests are only sent to loopback URLs accepted by the strict URL validator: `localhost`, `127.0.0.1`, and bracketed IPv6 loopback `[::1]`, optionally with a port and path. Userinfo and lookalike hostnames are rejected. Both routes use the token in the Claude Code-compatible `Authorization: Bearer` header. Curl uses both `--connect-timeout` and `--max-time`.
 
-The scripts send requests to `/v1/messages` and `/v1/models`. The Messages route is the expected Anthropic Messages API path for compatible clients; however, the exact FreeLLMAPI source/build endpoint contract has not been independently verified in this repository. Treat compatibility with a particular FreeLLMAPI revision as **UNVERIFIED** until its source or docs are pinned and reviewed. The owner's successful Claude Code request and device-run checks are separate empirical evidence for that installed build.
+The `POST /v1/messages` request and route-only probe include `anthropic-version: 2023-06-01`. The authenticated `GET /v1/models` catalogue request deliberately omits that header. On one FreeLLMAPI build reported and tested by the repository owner, the header changes the catalogue response shape: without it, the endpoint returned an OpenAI-style `data` list with boolean `available` fields; with it, the endpoint returned an Anthropic-style list without availability fields. The omission is a compatibility behavior observed on that one build, not a universal FreeLLMAPI contract. Other builds may behave differently.
+
+The Messages route is the expected Anthropic Messages API path for compatible clients; however, the exact FreeLLMAPI source/build endpoint contract has not been independently verified in this repository. Treat compatibility with a particular FreeLLMAPI revision as **UNVERIFIED** until its source or docs are pinned and reviewed. The owner's successful Claude Code request and device-run checks are separate empirical evidence for that installed build.
 
 ### Messages API status mapping when ANTHROPIC_MODEL is set
 
@@ -25,7 +27,7 @@ A PASS proves that the gateway accepted and answered a request for the selected 
 
 ### Route-only probe when ANTHROPIC_MODEL is unset
 
-The route-only probe POSTs an intentionally invalid empty JSON object to `/v1/messages`. It can elicit a route-level response, but **it cannot confirm that the token is valid**. Only a successful 2xx model request can confirm token acceptance and model response.
+The route-only probe POSTs an intentionally invalid empty JSON object to `/v1/messages`, with the Anthropic version header. It can elicit a route-level response, but **it cannot confirm that the token is valid**. Only a successful 2xx model request can confirm token acceptance and model response.
 
 | HTTP/transport result | Script result | Exit effect |
 |---|---|---|
@@ -39,28 +41,36 @@ A route-only probe never reports PASS.
 
 ### Model catalogue: GET /v1/models
 
-The scripts also make an authenticated GET request to `/v1/models`. The following catalogue fields are **observed on one FreeLLMAPI build only** and are not universal gateway guarantees:
+The authenticated catalogue GET intentionally omits `anthropic-version`. The parser recognizes two observed response shapes; neither is a universal provider guarantee.
 
-- `available` (boolean; the only availability field used for the PASS/WARN decision)
-- `unavailable_reason` (optional; counted when it is a recognized string)
-- `execution_status` (optional; absence does not invalidate an entry)
-- `supported_parameters` (optional; may contain nested arrays and is not required by this check)
+**OpenAI-style availability catalogue**
 
-The parser uses Python's JSON decoder and traverses the decoded `data` array, so JSON key order, whitespace/line layout, nested arrays, null values, and heterogeneous entry shapes do not affect counting. A missing or non-boolean `available` field is counted separately and causes WARN. Missing `unavailable_reason` or `execution_status` does not cause WARN. If JSON or the expected top-level `data` array cannot be parsed, the script reports **“Could not parse catalogue”** and emits no fabricated counts. If Python 3 is unavailable, it degrades to WARN without parsing. Counts and validated available model IDs may be printed; credentials and raw response bodies are never printed.
+The owner reports that, without the Anthropic version header on one FreeLLMAPI build, the response contained a top-level `data` array with model IDs and boolean `available` values. For this shape:
+
+- `available` is the availability field used for the PASS/WARN decision.
+- `unavailable_reason` and `execution_status` are optional and counted only when present.
+- Missing `available` values are counted separately and cause WARN; they are not treated as unavailable.
+- A PASS requires at least one entry with `available=true`.
+
+**Anthropic-style model list**
+
+The owner reports that, with the Anthropic version header on that same build, the endpoint returned an Anthropic-style top-level `data` list. Entries had `type`, `id`, `display_name`, and `created_at`, with top-level pagination metadata such as `has_more`, `first_id`, and `last_id`. This shape does not report availability. The script reports the entry count and explicitly warns that availability cannot be determined; it never invents available/unavailable counts or model availability IDs. If `has_more` is present, its value is reported. When it is true, the script explicitly says the list is paginated and not complete. When it is false or absent, the script does not infer completeness beyond the reported field.
+
+The parser uses Python's JSON decoder and validates the top-level `data` array and entry structure. JSON key order, whitespace/line layout, nested arrays, and null values do not affect parsing. An unrecognized catalogue shape or invalid JSON produces **“Could not parse catalogue”** and no counts. If Python 3 is unavailable, the script degrades to WARN without parsing. Credentials and raw response bodies are never printed.
 
 | Catalogue result | Script result | Exit effect |
 |---|---|---|
-| HTTP 200, valid data array, at least one `available=true` | PASS — token accepted and available entry exists | no failure |
+| OpenAI-style list, at least one `available=true` | PASS — token accepted and available entry exists | no failure |
+| OpenAI-style list, no `available=true` entries | WARN — no available entries | zero |
+| OpenAI-style list with missing `available` values | WARN — availability missing for some entries | zero |
+| Anthropic-style list | INFO — entry count and any supplied `has_more`; WARN — availability cannot be determined | zero |
 | Empty list | WARN — catalogue empty | zero |
-| No entries with `available=true` | WARN — unavailable reason counts shown where present | zero |
-| One or more entries missing a boolean `available` field | WARN — availability cannot be determined for those entries | zero |
-| Missing optional `unavailable_reason` or `execution_status` | No schema warning; counts use only fields present | no effect |
-| JSON/schema parse failure | WARN — “Could not parse catalogue”; no counts emitted | zero |
+| Unrecognized shape or JSON parse failure | WARN — “Could not parse catalogue”; no counts | zero |
 | 401 or 403 | FAIL — gateway rejected credentials | non-zero |
 | Connection/DNS/TLS/timeout error | FAIL — catalogue transport failure | non-zero |
 | Other non-200 response | WARN unless 5xx, which is FAIL | as mapped |
 
-When `ANTHROPIC_MODEL` is unset, available catalogue IDs are printed for inspection only; the script does not recommend or map catalogue names to products or model families. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models. A PASS on the Messages request proves only that the gateway answered a structurally valid request for that ID; it does not prove coding suitability.
+When `ANTHROPIC_MODEL` is unset, available catalogue IDs from an OpenAI-style response are printed for inspection only; the script does not recommend or map catalogue names to products or model families. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models. A PASS on the Messages request proves only that the gateway answered a structurally valid request for that ID; it does not prove coding suitability.
 
 ### Credentials and temporary files
 
@@ -82,7 +92,7 @@ Run the local mock HTTP server suite from the repository root:
 bash scripts/test-gateway.sh
 ```
 
-The test suite uses a local loopback server and a fake sentinel token. It covers valid and invalid Messages responses, 401, 403, 404, 429, 500, timeout, connection refusal, model catalogue availability/empty/missing fields, strict loopback URL validation, environment detection with `env -i`, and secret-sentinel output checks. It does not contact a real provider.
+The test suite uses a local loopback server and a fake sentinel token. It covers valid and invalid Messages responses, 401, 403, 404, 429, 500, timeout, connection refusal, both catalogue shapes, strict loopback URL validation, environment detection with `env -i`, and secret-sentinel output checks. The temporary mock requires `anthropic-version` to be absent on GET and present on POST, so the route-specific header behavior is regression-tested without changing the tracked mock server. It does not contact a real provider.
 
 CI runs `bash -n` on all shell scripts, the mock regression suite, and ShellCheck with `--severity=style`.
 
