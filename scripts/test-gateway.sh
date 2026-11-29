@@ -216,9 +216,9 @@ assert_catalogue '/v1/models available entry' models-available 'PASS  Models cat
 assert_catalogue '/v1/models realistic 337-entry fixture' models-fixture 'COUNTS total=337 available=102 unavailable=235 missing_available=0'
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
-assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
-assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
-assert_catalogue '/v1/models missing execution_status' models-execution-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
+assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Some catalogue entries lack a boolean available field'
+assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'WARN  Models catalogue is reachable, but no entries have available=true.'
+assert_catalogue '/v1/models missing execution_status' models-execution-absent 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
@@ -277,17 +277,17 @@ else
 fi
 
 printf '\nEnvironment detection fixtures (env -i; PREFIX unset):\n'
-printf 'ID=kali\nPRETTY_NAME=Kali GNU/Linux (mock test fixture)\n' > "$tmpdir/kali-os-release"
-printf 'ID=debian\nPRETTY_NAME=Debian GNU/Linux (mock test fixture)\n' > "$tmpdir/debian-os-release"
-missing_os_release="$tmpdir/termux-no-os-release"
+kali_os_release="$root/scripts/fixtures/os-release-kali"
+debian_os_release="$root/scripts/fixtures/os-release-debian"
+missing_os_release="$root/scripts/fixtures/termux-no-os-release"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
-  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/kali-os-release" bash "$root/scripts/$script" 2>&1)
+  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$kali_os_release" bash "$root/scripts/$script" 2>&1)
   if grep -Fq 'Kali Linux' <<< "$clean_output"; then
     printf 'PASS: %s detects Kali fixture on any host\n' "$script"; tests_passed=$((tests_passed + 1))
   else
     printf 'FAIL: %s Kali fixture detection\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
   fi
-  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/debian-os-release" bash "$root/scripts/$script" 2>&1)
+  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$debian_os_release" bash "$root/scripts/$script" 2>&1)
   if { [[ "$script" == preflight.sh ]] && grep -Fq 'Debian GNU/Linux' <<< "$clean_output"; } || { [[ "$script" != preflight.sh ]] && grep -Fq 'Linux/other' <<< "$clean_output"; }; then
     printf 'PASS: %s handles Debian fixture\n' "$script"; tests_passed=$((tests_passed + 1))
   else
