@@ -88,7 +88,19 @@ The owner observed different `/v1/models` response shapes with and without `anth
 
 ## Bind address
 
-At this pinned revision, the server reads `HOST` from the environment and otherwise defaults to the IPv6 unspecified address `::`. If IPv6 is unavailable and `HOST` is unset, the startup code retries on `0.0.0.0` (IPv4). An explicit `HOST` overrides that default. See the pinned [configuration source](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L130-L145) and [IPv4 fallback](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L95-L105). This describes upstream defaults, not the effective bind address on the owner's device; that runtime value remains **UNVERIFIED**. The observed `127.0.0.1:3001` is a client endpoint only.
+At this pinned revision, the server reads `HOST` from the environment and otherwise defaults to the IPv6 unspecified address `::`. If IPv6 is unavailable and `HOST` is unset, the startup code retries on `0.0.0.0` (IPv4). An explicit `HOST` overrides that default. See the pinned [configuration source](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85) and [server listen and IPv4 fallback](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145). This describes upstream defaults, not the effective bind address on the owner's device; that runtime value remains **UNVERIFIED** until the owner completes device testing. The observed `127.0.0.1:3001` is a client endpoint only.
+
+### Restrict the server to loopback
+
+The pinned source supports an explicit `HOST` override. To bind the FreeLLMAPI server to IPv4 loopback only, set `HOST=127.0.0.1` in the server process environment before starting it. For a one-time development launch:
+
+```bash
+# [KALI LINUX]
+cd "$HOME/freellmapi"
+HOST=127.0.0.1 npm run dev
+```
+
+The root `npm run dev` script passes its environment to the server process; `loadConfig()` reads `process.env.HOST`, and `app.listen()` uses the resulting host. Because `HOST` is explicitly set, the IPv6-unavailable fallback is not taken. This limits the server listener to IPv4 loopback; it is not a firewall rule and does not change the separate client URL configuration. Source: [HOST override](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85), [listen and fallback behavior](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145).
 
 ## Stop, restart, and diagnose
 
