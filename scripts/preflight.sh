@@ -21,8 +21,11 @@ secret_status() {
 }
 
 environment="Linux (distribution not identified)"
+# OS_RELEASE_FILE is a test-only override; it takes precedence over host filesystem indicators.
 os_release_file="${OS_RELEASE_FILE:-/etc/os-release}"
-if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* || -d /data/data/com.termux/files/usr ]]; then
+if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* ]]; then
+  environment="Termux"
+elif [[ -z "${OS_RELEASE_FILE-}" && -d /data/data/com.termux/files/usr ]]; then
   environment="Termux"
 elif [[ -r "$os_release_file" ]]; then
   os_id=$(sed -n 's/^ID=//p' "$os_release_file" | head -n 1 | tr -d '"')
