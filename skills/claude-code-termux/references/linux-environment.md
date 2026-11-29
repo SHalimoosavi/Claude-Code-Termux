@@ -4,22 +4,27 @@ Kali is optional. The supported workflow described here is Kali NetHunter Rootle
 
 ## Entering Kali
 
-The owner enters the Kali environment using a personal `nh` alias. That alias is not guaranteed to exist on other installations.
+On the owner's device, both `nh` and `nethunter` are executable files in Termux's `$PREFIX/bin`; neither is an alias or shell function. This is owner-verified device evidence, not a guarantee that both launchers are installed everywhere.
 
-The official [Kali NetHunter Rootless guide](https://www.kali.org/docs/nethunter/nethunter-rootless/) documents the `nethunter` command and says it may be abbreviated to `nh`. If neither command is available, consult the installation method used on your device; do not invent an entry command.
+The official [Kali NetHunter Rootless guide](https://www.kali.org/docs/nethunter/nethunter-rootless/) includes this exact note: “The command `nethunter` can be abbreviated to `nh`.” That is the guide's documented abbreviation. To see which command your installation actually provides, run:
 
 ```bash
 # [TERMUX]
 type -a nh nethunter
-command -v nh
-command -v nethunter
 ```
 
-Use the command actually present on your device to enter Kali. For example, where the official `nethunter` launcher is installed:
+Use whichever executable is present. For example, if `nethunter` is present:
 
 ```bash
 # [TERMUX]
 nethunter
+```
+
+If only `nh` is present, use that executable instead:
+
+```bash
+# [TERMUX]
+nh
 ```
 
 After entering Kali, confirm that the shell and home directory changed:
@@ -34,9 +39,9 @@ command -v node
 command -v npm
 ```
 
-The owner-reported Kali home is `/home/kali`. The owner uses an `nh` alias, but the canonical launcher documented by Kali is `nethunter`.
+The owner-reported Kali home is `/home/kali`.
 
-**If the launcher is missing:** return to Termux and check the command discovery output above. Revisit the exact NetHunter installation method and current official documentation. Do not run an installer downloaded from an unofficial mirror or a pasted shell snippet from an untrusted source.
+**If neither launcher is found:** return to Termux and check the `type -a` output. Revisit the exact NetHunter installation method and current official documentation. Do not run an installer downloaded from an unofficial mirror or a pasted shell snippet from an untrusted source.
 
 ## Proot and Android host behavior
 
