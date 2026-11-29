@@ -238,3 +238,22 @@ See the [Frequently asked questions](docs/faq.md).
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+
+## Owner Quick Start test checklist
+
+**NOT RUN for this PR.** The owner should complete these checks on the actual phone; tick only after observing the result.
+
+- [ ] **[TERMUX] App and packages:** install Termux from F-Droid; confirm the app/add-on source matches. Check `pkg list-installed | grep -E '^(nodejs|nodejs-lts|npm)/'`; retain an existing Node.js package unless deliberately switching. Confirm Git, Node.js and npm versions/paths.
+- [ ] **[TERMUX] Repository and preflight:** clone this repository, enter its root and run `bash scripts/preflight.sh`. Confirm it identifies Termux and reports command availability and credential presence without displaying values.
+- [ ] **[TERMUX] Kali launcher:** run `type -a nh nethunter`; record which executable actually exists. Do not assume both are installed.
+- [ ] **[TERMUX → KALI LINUX] Optional proot:** only after reviewing the official Kali Rootless guide, enter Kali with the available launcher. Confirm the Kali home and userspace changed; remember `uname` reports the Android host kernel.
+- [ ] **[KALI LINUX] Repository and preflight:** clone or enter the checkout inside Kali and run `bash scripts/preflight.sh`. Confirm it identifies Kali; absence of Termux launchers inside Kali is expected.
+- [ ] **[KALI LINUX] FreeLLMAPI:** verify the checkout is at pinned revision `6e48fe981ad088f80ae5c6597f8bdf99c234b3f5`; review manifests/lifecycle scripts; follow the migration, start and dashboard steps in [FreeLLMAPI setup](skills/claude-code-termux/references/freellmapi-setup.md). If restricting the listener, use the documented `HOST=127.0.0.1` start and verify the effective bind address on-device.
+- [ ] **[WEB DASHBOARD] Credentials:** configure only personally controlled provider credentials and create the separate unified API key. Store it with the hidden-input procedure; confirm only SET/UNSET and restrictive file permissions.
+- [ ] **[KALI LINUX] Claude Code:** follow Anthropic's current official setup, then confirm `command -v claude` and `claude --version`. Configure the gateway environment without displaying secrets.
+- [ ] **[KALI LINUX] Skill:** create the documented personal symlink, start Claude Code in the repository, invoke `/claude-code-termux`, and confirm referenced docs resolve.
+- [ ] **[KALI LINUX] Live verification:** run preflight first. Before `verify-installation.sh` or `diagnose.sh`, review the request explanation in [Verification](docs/verification.md) and explicitly consent. Record the actual GET /v1/models and selected Messages path; a model-set inference may consume quota.
+- [ ] **[TERMUX and KALI LINUX] Regression:** run `bash scripts/test-gateway.sh` from the repository root in each environment and record the actual result. These local mock tests do not contact a provider.
+- [ ] **[KALI LINUX] Feature boundaries:** use default permission prompts. Record separate evidence for automatic skill activation, token-refusal behavior and provider/model recommendation refusal; these remain UNTESTED until actually prompted.
+
