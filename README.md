@@ -237,6 +237,8 @@ See the [Frequently asked questions](docs/faq.md).
 
 **Project status:** documentation, scripts and the Claude Code skill are present in the repository. No releases have been published yet. The project is under active development; unreleased changes should be reviewed on their branch. **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+**Owner device results:** see [owner-provided validation results](docs/validation-results.md).
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
