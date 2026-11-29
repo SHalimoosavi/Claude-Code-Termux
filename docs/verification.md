@@ -95,15 +95,17 @@ bash scripts/test-gateway.sh
 
 The test suite uses a local loopback server and a fake sentinel token. It covers valid and invalid Messages responses, 401, 403, 404, 429, 500, timeout, connection refusal, both catalogue shapes, strict loopback URL validation, environment detection with `env -i`, and secret-sentinel output checks. The temporary mock requires `anthropic-version` to be absent on GET and present on POST, so the route-specific header behavior is regression-tested without changing the tracked mock server. It does not contact a real provider.
 
-CI runs `bash -n` on all shell scripts, the mock regression suite, and ShellCheck with `--severity=style`.
+The single CI workflow runs `bash -n` and ShellCheck (`--severity=style`) over every `*.sh` file found in the repository, compiles Python helpers with `python3 -m py_compile`, and runs the mock regression suite. Python compilation and the regression suite use `if: always()` so their results are still reported when ShellCheck fails.
 
 ## Owner device validation
 
-The mock suite does not replace device validation. Run the scripts on both Termux and Kali/NetHunter after reviewing the PR. Device behavior remains UNTESTED by maintainers until those runs are independently reproduced. The owner has reported successful runs on Android aarch64, including a 200 model response, but those are owner-provided results for the owner's installed environment.
+The repository owner reports running the prior PR #2 revision on both Android Termux and Kali/NetHunter proot with identical results: **50/50 checks passed in each environment**. The owner also reports live gateway status mapping observations for HTTP 200, 401, 404, 429, and 502, including wrong-token rejection and tests involving classifier models. These are owner-run observations on the owner's installed gateway, not maintainer-run tests and not a guarantee for other FreeLLMAPI builds.
 
-## Owner-reported Android aarch64 evidence
+The device evidence predates the latest workflow consolidation, ShellCheck source annotations, and security-review regression case. The current PR head therefore remains **UNTESTED on-device** until the owner reruns it on both Termux and Kali. The current branch's CI evidence must be evaluated separately. The catalogue availability flag is not a guarantee of successful Messages requests; the live 404, 429, and 502 outcomes demonstrate why the runtime request check remains authoritative.
 
-The repository owner reports that the pre-revision diagnostic scripts ran cleanly on the owner's Android aarch64 setup. This is baseline evidence for the earlier revision, not a device test of the updated scripts in this PR. Reported versions are examples from that device, not minimums or pinned requirements:
+## Owner-reported Android aarch64 environment
+
+Reported versions are examples from the owner's device, not minimums or pinned requirements:
 
 | Tool | Termux | Kali proot |
 |---|---:|---:|
@@ -113,6 +115,4 @@ The repository owner reports that the pre-revision diagnostic scripts ran cleanl
 | GitHub CLI | 2.105.0 | 2.106.0 |
 | Claude Code | Not reported | 2.1.332 |
 
-The owner reports that, on the pre-revision scripts, the route-only probe returned HTTP 400 and was labelled WARN; a live request returned HTTP 200 with 12 PASS / 0 WARN / 0 FAIL. The owner also reproduced the earlier defects where an unknown model returned 404/WARN/exit 0 and a wrong token returned 401/WARN/exit 0. Those cases are now covered by the mock regression suite and mapped to FAIL/non-zero exit.
-
-These are owner-supplied observations, not maintainer-run device tests. Re-run on Termux and Kali after this PR revision; gateway-down and wrong-token tests remain pending owner confirmation on-device.
+The owner reports that the live /v1/models response shape depends on the anthropic-version request header on one FreeLLMAPI build: the header-less response exposed availability fields, while the header-bearing response returned an Anthropic-style paginated list without availability. This is an observation for that installed build only, not a universal provider contract. A model marked available may still fail at runtime, and classifier entries must not be assumed to be coding models.
