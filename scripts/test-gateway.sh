@@ -262,7 +262,7 @@ printf '\nLoopback URL validation:\n'
 for url in 'http://localhost' 'http://localhost:3001' 'http://127.0.0.1:3001' 'http://[::1]:3001'; do
   if gateway_is_loopback_url "$url"; then printf 'PASS: accepted %s\n' "$url"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: rejected valid %s\n' "$url"; tests_failed=$((tests_failed + 1)); fi
 done
-for url in 'http://127.0.0.1@evil.com' 'http://localhost.evil.com' 'https://example.com' 'http://127.0.0.1.evil.com'; do
+for url in 'http://127.0.0.1@evil.com' 'http://localhost:123@attacker.example' 'http://localhost.evil.com' 'https://example.com' 'http://127.0.0.1.evil.com'; do
   if ! gateway_is_loopback_url "$url"; then printf 'PASS: rejected %s\n' "$url"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: accepted unsafe %s\n' "$url"; tests_failed=$((tests_failed + 1)); fi
 done
 
