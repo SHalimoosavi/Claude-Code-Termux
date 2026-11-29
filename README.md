@@ -17,6 +17,7 @@
 ## Contents
 
 - [What this project is](#what-this-project-is)
+- [Contributing](CONTRIBUTING.md)
 - [Quick start](#quick-start)
 - [How the pieces fit](#how-the-pieces-fit)
 - [Verify your setup](#verify-your-setup)
