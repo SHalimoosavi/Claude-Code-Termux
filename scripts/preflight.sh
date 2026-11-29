@@ -21,11 +21,12 @@ secret_status() {
 }
 
 environment="Linux (distribution not identified)"
+os_release_file="${OS_RELEASE_FILE:-/etc/os-release}"
 if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* || -d /data/data/com.termux/files/usr ]]; then
   environment="Termux"
-elif [[ -r /etc/os-release ]]; then
+elif [[ -r "$os_release_file" ]]; then
   # shellcheck disable=SC1091
-  . /etc/os-release
+  . "$os_release_file"
   if [[ "${ID-}" == "kali" ]]; then
     environment="Kali Linux"
   elif [[ -n "${PRETTY_NAME-}" ]]; then
