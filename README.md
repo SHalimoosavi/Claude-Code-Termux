@@ -17,7 +17,6 @@
 ## Contents
 
 - [What this project is](#what-this-project-is)
-- [Contributing](CONTRIBUTING.md)
 - [Quick start](#quick-start)
 - [How the pieces fit](#how-the-pieces-fit)
 - [Verify your setup](#verify-your-setup)
@@ -237,6 +236,8 @@ Start with the matching reference; do not delete configuration or reinstall pack
 See the [Frequently asked questions](docs/faq.md).
 
 **Project status:** documentation, scripts and the Claude Code skill are present in the repository. No releases have been published yet. The project is under active development; unreleased changes should be reviewed on their branch.
+
+**Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
