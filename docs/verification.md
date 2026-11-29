@@ -65,7 +65,7 @@ The scripts set `umask 077` before creating temporary files, write the bearer he
 
 ## Environment and version interpretation
 
-Kali detection reads `/etc/os-release`; it does not require `PREFIX`. Termux detection uses Termux-specific environment/path indicators. Tool versions vary between Termux and Kali and are informational, not single-version requirements.
+`OS_RELEASE_FILE` is a test-only override used by the regression suite to point detection at a fixture. When set, it takes precedence over host-only Termux filesystem indicators; the normal runtime default remains `/etc/os-release`. The fixture suite covers Kali, Debian, and Termux with no os-release file.\n\nKali detection reads `/etc/os-release`; it does not require `PREFIX`. Termux detection uses Termux-specific environment/path indicators. Tool versions vary between Termux and Kali and are informational, not single-version requirements.
 
 Inside proot, the kernel reported by `uname` is the Android host kernel, not a separate Kali kernel. This is expected and must not be interpreted as a Kali kernel version.
 
