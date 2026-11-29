@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
-- Recorded owner-provided Kali and Termux device validation results for baseline commit `584c93c`; these are not CI or independent maintainer verification.
+- Recorded owner-provided ShellCheck 0.11.0 results and clarified the official Termux/Claude Code platform position.
 
 ### Merged pull requests
 
@@ -22,3 +22,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - **PR #10 — Phase 5a: rewrite README and add MIT license:** replaced the initial README with the phone-first project overview, setup and verification guidance, limitations, and owner checklist; added the MIT license.
 - **PR #11 — Phase 6a: add owner device validation protocol:** added the Termux/Kali owner-run validation procedure and evidence log, and linked it from the README. Device checks remain owner-run; the document does not claim they passed.
 - **PR #12 — Fix interactive-shell exits in device validation blocks:** isolated pasted validation blocks in child Bash processes and guarded the foreground-server setup so failure handling does not close the interactive shell; retained the foreground server, Ctrl+C stop, and empty-directory-only cleanup.
+- **PR #14 — Phase 6b: record owner device validation results:** recorded owner-provided Kali and Termux validation results for baseline commit `584c93c`; these are not CI or independent verification.
