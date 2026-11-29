@@ -51,9 +51,9 @@ This guide does not claim that Claude Code or another tool requires either Termu
 
 ```bash
 # [TERMUX]
-printf 'HOME=%s\\n' "$HOME"
-printf 'PREFIX=%s\\n' "$PREFIX"
-printf 'TMPDIR=%s\\n' "$TMPDIR"
+printf 'HOME=%s\n' "$HOME"
+printf 'PREFIX=%s\n' "$PREFIX"
+printf 'TMPDIR=%s\n' "$TMPDIR"
 node --version
 npm --version
 git --version
@@ -72,7 +72,7 @@ The owner observed permission denied when writing to `/tmp` in Termux. Use the e
 
 ```bash
 # [TERMUX]
-printf 'TMPDIR=%s\\n' "$TMPDIR"
+printf 'TMPDIR=%s\n' "$TMPDIR"
 test -n "$TMPDIR" && test -d "$TMPDIR" && test -w "$TMPDIR"
 # Alternative Termux temporary directory:
 test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"
