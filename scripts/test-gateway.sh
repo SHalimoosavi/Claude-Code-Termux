@@ -20,6 +20,25 @@ tmpdir=$(mktemp -d) || exit 1
 port_file="$tmpdir/port"
 server_log="$tmpdir/server.log"
 server_pid=''
+mock_server="$tmpdir/mock_gateway.py"
+
+# Adapt only the temporary mock: GET must omit anthropic-version; POST must retain it.
+python3 - "$root/scripts/fixtures/mock_gateway.py" "$mock_server" <<'PY'
+import pathlib, sys
+source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+source = source.replace("fixture_file = sys.argv[2]", "fixture_file = sys.argv[2]\nanthropic_fixture_file = sys.argv[3]")
+old = 'return self.headers.get("Authorization") == "Bearer TEST_SENTINEL_DO_NOT_PRINT_9f6c2d" and self.headers.get("anthropic-version") == "2023-06-01"'
+new = 'return self.headers.get("Authorization") == "Bearer TEST_SENTINEL_DO_NOT_PRINT_9f6c2d" and ((self.command == "GET" and self.headers.get("anthropic-version") is None) or (self.command == "POST" and self.headers.get("anthropic-version") == "2023-06-01"))'
+if old not in source:
+    raise SystemExit("mock auth function changed; refusing to build test server")
+source = source.replace(old, new)
+needle = '            elif scenario == "models-available":'
+insert = '            elif scenario == "models-anthropic-fixture":\n                with open(anthropic_fixture_file, encoding="utf-8") as fixture:\n                    self.send_json(200, json.load(fixture))\n'
+if needle not in source:
+    raise SystemExit("mock catalogue routes changed; refusing to build test server")
+source = source.replace(needle, insert + needle)
+pathlib.Path(sys.argv[2]).write_text(source, encoding="utf-8")
+PY
 
 cleanup_test() {
   stop_mock_server
@@ -40,7 +59,7 @@ stop_mock_server() {
 start_mock_server() {
   port_file="$tmpdir/port-$RANDOM-$RANDOM"
   server_log="$tmpdir/server-$RANDOM.log"
-  python3 -u "$root/scripts/fixtures/mock_gateway.py" "$port_file" "$root/scripts/fixtures/models-catalogue-337.json" >"$server_log" 2>&1 &
+  python3 -u "$mock_server" "$port_file" "$root/scripts/fixtures/models-catalogue-337.json" "$root/scripts/fixtures/models-catalogue-anthropic-101.json" >"$server_log" 2>&1 &
   server_pid=$!
   local ready_code=000 candidate_port=''
   for _ in {1..100}; do
@@ -129,6 +148,11 @@ assert_catalogue() {
     grep -Fq 'Could not parse catalogue' <<< "$output" || extra_ok=0
     if grep -Fq 'COUNTS ' <<< "$output"; then extra_ok=0; fi
   fi
+  if [[ "$scenario" == 'models-anthropic-fixture' ]]; then
+    grep -Fq 'Anthropic-style list: 101 entries; availability not reported; has_more=true; list is paginated and not complete' <<< "$output" || extra_ok=0
+    grep -Fq 'Availability cannot be determined from this catalogue response' <<< "$output" || extra_ok=0
+    if grep -Eq 'COUNTS |MISSING_AVAILABLE|HAS_AVAILABLE|NONE_AVAILABLE|Available catalogue ID:' <<< "$output"; then extra_ok=0; fi
+  fi
   if [[ "$rc" -eq "$expected_exit" && "$extra_ok" -eq 1 ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=%s)\n' "$name" "$rc"; tests_passed=$((tests_passed + 1))
   else
@@ -137,6 +161,7 @@ assert_catalogue() {
 }
 assert_catalogue '/v1/models available entry' models-available 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models realistic 337-entry fixture' models-fixture 'COUNTS total=337 available=102 unavailable=235 missing_available=0'
+assert_catalogue '/v1/models Anthropic-style 101-entry fixture' models-anthropic-fixture 'Anthropic-style list: 101 entries; availability not reported'
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models invalid JSON emits no counts' models-invalid-json 'WARN  Could not parse catalogue JSON or expected top-level data array; counts were not reported.'
