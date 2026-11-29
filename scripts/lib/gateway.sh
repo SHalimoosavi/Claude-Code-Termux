@@ -134,10 +134,8 @@ gateway_check_catalogue() {
   local counts
   counts=$(printf '%s\n' "$parsed" | grep '^COUNTS ' || true)
   [[ -n "$counts" ]] && gateway_report INFO "$counts"
-  local listed_models=0 available_models=0
-  if [[ "$counts" =~ (^|[[:space:]])available=([0-9]+) ]]; then
-    available_models="${BASH_REMATCH[2]}"
-  fi
+  local listed_models=0 total_model_ids=0
+  total_model_ids=$(grep -c '^MODEL ' <<< "$parsed" || true)
   while IFS= read -r line; do
     case "$line" in
       REASON\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
@@ -149,7 +147,7 @@ gateway_check_catalogue() {
         ;;
     esac
   done <<< "$parsed"
-  local remaining_models=$((available_models - listed_models))
+  local remaining_models=$((total_model_ids - listed_models))
   if (( remaining_models > 0 )); then
     gateway_report INFO "... and $remaining_models more (see the dashboard or GET /v1/models)"
   fi
