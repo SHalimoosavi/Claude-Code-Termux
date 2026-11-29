@@ -31,15 +31,23 @@ def main():
         print("EMPTY")
         return 0
 
-    # OpenAI-style catalogues expose an explicit boolean availability field.
-    if all(isinstance(item.get("available"), bool) for item in data):
+    # OpenAI-style catalogues may omit availability on individual entries.
+    availability_fields = [item["available"] for item in data if "available" in item]
+    if availability_fields:
+        if any(not isinstance(value, bool) for value in availability_fields):
+            print("COULD_NOT_PARSE")
+            return 0
         available = 0
         unavailable = 0
+        missing_available = 0
         missing_reason = 0
         missing_execution = 0
         reasons = collections.Counter()
         ids = []
         for item in data:
+            if "available" not in item:
+                missing_available += 1
+                continue
             if "unavailable_reason" not in item:
                 missing_reason += 1
             if "execution_status" not in item:
@@ -59,26 +67,32 @@ def main():
 
         print(
             f"COUNTS total={len(data)} available={available} unavailable={unavailable} "
-            f"missing_available=0 missing_unavailable_reason={missing_reason} "
+            f"missing_available={missing_available} missing_unavailable_reason={missing_reason} "
             f"missing_execution_status={missing_execution}"
         )
         for reason, count in sorted(reasons.items()):
             print(f"REASON {reason}={count}")
         for ident in sorted(set(ids)):
             print(f"MODEL {ident}")
-        print("HAS_AVAILABLE" if available else "NONE_AVAILABLE")
+        if missing_available:
+            print("MISSING_AVAILABLE")
+        elif available:
+            print("HAS_AVAILABLE")
+        else:
+            print("NONE_AVAILABLE")
         return 0
 
-    # Anthropic-style list responses have metadata but do not report availability.
+    # Anthropic-style list responses report model metadata, not availability.
     required = ("type", "id", "display_name", "created_at")
-    if (
-        all(all(key in item for key in required) for item in data)
-        and "has_more" in obj
-        and isinstance(obj["has_more"], bool)
-    ):
-        fields = [f"count={len(data)}", "availability=not_reported", f"has_more={str(obj['has_more']).lower()}"]
-        if obj["has_more"]:
-            fields.append("paginated=true")
+    if all(all(key in item for key in required) for item in data):
+        if "has_more" in obj and not isinstance(obj["has_more"], bool):
+            print("COULD_NOT_PARSE")
+            return 0
+        fields = [f"count={len(data)}", "availability=not_reported"]
+        if "has_more" in obj:
+            fields.append(f"has_more={str(obj['has_more']).lower()}")
+            if obj["has_more"]:
+                fields.append("paginated=true")
         print("ANTHROPIC_STYLE " + " ".join(fields))
         return 0
 
