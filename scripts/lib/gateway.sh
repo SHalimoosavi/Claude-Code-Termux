@@ -180,7 +180,7 @@ PY
   while IFS= read -r line; do
     case "$line" in
       REASON\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
-      MODEL\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
+      MODEL\ *) gateway_report INFO "Available catalogue ID: ${line#MODEL }";;
     esac
   done <<< "$parsed"
 
@@ -271,7 +271,7 @@ gateway_run_checks() {
   if [[ -n "${ANTHROPIC_MODEL-}" ]]; then
     gateway_check_messages "$base_url" "$ANTHROPIC_MODEL"
   else
-    gateway_report INFO 'ANTHROPIC_MODEL is UNSET; available catalogue IDs (if any) are listed above as suggestions.'
+    gateway_report INFO 'ANTHROPIC_MODEL is UNSET; available catalogue IDs (if any) are listed for inspection; no model recommendation is made.'
     gateway_check_route_only "$base_url"
   fi
 }
