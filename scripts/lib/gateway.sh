@@ -223,7 +223,6 @@ gateway_check_route_only() {
 }
 
 gateway_run_checks() {
-  local mode="$1"
   GATEWAY_PASS=0 GATEWAY_WARN=0 GATEWAY_FAIL=0
   gateway_install_traps
   if ! command -v curl >/dev/null 2>&1; then
