@@ -4,7 +4,12 @@ set -u
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=./scripts/lib/gateway.sh
-. "$script_dir/lib/gateway.sh"
+gateway_library="${GATEWAY_LIBRARY_PATH:-$script_dir/lib/gateway.sh}"
+if ! . "$gateway_library"; then
+  printf 'FAIL  Could not load scripts/lib/gateway.sh\\n'
+  printf 'Gateway summary: 0 PASS, 0 WARN, 1 FAIL\\n'
+  exit 1
+fi
 
 say() { printf '%s\n' "$*"; }
 version_or_missing() {
