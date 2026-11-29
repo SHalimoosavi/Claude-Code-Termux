@@ -202,7 +202,7 @@ assert_catalogue() {
   rc=$?
   local extra_ok=1
   if [[ "$scenario" == 'models-available' ]]; then
-    grep -Fq 'Available model ID: available-chat-model' <<< "$output" || extra_ok=0
+    grep -Fq 'Available catalogue ID: available-chat-model' <<< "$output" || extra_ok=0
   fi
   if [[ "$scenario" == 'models-none' ]]; then
     grep -Fq 'Unavailable reason count: no_key=1' <<< "$output" || extra_ok=0
