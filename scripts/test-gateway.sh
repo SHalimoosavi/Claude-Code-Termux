@@ -252,29 +252,14 @@ else
   printf 'FAIL: could not create auth header\n'; tests_failed=$((tests_failed + 1))
 fi
 
-printf '\nEnvironment detection with env -i:\n'
-expected='Linux/other'
-if [[ -r /etc/os-release ]] && grep -qi '^ID=kali$' /etc/os-release; then expected='Kali Linux'; fi
-if [[ -r /etc/os-release ]] && grep -qi '^ID=kali$' /etc/os-release; then
-  env_output=$(env -i PATH="$PATH" HOME="$HOME" bash "$root/scripts/preflight.sh")
-  if grep -Fq 'Environment: Kali Linux' <<< "$env_output"; then printf 'PASS: Kali detected from /etc/os-release with PREFIX unset\n'; tests_passed=$((tests_passed + 1)); else printf 'FAIL: env -i Kali detection\n'; tests_failed=$((tests_failed + 1)); fi
-else
-  env_output=$(env -i PATH="$PATH" HOME="$HOME" bash "$root/scripts/preflight.sh")
-  if grep -Fq 'Environment:' <<< "$env_output"; then printf 'PASS: env -i detection runs with PREFIX unset (host is not Kali)\n'; tests_passed=$((tests_passed + 1)); else printf 'FAIL: env -i detection\n'; tests_failed=$((tests_failed + 1)); fi
-fi
-
+printf '\nKali detection with env -i and PREFIX unset:\n'
+printf 'ID=kali\nPRETTY_NAME=Kali GNU/Linux (mock test fixture)\n' > "$tmpdir/kali-os-release"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
-  clean_output=$(env -i PATH="$PATH" HOME="$HOME" bash "$root/scripts/$script" 2>&1)
-  if [[ "$expected" == 'Kali Linux' ]]; then
-    if grep -Fq 'Kali Linux' <<< "$clean_output"; then
-      printf 'PASS: %s detects Kali from /etc/os-release with PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
-    else
-      printf 'FAIL: %s did not detect Kali with env -i\n' "$script"; tests_failed=$((tests_failed + 1))
-    fi
-  elif [[ -n "$clean_output" ]]; then
-    printf 'PASS: %s runs with env -i and PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
+  clean_output=$(env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/kali-os-release" bash "$root/scripts/$script" 2>&1)
+  if grep -Fq 'Kali Linux' <<< "$clean_output"; then
+    printf 'PASS: %s detects Kali from os-release with PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
   else
-    printf 'FAIL: %s env -i output empty\n' "$script"; tests_failed=$((tests_failed + 1))
+    printf 'FAIL: %s Kali env -i detection\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
   fi
 done
 
