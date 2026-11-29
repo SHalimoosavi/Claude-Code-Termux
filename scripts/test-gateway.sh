@@ -200,7 +200,6 @@ for url in 'http://127.0.0.1@evil.com' 'http://localhost.evil.com' 'https://exam
 done
 
 printf '\nPrivate auth header check:\n'
-gateway_install_traps
 if gateway_prepare_auth "$sentinel"; then
   header_mode=$(stat -c '%a' "$GATEWAY_HEADER_FILE")
   if [[ "$header_mode" == '600' ]] && grep -Fq 'Authorization: Bearer ' "$GATEWAY_HEADER_FILE"; then
@@ -208,6 +207,7 @@ if gateway_prepare_auth "$sentinel"; then
   else
     printf 'FAIL: auth header mode or format\n'; tests_failed=$((tests_failed + 1))
   fi
+  gateway_cleanup
 else
   printf 'FAIL: could not create auth header\n'; tests_failed=$((tests_failed + 1))
 fi
