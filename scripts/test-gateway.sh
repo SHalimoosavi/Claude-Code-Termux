@@ -87,6 +87,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, "not-json", raw=True)
         elif scenario == "wrong-shape-200":
             self.send_json(200, {"type":"error","content":[]})
+        elif scenario == "route-200":
+            self.send_json(200, {"type":"message","content":[]})
+        elif scenario == "route-401":
+            self.send_json(401, {"error":"unauthorized"})
+        elif scenario == "route-403":
+            self.send_json(403, {"error":"forbidden"})
         elif scenario == "401":
             self.send_json(401, {"error":"unauthorized"})
         elif scenario == "403":
@@ -205,6 +211,24 @@ assert_route_only() {
   fi
 }
 assert_route_only
+
+
+assert_route_status() {
+  local scenario="$1" expected_exit="$2" expected_line="$3"
+  local output rc
+  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
+  rc=$?
+  if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output"; then
+    printf 'PASS: route-only %s status mapping (exit=%s)\\n' "$scenario" "$rc"
+    tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: route-only %s status mapping (exit=%s)\\n%s\\n' "$scenario" "$rc" "$output"
+    tests_failed=$((tests_failed + 1))
+  fi
+}
+assert_route_status route-200 0 'WARN  Messages API route responded HTTP 200.'
+assert_route_status route-401 1 'FAIL  Gateway rejected credentials (HTTP 401).'
+assert_route_status route-403 1 'FAIL  Gateway rejected credentials (HTTP 403).'
 
 
 printf '\nLoopback URL validation:\n'
