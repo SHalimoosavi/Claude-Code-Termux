@@ -8,6 +8,11 @@ root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 command -v python3 >/dev/null 2>&1 || { printf 'FAIL: python3 is required for mock-server tests\n'; exit 1; }
 command -v curl >/dev/null 2>&1 || { printf 'FAIL: curl is required for mock-server tests\n'; exit 1; }
+command -v timeout >/dev/null 2>&1 || { printf 'FAIL: timeout is required to bound each mock test\n'; exit 1; }
+
+run_bounded() {
+  timeout --signal=TERM --kill-after=2s 30s "$@"
+}
 
 umask 077
 tmpdir=$(mktemp -d) || exit 1
