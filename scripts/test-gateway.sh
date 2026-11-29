@@ -206,7 +206,7 @@ assert_route_only() {
     printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\n'
     tests_passed=$((tests_passed + 1))
   else
-    printf 'FAIL: route-only HTTP 400 mapping (exit=%s)\\n%s\\n' "$rc" "$output"
+    printf 'FAIL: route-only HTTP 400 mapping (exit=%s)\n%s\n' "$rc" "$output"
     tests_failed=$((tests_failed + 1))
   fi
 }
@@ -219,10 +219,10 @@ assert_route_status() {
   output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output"; then
-    printf 'PASS: route-only %s status mapping (exit=%s)\\n' "$scenario" "$rc"
+    printf 'PASS: route-only %s status mapping (exit=%s)\n' "$scenario" "$rc"
     tests_passed=$((tests_passed + 1))
   else
-    printf 'FAIL: route-only %s status mapping (exit=%s)\\n%s\\n' "$scenario" "$rc" "$output"
+    printf 'FAIL: route-only %s status mapping (exit=%s)\n%s\n' "$scenario" "$rc" "$output"
     tests_failed=$((tests_failed + 1))
   fi
 }
