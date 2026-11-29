@@ -52,7 +52,7 @@ The script uses `available` and `unavailable_reason` only when present with the 
 | HTTP 200, valid data array, at least one `available=true` | PASS — token accepted and available entry exists | no failure |
 | Empty list | WARN — catalogue empty | zero |
 | No entries with `available=true` | WARN — unavailable reason counts shown where present | zero |
-| One or more entries missing boolean `available` | WARN — build-specific field absent | zero |
+| One or more entries missing an observed metadata field (`available`, `unavailable_reason`, or `execution_status`) | WARN — build-specific field absent | zero |
 | 401 or 403 | FAIL — gateway rejected credentials | non-zero |
 | Connection/DNS/TLS/timeout error | FAIL — catalogue transport failure | non-zero |
 | Other non-200 response | WARN unless 5xx, which is FAIL | as mapped |
