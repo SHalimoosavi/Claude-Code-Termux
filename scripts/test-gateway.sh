@@ -58,6 +58,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, {"data":[]})
             elif scenario == "models-field-absent":
                 self.send_json(200, {"data":[{"id":"unknown-model"}]})
+            elif scenario == "models-reason-absent":
+                self.send_json(200, {"data":[{"id":"model-a","available":False,"execution_status":"needsKey"}]})
+            elif scenario == "models-execution-absent":
+                self.send_json(200, {"data":[{"id":"model-a","available":False,"unavailable_reason":"no_key"}]})
             elif scenario == "models-unauthorized":
                 self.send_json(401, {"error":"unauthorized"})
             elif scenario == "models-forbidden":
@@ -165,7 +169,15 @@ assert_catalogue() {
   local output rc
   output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
-  if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
+  local extra_ok=1
+  if [[ "$scenario" == 'models-available' ]]; then
+    grep -Fq 'Available model ID: available-chat-model' <<< "$output" || extra_ok=0
+  fi
+  if [[ "$scenario" == 'models-none' ]]; then
+    grep -Fq 'Unavailable reason count: no_key=1' <<< "$output" || extra_ok=0
+    grep -Fq 'Unavailable reason count: needsKey=1' <<< "$output" || extra_ok=0
+  fi
+  if [[ "$rc" -eq "$expected_exit" && "$extra_ok" -eq 1 ]] && grep -Fq "$expected" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=%s)\n' "$name" "$rc"; tests_passed=$((tests_passed + 1))
   else
     printf 'FAIL: %s (exit=%s)\n%s\n' "$name" "$rc" "$output"; tests_failed=$((tests_failed + 1))
@@ -175,6 +187,8 @@ assert_catalogue '/v1/models available entry' models-available 'PASS  Models cat
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
+assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
+assert_catalogue '/v1/models missing execution_status' models-execution-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
