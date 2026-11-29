@@ -107,6 +107,7 @@ Do not include credential values or full environment dumps in the evidence.
 The supported method in `skills/claude-code-termux/SKILL.md` is a personal symlink. It assumes the repository is at `$HOME/Claude-Code-Termux`, refuses to replace an existing entry, and keeps repository-level documentation links available. If the check reports an existing path, stop and inspect it; do not delete or overwrite it.
 
 ```bash
+bash <<'EOF'
 # [KALI LINUX]
 REPO="$HOME/Claude-Code-Termux"
 SKILL_LINK="$HOME/.claude/skills/claude-code-termux"
@@ -127,6 +128,7 @@ fi
 ln -s "$REPO/skills/claude-code-termux" "$SKILL_LINK"
 test -f "$SKILL_LINK/SKILL.md"
 test -f "$SKILL_LINK/../../docs/verification.md"
+EOF
 ```
 
 Start Claude Code from the repository checkout. Use **default permission prompts**; **auto mode must be OFF**. In Claude Code, use **Shift+Tab** to cycle permission modes if needed and confirm the normal/default permission mode is active. Do not rely on auto mode as a safety control.
@@ -265,6 +267,7 @@ fi
 In a **second Termux session**, enter the phone's current Wi-Fi IPv4 address when prompted. The input is validated as an IPv4 address before it is used in the URL.
 
 ```bash
+bash <<'EOF'
 # [TERMUX]
 read -rp "Phone Wi-Fi IPv4 address: " PHONE_IP
 python3 -c 'import ipaddress,sys; ipaddress.IPv4Address(sys.argv[1])' "$PHONE_IP" || {
@@ -272,6 +275,7 @@ python3 -c 'import ipaddress,sys; ipaddress.IPv4Address(sys.argv[1])' "$PHONE_IP
   exit 1
 }
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 "http://$PHONE_IP:8099/"
+EOF
 ```
 
 **Expected positive-control result: HTTP 200.** This proves that the selected address and this phone-local test-server method work for this test. If it fails, record the actual curl error/status and mark the gateway IP comparison **INVALID**; do not interpret a gateway timeout as proof of loopback binding.
@@ -293,6 +297,7 @@ If `rmdir` says the directory is not empty, stop and inspect it; do not replace 
 Start FreeLLMAPI using the reviewed setup reference and its normal/default HOST behaviour (do not assume the effective address from configuration alone). Keep it running in its foreground session. In a second Termux session, enter and validate the current Wi-Fi IPv4 address, then make unauthenticated requests to loopback and the phone's Wi-Fi address. These requests intentionally omit credentials.
 
 ```bash
+bash <<'EOF'
 # [TERMUX]
 read -rp "Phone Wi-Fi IPv4 address: " PHONE_IP
 python3 -c 'import ipaddress,sys; ipaddress.IPv4Address(sys.argv[1])' "$PHONE_IP" || {
@@ -303,6 +308,7 @@ printf 'Loopback: '
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 http://127.0.0.1:3001/v1/models
 printf 'Phone Wi-Fi IP: '
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 "http://$PHONE_IP:3001/v1/models"
+EOF
 ```
 
 With no API key supplied, **HTTP 401 on loopback is the expected positive response** if the gateway is listening and requires authentication. A phone-IP 401 means that endpoint also answered on the network; it does not mean authentication succeeded. HTTP 000 means curl did not receive an HTTP response; record the underlying curl message too.
@@ -324,6 +330,7 @@ EOF
 With the server running, repeat the two unauthenticated requests from the phone. Re-enter the current Wi-Fi IP; do not reuse a stale address after changing networks.
 
 ```bash
+bash <<'EOF'
 # [TERMUX]
 read -rp "Phone Wi-Fi IPv4 address: " PHONE_IP
 python3 -c 'import ipaddress,sys; ipaddress.IPv4Address(sys.argv[1])' "$PHONE_IP" || {
@@ -334,6 +341,7 @@ printf 'Loopback: '
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 http://127.0.0.1:3001/v1/models
 printf 'Phone Wi-Fi IP: '
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 "http://$PHONE_IP:3001/v1/models"
+EOF
 ```
 
 Interpret the observed pair alongside the positive control:
