@@ -168,7 +168,10 @@ elif available:
 else:
     print("NONE_AVAILABLE")
 PY
-)
+) || {
+    gateway_report WARN 'Could not parse catalogue JSON; counts were not reported.'
+    return
+  }
   case "$parsed" in
     COULD_NOT_PARSE) gateway_report WARN 'Could not parse catalogue JSON or expected top-level data array; counts were not reported.'; return;;
     EMPTY) gateway_report WARN 'Models catalogue is empty (0 models).'; return;;
