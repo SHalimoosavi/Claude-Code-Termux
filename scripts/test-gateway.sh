@@ -176,6 +176,21 @@ assert_catalogue '/v1/models missing available field' models-field-absent 'WARN 
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
+assert_route_only() {
+  local output rc
+  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/default-route" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
+  rc=$?
+  if [[ "$rc" -eq 0 ]] && grep -Fq 'WARN  Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid' <<< "$output"; then
+    printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\\n'
+    tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: route-only HTTP 400 mapping (exit=%s)\\n%s\\n' "$rc" "$output"
+    tests_failed=$((tests_failed + 1))
+  fi
+}
+assert_route_only
+
+
 printf '\nLoopback URL validation:\n'
 for url in 'http://localhost' 'http://localhost:3001' 'http://127.0.0.1:3001' 'http://[::1]:3001'; do
   if gateway_is_loopback_url "$url"; then printf 'PASS: accepted %s\n' "$url"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: rejected valid %s\n' "$url"; tests_failed=$((tests_failed + 1)); fi
