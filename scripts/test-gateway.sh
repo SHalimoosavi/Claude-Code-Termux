@@ -85,23 +85,25 @@ tests_passed=0
 tests_failed=0
 
 # An unparsable sourced library must fail closed in both public diagnostics.
-printf 'if then\\n' > "$tmpdir/unparseable-gateway.sh"
+printf 'if then\n' > "$tmpdir/unparseable-gateway.sh"
 for script in verify-installation.sh diagnose.sh; do
   output=$(run_bounded env GATEWAY_LIBRARY_PATH="$tmpdir/unparseable-gateway.sh" bash "$root/scripts/$script" 2>&1)
   rc=$?
-  if [[ "$rc" -eq 1 ]] &&
-     grep -Fq 'FAIL  Could not load scripts/lib/gateway.sh' <<< "$output"; then
-    if [[ "$script" == verify-installation.sh ]]; then
-      grep -Fq 'Summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output" || rc=99
-    else
-      grep -Fq 'Gateway summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output" || rc=99
+  load_ok=0
+  if [[ "$rc" -eq 1 ]] && grep -Fq 'FAIL  Could not load scripts/lib/gateway.sh' <<< "$output"; then
+    if [[ "$script" == verify-installation.sh ]] &&
+       grep -Fq 'Summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output"; then
+      load_ok=1
+    elif [[ "$script" == diagnose.sh ]] &&
+         grep -Fq 'Gateway summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output"; then
+      load_ok=1
     fi
   fi
-  if [[ "$rc" -eq 1 ]]; then
-    printf 'PASS: %s fails closed when gateway library is unparsable (exit=1)\\n' "$script"
+  if [[ "$load_ok" -eq 1 ]]; then
+    printf 'PASS: %s fails closed when gateway library is unparsable (exit=1)\n' "$script"
     tests_passed=$((tests_passed + 1))
   else
-    printf 'FAIL: %s did not fail closed on an unparsable gateway library (exit=%s)\\n%s\\n' "$script" "$rc" "$output"
+    printf 'FAIL: %s did not fail closed on an unparsable gateway library (exit=%s)\n%s\n' "$script" "$rc" "$output"
     tests_failed=$((tests_failed + 1))
   fi
 done
