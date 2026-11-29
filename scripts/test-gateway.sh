@@ -174,6 +174,29 @@ assert_catalogue '/v1/models missing execution_status' models-execution-absent '
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
+assert_available_model_list_cap() {
+  local script output rc listed
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
+  for script in verify-installation.sh diagnose.sh; do
+    output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/models-fixture" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/$script" 2>&1)
+    rc=$?
+    listed=$(grep -c '^INFO  Available catalogue ID:' <<< "$output" || true)
+    if [[ "$rc" -eq 0 ]] &&
+       [[ "$listed" -eq 10 ]] &&
+       grep -Fq 'COUNTS total=337 available=102 unavailable=235 missing_available=0' <<< "$output" &&
+       grep -Fq 'INFO  ... and 92 more (see the dashboard or GET /v1/models)' <<< "$output" &&
+       grep -Fq 'INFO  Listed as available does not guarantee a request will succeed, and does not mean the model suits coding. Some entries are safety/guard classifiers.' <<< "$output"; then
+      printf 'PASS: %s caps available model IDs at 10, reports 92 more, retains counts and caveat\n' "$script"
+      tests_passed=$((tests_passed + 1))
+    else
+      printf 'FAIL: %s available model list cap (exit=%s; listed=%s)\n%s\n' "$script" "$rc" "$listed" "$output"
+      tests_failed=$((tests_failed + 1))
+    fi
+  done
+  stop_mock_server
+}
+assert_available_model_list_cap
+
 assert_route_only() {
   local output rc
   if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
