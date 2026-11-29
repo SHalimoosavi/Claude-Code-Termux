@@ -98,9 +98,10 @@ gateway_check_catalogue() {
   esac
 
   if ! command -v python3 >/dev/null 2>&1; then
-    gateway_report WARN 'Models catalogue returned HTTP 200, but python3 is unavailable to validate its JSON schema.'
+    gateway_report WARN 'Models catalogue returned HTTP 200, but python3 is unavailable to parse its JSON.'
     return
   fi
+
   local parsed
   parsed=$(python3 - "$GATEWAY_RESPONSE_FILE" <<'PY'
 import collections
@@ -112,7 +113,7 @@ try:
     with open(sys.argv[1], encoding="utf-8") as stream:
         obj = json.load(stream)
     if not isinstance(obj, dict) or not isinstance(obj.get("data"), list):
-        raise ValueError("top-level data array missing")
+        raise ValueError("expected top-level data array")
     data = obj["data"]
 except Exception:
     print("COULD_NOT_PARSE")
@@ -172,16 +173,20 @@ PY
     COULD_NOT_PARSE) gateway_report WARN 'Could not parse catalogue JSON or expected top-level data array; counts were not reported.'; return;;
     EMPTY) gateway_report WARN 'Models catalogue is empty (0 models).'; return;;
   esac
+
   local counts
-  counts=$(printf '%s\n' "$parsed" | grep '^COUNTS ' || true)
+  counts=$(printf '%s\\n' "$parsed" | grep '^COUNTS ' || true)
   [[ -n "$counts" ]] && gateway_report INFO "$counts"
   while IFS= read -r line; do
     case "$line" in
-      REASON\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
-      MODEL\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
+      REASON\\ *) gateway_report INFO "Unavailable reason count: ${line#REASON }";;
+      MODEL\\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
     esac
   done <<< "$parsed"
-  if grep -q '^MISSING_AVAILABLE
+
+  if grep -q '^MISSING_AVAILABLE$' <<< "$parsed"; then
+    gateway_report WARN 'Some catalogue entries lack a boolean available field; this field is observed on one FreeLLMAPI build.'
+  elif grep -q '^HAS_AVAILABLE$' <<< "$parsed"; then
     gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
   else
     gateway_report WARN 'Models catalogue is reachable, but no entries have available=true.'
