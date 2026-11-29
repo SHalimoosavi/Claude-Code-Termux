@@ -22,132 +22,45 @@ server_log="$tmpdir/server.log"
 server_pid=''
 
 cleanup_test() {
-  if [[ -n "$server_pid" ]]; then
-    kill "$server_pid" 2>/dev/null || true
-    wait "$server_pid" 2>/dev/null || true
-    server_pid=''
-  fi
+  stop_mock_server
   rm -rf -- "$tmpdir"
 }
 trap cleanup_test EXIT
 trap 'cleanup_test; exit 130' INT
 trap 'cleanup_test; exit 143' TERM
 
-python3 -u - "$port_file" "$root/scripts/fixtures/models-catalogue-337.json" >"$server_log" 2>&1 <<'PY' &
-import json, sys, time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-
-port_file = sys.argv[1]
-fixture_file = sys.argv[2]
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *_):
-        pass
-    def auth_ok(self):
-        return self.headers.get("Authorization") == "Bearer TEST_SENTINEL_DO_NOT_PRINT_9f6c2d" and self.headers.get("anthropic-version") == "2023-06-01"
-    def send_json(self, code, value, raw=False):
-        body = value if raw else json.dumps(value)
-        if isinstance(body, str):
-            body = body.encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-    def do_GET(self):
-        if self.path == '/__ready__':
-            self.send_response(204)
-            self.send_header('Content-Length', '0')
-            self.end_headers()
-            return
-        if not self.auth_ok():
-            self.send_json(401, {"error":"missing or incorrect auth/version headers"})
-            return
-        scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
-        if self.path.endswith("/v1/models"):
-            if scenario == "models-invalid-json":
-                self.send_json(200, "not-json", raw=True)
-            elif scenario == "models-fixture":
-                with open(fixture_file, encoding='utf-8') as fixture:
-                    self.send_json(200, json.load(fixture))
-            elif scenario == "models-available":
-                self.send_json(200, {"data":[{"id":"available-chat-model","available":True,"unavailable_reason":None,"execution_status":"ready"},{"id":"locked-model","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"}]})
-            elif scenario == "models-none":
-                self.send_json(200, {"data":[{"id":"locked-a","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"},{"id":"locked-b","available":False,"unavailable_reason":"needsKey","execution_status":"needsKey"}]})
-            elif scenario == "models-empty":
-                self.send_json(200, {"data":[]})
-            elif scenario == "models-field-absent":
-                self.send_json(200, {"data":[{"id":"unknown-model"}]})
-            elif scenario == "models-reason-absent":
-                self.send_json(200, {"data":[{"id":"model-a","available":True}]})
-            elif scenario == "models-execution-absent":
-                self.send_json(200, {"data":[{"id":"model-a","available":True,"unavailable_reason":None}]})
-            elif scenario == "models-unauthorized":
-                self.send_json(401, {"error":"unauthorized"})
-            elif scenario == "models-forbidden":
-                self.send_json(403, {"error":"forbidden"})
-            else:
-                self.send_json(200, {"data":[{"id":"mock-model","available":True,"unavailable_reason":None,"execution_status":"ready"}]})
-        else:
-            self.send_json(404, {"error":"not found"})
-    def do_POST(self):
-        if not self.auth_ok():
-            self.send_json(401, {"error":"missing or incorrect auth/version headers"})
-            return
-        scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
-        length = int(self.headers.get("Content-Length", "0"))
-        self.rfile.read(length)
-        if scenario == "timeout":
-            time.sleep(4)
-            try: self.send_json(200, {"type":"message","content":[]})
-            except (BrokenPipeError, ConnectionResetError): pass
-        elif scenario == "valid-200":
-            self.send_json(200, {"type":"message","content":[{"type":"text","text":"OK"}]})
-        elif scenario == "invalid-200":
-            self.send_json(200, "not-json", raw=True)
-        elif scenario == "wrong-shape-200":
-            self.send_json(200, {"type":"error","content":[]})
-        elif scenario == "route-200":
-            self.send_json(200, {"type":"message","content":[]})
-        elif scenario == "route-401":
-            self.send_json(401, {"error":"unauthorized"})
-        elif scenario == "route-403":
-            self.send_json(403, {"error":"forbidden"})
-        elif scenario == "401":
-            self.send_json(401, {"error":"unauthorized"})
-        elif scenario == "403":
-            self.send_json(403, {"error":"forbidden"})
-        elif scenario == "404":
-            self.send_json(404, {"error":"model not found"})
-        elif scenario == "429":
-            self.send_json(429, {"error":"rate limited"})
-        elif scenario == "500":
-            self.send_json(500, {"error":"provider error"})
-        else:
-            self.send_json(400, {"error":"invalid request"})
-server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-with open(port_file, "w") as f:
-    f.write(str(server.server_address[1]))
-server.serve_forever()
-PY
-server_pid=$!
-
-ready_code=000
-for _ in {1..100}; do
-  if [[ -s "$port_file" ]]; then
-    candidate_port=$(cat "$port_file")
-    ready_code=$(curl --silent --output /dev/null --connect-timeout 0.2 --max-time 0.5 --write-out '%{http_code}' "http://127.0.0.1:$candidate_port/__ready__" 2>/dev/null || true)
-    if [[ "$ready_code" != '000' && -n "$ready_code" ]]; then break; fi
+stop_mock_server() {
+  if [[ -n "$server_pid" ]]; then
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    server_pid=''
   fi
-  sleep 0.1
-done
-if [[ ! -s "$port_file" || "$ready_code" == '000' ]]; then
-  printf 'FAIL: mock server did not start\n'
-  cat "$server_log"
-  exit 1
-fi
-port=$(cat "$port_file")
-base="http://127.0.0.1:$port"
-printf 'PASS: mock server ready on ephemeral loopback port\n'
+}
+
+start_mock_server() {
+  port_file="$tmpdir/port-$RANDOM-$RANDOM"
+  server_log="$tmpdir/server-$RANDOM.log"
+  python3 -u "$root/scripts/fixtures/mock_gateway.py" "$port_file" "$root/scripts/fixtures/models-catalogue-337.json" >"$server_log" 2>&1 &
+  server_pid=$!
+  local ready_code=000 candidate_port=''
+  for _ in {1..100}; do
+    if [[ -s "$port_file" ]]; then
+      candidate_port=$(cat "$port_file")
+      ready_code=$(curl --silent --output /dev/null --connect-timeout 0.3 --max-time 0.7 --write-out '%{http_code}' "http://127.0.0.1:$candidate_port/__ready__" 2>/dev/null || true)
+      if [[ "$ready_code" == '204' ]]; then break; fi
+    fi
+    sleep 0.1
+  done
+  if [[ ! -s "$port_file" || "$ready_code" != '204' ]]; then
+    printf 'FAIL: mock server readiness failed\n'
+    cat "$server_log"
+    stop_mock_server
+    return 1
+  fi
+  port="$candidate_port"
+  base="http://127.0.0.1:$port"
+  printf 'PASS: isolated mock server ready on ephemeral loopback port\n'
+}
 sentinel='TEST_SENTINEL_DO_NOT_PRINT_9f6c2d'
 tests_passed=0
 tests_failed=0
@@ -155,9 +68,11 @@ tests_failed=0
 assert_case() {
   local name="$1" scenario="$2" expected_exit="$3" expected_line="$4" timeout_override="${5:-}"
   local output rc
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
   output=$(run_bounded env ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL='mock-model' \
     GATEWAY_MESSAGE_TIMEOUT="${timeout_override:-20}" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
+  stop_mock_server
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
     printf 'PASS: %s (exit=%s; expected line found)\n' "$name" "$rc"
     tests_passed=$((tests_passed + 1))
@@ -198,8 +113,12 @@ fi
 assert_catalogue() {
   local name="$1" scenario="$2" expected="$3" expected_exit="${4:-0}"
   local output rc
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
   output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
+  stop_mock_server
+  stop_mock_server
   local extra_ok=1
   if [[ "$scenario" == 'models-available' ]]; then
     grep -Fq 'Available catalogue ID: available-chat-model' <<< "$output" || extra_ok=0
@@ -231,8 +150,10 @@ assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejec
 
 assert_route_only() {
   local output rc
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
   output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/default-route" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
+  stop_mock_server
   if [[ "$rc" -eq 0 ]] && grep -Fq 'WARN  Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid' <<< "$output"; then
     printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\n'
     tests_passed=$((tests_passed + 1))
@@ -312,8 +233,10 @@ printf '\nSecret and Git identity sentinel checks across all three scripts:\n'
 git_email_sentinel='GIT_EMAIL_SENTINEL_73c91a@example.invalid'
 git config --file "$tmpdir/gitconfig" user.email "$git_email_sentinel"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); continue; fi
   output=$(run_bounded env ANTHROPIC_BASE_URL="$base/models-available" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model \
     GIT_CONFIG_GLOBAL="$tmpdir/gitconfig" bash "$root/scripts/$script" 2>&1)
+  stop_mock_server
   if ! grep -Fq "$sentinel" <<< "$output" && ! grep -Fq "$git_email_sentinel" <<< "$output"; then
     printf 'PASS: %s does not print token or Git email sentinels\n' "$script"; tests_passed=$((tests_passed + 1))
   else
