@@ -174,7 +174,7 @@ assert_catalogue() {
 assert_catalogue '/v1/models available entry' models-available 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
-assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing the available boolean'
+assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
