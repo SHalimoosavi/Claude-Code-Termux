@@ -103,26 +103,33 @@ gateway_check_catalogue() {
   fi
   local parsed
   parsed=$(python3 - "$GATEWAY_RESPONSE_FILE" <<'PY'
-import collections, json, re, sys
+import collections
+import json
+import re
+import sys
+
 try:
-    with open(sys.argv[1], encoding="utf-8") as f:
-        obj = json.load(f)
+    with open(sys.argv[1], encoding="utf-8") as stream:
+        obj = json.load(stream)
+    if not isinstance(obj, dict) or not isinstance(obj.get("data"), list):
+        raise ValueError("top-level data array missing")
+    data = obj["data"]
 except Exception:
-    print("INVALID_JSON")
-    raise SystemExit
-data = obj.get("data") if isinstance(obj, dict) else None
-if not isinstance(data, list):
-    print("INVALID_DATA")
-    raise SystemExit
+    print("COULD_NOT_PARSE")
+    raise SystemExit(0)
+
 if not data:
     print("EMPTY")
-    raise SystemExit
+    raise SystemExit(0)
+
 available = 0
+unavailable = 0
 missing_available = 0
 missing_reason = 0
 missing_execution = 0
 reasons = collections.Counter()
 ids = []
+
 for item in data:
     if not isinstance(item, dict) or not isinstance(item.get("available"), bool):
         missing_available += 1
@@ -137,18 +144,24 @@ for item in data:
         if isinstance(ident, str) and re.fullmatch(r"[A-Za-z0-9._:/-]{1,160}", ident):
             ids.append(ident)
     else:
+        unavailable += 1
         reason = item.get("unavailable_reason")
         if isinstance(reason, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", reason):
             reasons[reason] += 1
         else:
             reasons["unspecified"] += 1
-print(f"COUNTS total={len(data)} available={available} unavailable={len(data)-available} missing_available={missing_available} missing_unavailable_reason={missing_reason} missing_execution_status={missing_execution}")
+
+print(
+    f"COUNTS total={len(data)} available={available} unavailable={unavailable} "
+    f"missing_available={missing_available} missing_unavailable_reason={missing_reason} "
+    f"missing_execution_status={missing_execution}"
+)
 for reason, count in sorted(reasons.items()):
     print(f"REASON {reason}={count}")
 for ident in sorted(set(ids)):
     print(f"MODEL {ident}")
-if missing_available or missing_reason or missing_execution:
-    print("SCHEMA_MISSING")
+if missing_available:
+    print("MISSING_AVAILABLE")
 elif available:
     print("HAS_AVAILABLE")
 else:
@@ -156,8 +169,7 @@ else:
 PY
 )
   case "$parsed" in
-    INVALID_JSON) gateway_report WARN 'Models catalogue HTTP 200 body is not valid JSON.'; return;;
-    INVALID_DATA) gateway_report WARN 'Models catalogue JSON lacks the expected data array; schema is unverified.'; return;;
+    COULD_NOT_PARSE) gateway_report WARN 'Could not parse catalogue JSON or expected top-level data array; counts were not reported.'; return;;
     EMPTY) gateway_report WARN 'Models catalogue is empty (0 models).'; return;;
   esac
   local counts
@@ -169,9 +181,197 @@ PY
       MODEL\ *) gateway_report INFO "Available model ID: ${line#MODEL }";;
     esac
   done <<< "$parsed"
-  if grep -q '^SCHEMA_MISSING$' <<< "$parsed"; then
-    gateway_report WARN 'Models catalogue is missing one or more observed metadata fields (available, unavailable_reason, execution_status); fields are build-specific.'
-  elif grep -q '^HAS_AVAILABLE$' <<< "$parsed"; then
+  if grep -q '^MISSING_AVAILABLE
+    gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
+  else
+    gateway_report WARN 'Models catalogue is reachable, but no entries have available=true.'
+  fi
+}
+
+# Messages status mapping (see docs/verification.md):
+# 2xx + JSON type=message/content[] => PASS; malformed 2xx => WARN;
+# 401/403, 404, 5xx, and transport failures => FAIL; 429 => WARN.
+gateway_check_messages() {
+  local base_url="$1" model="$2"
+  local payload
+  payload=$(python3 - "$model" <<'PY'
+import json, sys
+print(json.dumps({"model": sys.argv[1], "max_tokens": 1, "messages": [{"role": "user", "content": "Reply with OK."}]}))
+PY
+) || { gateway_report WARN 'Model request skipped: python3 is unavailable to encode the JSON request safely.'; return; }
+  gateway_request POST "$base_url/v1/messages" "$payload" "${GATEWAY_MESSAGE_TIMEOUT:-20}"
+  case "$GATEWAY_HTTP_CODE" in
+    000) gateway_report FAIL 'Messages API request failed: connection refused, DNS, TLS, or timeout error.';;
+    401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
+    404) gateway_report FAIL 'Model not found or route unavailable (HTTP 404).';;
+    429) gateway_report WARN 'Messages API is reachable but rate-limited (HTTP 429).';;
+    5[0-9][0-9]) gateway_report FAIL "Gateway/provider error (HTTP $GATEWAY_HTTP_CODE).";;
+    2[0-9][0-9])
+      local shape
+      shape=$(gateway_parse_message_shape "$GATEWAY_RESPONSE_FILE") || {
+        gateway_report WARN 'Messages API returned 2xx, but python3 is unavailable to validate the JSON response shape.'
+        return
+      }
+      if [[ "$shape" == 'VALID' ]]; then
+        gateway_report PASS "Messages API returned a valid Messages response (HTTP $GATEWAY_HTTP_CODE)."
+      else
+        gateway_report WARN "Messages API returned HTTP $GATEWAY_HTTP_CODE, but the body is invalid JSON or lacks type=message and a content array."
+      fi
+      ;;
+    *) gateway_report WARN "Messages API returned HTTP $GATEWAY_HTTP_CODE; model request success was not established.";;
+  esac
+}
+
+# Route-only mapping: 400 => WARN; 401/403, 5xx, transport => FAIL;
+# every other status => WARN. This probe NEVER PASSes and cannot validate a token.
+gateway_check_route_only() {
+  local base_url="$1"
+  gateway_request POST "$base_url/v1/messages" '{}' 15
+  case "$GATEWAY_HTTP_CODE" in
+    000) gateway_report FAIL 'Messages API route probe failed: connection, DNS, TLS, or timeout error.';;
+    401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
+    5[0-9][0-9]) gateway_report FAIL "Gateway/provider error (HTTP $GATEWAY_HTTP_CODE).";;
+    400) gateway_report WARN 'Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid; only a 2xx model request can.';;
+    404) gateway_report WARN 'Messages API route returned HTTP 404; route availability is unverified. This probe cannot confirm that the token is valid.';;
+    429) gateway_report WARN 'Messages API route is rate-limited (HTTP 429); this probe cannot confirm that the token is valid.';;
+    *) gateway_report WARN "Messages API route responded HTTP $GATEWAY_HTTP_CODE. Route-only probes never PASS and cannot confirm that the token is valid; only a 2xx model request can.";;
+  esac
+}
+
+gateway_run_checks() {
+  GATEWAY_PASS=0 GATEWAY_WARN=0 GATEWAY_FAIL=0
+  gateway_install_traps
+  if ! command -v curl >/dev/null 2>&1; then
+    gateway_report WARN 'Gateway checks skipped: curl is unavailable.'
+    return
+  fi
+  if [[ -z "${ANTHROPIC_BASE_URL-}" ]]; then
+    gateway_report WARN 'Gateway checks skipped: ANTHROPIC_BASE_URL is UNSET.'
+    return
+  fi
+  local base_url="${ANTHROPIC_BASE_URL%/}"
+  if ! gateway_is_loopback_url "$base_url"; then
+    gateway_report WARN 'Gateway checks skipped: configured base URL is not an accepted loopback URL; refusing to send credentials.'
+    return
+  fi
+  if [[ -z "${ANTHROPIC_AUTH_TOKEN-}" ]]; then
+    gateway_report WARN 'Gateway checks skipped: ANTHROPIC_AUTH_TOKEN is UNSET.'
+    return
+  fi
+  if ! gateway_prepare_auth "$ANTHROPIC_AUTH_TOKEN"; then
+    gateway_report WARN 'Gateway checks skipped: could not create a private temporary auth header.'
+    return
+  fi
+  gateway_check_catalogue "$base_url"
+  if [[ -n "${ANTHROPIC_MODEL-}" ]]; then
+    gateway_check_messages "$base_url" "$ANTHROPIC_MODEL"
+  else
+    gateway_report INFO 'ANTHROPIC_MODEL is UNSET; available catalogue IDs (if any) are listed above as suggestions.'
+    gateway_check_route_only "$base_url"
+  fi
+}
+
+gateway_exit_code() {
+  (( GATEWAY_FAIL > 0 )) && return 1
+  return 0
+}
+ <<< "$parsed"; then
+    gateway_report WARN 'Models catalogue entries are missing a boolean available field; field is observed on one FreeLLMAPI build.'
+  elif grep -q '^HAS_AVAILABLE
+    gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
+  else
+    gateway_report WARN 'Models catalogue is reachable, but no entries have available=true.'
+  fi
+}
+
+# Messages status mapping (see docs/verification.md):
+# 2xx + JSON type=message/content[] => PASS; malformed 2xx => WARN;
+# 401/403, 404, 5xx, and transport failures => FAIL; 429 => WARN.
+gateway_check_messages() {
+  local base_url="$1" model="$2"
+  local payload
+  payload=$(python3 - "$model" <<'PY'
+import json, sys
+print(json.dumps({"model": sys.argv[1], "max_tokens": 1, "messages": [{"role": "user", "content": "Reply with OK."}]}))
+PY
+) || { gateway_report WARN 'Model request skipped: python3 is unavailable to encode the JSON request safely.'; return; }
+  gateway_request POST "$base_url/v1/messages" "$payload" "${GATEWAY_MESSAGE_TIMEOUT:-20}"
+  case "$GATEWAY_HTTP_CODE" in
+    000) gateway_report FAIL 'Messages API request failed: connection refused, DNS, TLS, or timeout error.';;
+    401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
+    404) gateway_report FAIL 'Model not found or route unavailable (HTTP 404).';;
+    429) gateway_report WARN 'Messages API is reachable but rate-limited (HTTP 429).';;
+    5[0-9][0-9]) gateway_report FAIL "Gateway/provider error (HTTP $GATEWAY_HTTP_CODE).";;
+    2[0-9][0-9])
+      local shape
+      shape=$(gateway_parse_message_shape "$GATEWAY_RESPONSE_FILE") || {
+        gateway_report WARN 'Messages API returned 2xx, but python3 is unavailable to validate the JSON response shape.'
+        return
+      }
+      if [[ "$shape" == 'VALID' ]]; then
+        gateway_report PASS "Messages API returned a valid Messages response (HTTP $GATEWAY_HTTP_CODE)."
+      else
+        gateway_report WARN "Messages API returned HTTP $GATEWAY_HTTP_CODE, but the body is invalid JSON or lacks type=message and a content array."
+      fi
+      ;;
+    *) gateway_report WARN "Messages API returned HTTP $GATEWAY_HTTP_CODE; model request success was not established.";;
+  esac
+}
+
+# Route-only mapping: 400 => WARN; 401/403, 5xx, transport => FAIL;
+# every other status => WARN. This probe NEVER PASSes and cannot validate a token.
+gateway_check_route_only() {
+  local base_url="$1"
+  gateway_request POST "$base_url/v1/messages" '{}' 15
+  case "$GATEWAY_HTTP_CODE" in
+    000) gateway_report FAIL 'Messages API route probe failed: connection, DNS, TLS, or timeout error.';;
+    401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
+    5[0-9][0-9]) gateway_report FAIL "Gateway/provider error (HTTP $GATEWAY_HTTP_CODE).";;
+    400) gateway_report WARN 'Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid; only a 2xx model request can.';;
+    404) gateway_report WARN 'Messages API route returned HTTP 404; route availability is unverified. This probe cannot confirm that the token is valid.';;
+    429) gateway_report WARN 'Messages API route is rate-limited (HTTP 429); this probe cannot confirm that the token is valid.';;
+    *) gateway_report WARN "Messages API route responded HTTP $GATEWAY_HTTP_CODE. Route-only probes never PASS and cannot confirm that the token is valid; only a 2xx model request can.";;
+  esac
+}
+
+gateway_run_checks() {
+  GATEWAY_PASS=0 GATEWAY_WARN=0 GATEWAY_FAIL=0
+  gateway_install_traps
+  if ! command -v curl >/dev/null 2>&1; then
+    gateway_report WARN 'Gateway checks skipped: curl is unavailable.'
+    return
+  fi
+  if [[ -z "${ANTHROPIC_BASE_URL-}" ]]; then
+    gateway_report WARN 'Gateway checks skipped: ANTHROPIC_BASE_URL is UNSET.'
+    return
+  fi
+  local base_url="${ANTHROPIC_BASE_URL%/}"
+  if ! gateway_is_loopback_url "$base_url"; then
+    gateway_report WARN 'Gateway checks skipped: configured base URL is not an accepted loopback URL; refusing to send credentials.'
+    return
+  fi
+  if [[ -z "${ANTHROPIC_AUTH_TOKEN-}" ]]; then
+    gateway_report WARN 'Gateway checks skipped: ANTHROPIC_AUTH_TOKEN is UNSET.'
+    return
+  fi
+  if ! gateway_prepare_auth "$ANTHROPIC_AUTH_TOKEN"; then
+    gateway_report WARN 'Gateway checks skipped: could not create a private temporary auth header.'
+    return
+  fi
+  gateway_check_catalogue "$base_url"
+  if [[ -n "${ANTHROPIC_MODEL-}" ]]; then
+    gateway_check_messages "$base_url" "$ANTHROPIC_MODEL"
+  else
+    gateway_report INFO 'ANTHROPIC_MODEL is UNSET; available catalogue IDs (if any) are listed above as suggestions.'
+    gateway_check_route_only "$base_url"
+  fi
+}
+
+gateway_exit_code() {
+  (( GATEWAY_FAIL > 0 )) && return 1
+  return 0
+}
+ <<< "$parsed"; then
     gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
   else
     gateway_report WARN 'Models catalogue is reachable, but no entries have available=true.'
