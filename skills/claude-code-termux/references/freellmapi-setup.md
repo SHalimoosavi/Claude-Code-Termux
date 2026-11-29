@@ -57,7 +57,7 @@ The unified key authenticates your client to your FreeLLMAPI instance. Provider 
 The pinned upstream source confirms:
 
 - `POST /v1/messages` is implemented by the Anthropic-compatible router and uses the shared request-routing path. See [anthropic route](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L41-L53) and [handler registration](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L533-L550).
-- The app mounts the Anthropic router under the versioned API path. See [app route mounting](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/app.ts#L330-L350).
+- The app mounts the Anthropic router under the versioned API path. See [app route mounting](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/app.ts#L358-L368).
 - `GET /v1/models` is content-negotiated: the Anthropic-shaped listing is selected when the request includes `anthropic-version`; otherwise the request continues to the OpenAI-compatible model-listing route. See [Anthropic model route](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/routes/anthropic.ts#L1422-L1445) and [API reference](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/api/01-rest-api.md#L357-L377).
 
 The owner observed different `/v1/models` response shapes with and without `anthropic-version` on the installed build. The upstream documentation describes the content-negotiated behavior. Catalogue availability is not a guarantee that a later Messages request will succeed.
