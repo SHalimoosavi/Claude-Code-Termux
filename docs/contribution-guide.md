@@ -137,7 +137,7 @@ Keep the unredacted original privately if needed for your own audit trail. Never
 
 ## Review expectations
 
-Reviewers should be able to understand the problem, scope, evidence, and risk from the PR description and diff. Expect scrutiny of security boundaries, consent, credential handling, Termux/Kali distinctions, shell portability, link validity, and claims of verification. Keep unrelated cleanup out of a focused PR. Do not assume review or response times; no maintainer response-time commitment is made.
+Reviewers should be able to understand the problem, scope, evidence, and risk from the PR description and diff. Expect scrutiny of security boundaries, consent, credential handling, Termux/Kali distinctions, shell portability, link validity, and claims of verification. Keep unrelated cleanup out of a focused PR.
 
 ## Removing UNVERIFIED / UNTESTED labels
 
