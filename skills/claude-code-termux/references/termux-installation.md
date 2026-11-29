@@ -57,7 +57,7 @@ test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"
 
 ## Storage and permissions
 
-Termux home is app-private. If you need shared Android storage, read the official [Termux storage guidance](https://wiki.termux.com/wiki/Termux-setup-storage) and understand the permissions before granting access. This project does not require shared storage for its normal repository workflow.
+Termux home is app-private. If you need shared Android storage, read the official [Termux storage guidance](https://github.com/termux/termux-tools/blob/master/doc/termux.1.md.in) and understand the permissions before granting access. Keep repositories and executable project files inside Termux's private home rather than shared storage; see the official [Termux execution environment notes](https://github.com/termux/termux-packages/wiki/Termux-execution-environment). This project does not require shared storage for its normal repository workflow.
 
 ## Continue
 
