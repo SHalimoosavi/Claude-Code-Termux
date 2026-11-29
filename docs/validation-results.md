@@ -1,0 +1,53 @@
+# Owner device validation results
+
+**Owner-provided device results, not CI and not independent maintainer verification**
+
+- Baseline commit: `584c93c`
+- Date: 30 November 2026
+- Device architecture: Android aarch64
+
+## KALI (proot)
+
+| Check | Result | Note |
+|---|---|---|
+| Environment versions | Recorded | Bash 5.3.9; Node v24.22.2; npm 12.2.0; Git 2.53.0; Claude Code 2.1.332; gh 2.106.0 |
+| FreeLLMAPI | Recorded | Pinned revision `6e48fe98` |
+| Local gateway and model catalogue | PASS | Local loopback gateway on port 3001; authenticated `GET /v1/models` returned HTTP 200 with 338 catalogue entries: 104 marked available and 234 unavailable. Catalogue numbers drift between runs. |
+| `scripts/test-gateway.sh` | PASS | 51 PASS, 0 FAIL |
+| `verify-installation.sh` | PASS with WARN | 12 PASS, 1 WARN, 0 FAIL |
+| `diagnose.sh` | PASS with WARN | 1 PASS, 1 WARN, 0 FAIL; expected route-only HTTP 400 because `ANTHROPIC_MODEL` was unset |
+| Python compilation | PASS | 3/3 PASS |
+| Bash syntax | PASS | Passed |
+| GitHub CLI authentication | PASS | `gh` authentication active |
+| ShellCheck | NOT RUN | ShellCheck not installed |
+| Claude Code connection | PASS | Returned exactly `CLAUDE_GATEWAY_OK` once. This was a real inference request through the gateway, run from the repository root; it does not establish which upstream model answered. |
+| Git working tree | CLEAN | Clean |
+
+## TERMUX
+
+| Check | Result | Note |
+|---|---|---|
+| Environment versions | Recorded | Bash 5.3.20; Node v24.22.3; npm 12.2.3; Git 2.56.1; gh 2.105.0 |
+| `scripts/test-gateway.sh` | PASS on repeat | Repeat run: 51 PASS, 0 FAIL. The first run had one intermittent failure; its test name was not captured and its cause is not established. |
+| Python compilation | PASS | 3/3 PASS |
+| Bash syntax | PASS | Passed |
+| IPv4 loopback HTTP smoke test | PASS | Local HTTP POST smoke test returned HTTP 400 as expected |
+| ShellCheck | NOT RUN | ShellCheck not installed |
+| Claude Code and gateway setup | NOT RUN | Claude Code is not installed and the gateway is not configured in Termux; setup was not attempted. Official Claude Code installation in Termux remains UNVERIFIED. |
+| Git working tree | CLEAN | Clean |
+
+## Not yet tested
+
+- **UNTESTED:** the four skill prompts on this commit: token refusal; provider/model recommendation refusal; opening `docs/verification.md` through the symlink; and automatic activation without the slash command.
+- **UNTESTED:** the effective gateway bind-address test.
+- **UNTESTED:** extended coding tasks and Claude Code feature compatibility.
+- **UNTESTED:** ShellCheck execution on device.
+- **UNTESTED:** Claude Code in Termux.
+- **Open: unreproduced/unexplained:** the intermittent first-run Termux regression failure.
+
+## Known issues
+
+- Kali `diagnose.sh` reported the expected route-only HTTP 400 WARN because `ANTHROPIC_MODEL` was unset. This route-only response does not establish upstream model inference.
+- The first Termux regression run had one intermittent failure. The test name was not captured and the cause is not established; the repeat run passed 51 checks with 0 failures.
+- Termux does not have Claude Code installed and its gateway is not configured. Setup was not attempted; official Claude Code installation in Termux remains UNVERIFIED.
+- ShellCheck was not installed in either environment.
