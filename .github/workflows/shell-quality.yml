@@ -31,6 +31,32 @@ jobs:
           python-version: "3.x"
         timeout-minutes: 2
 
+      - name: Install xmllint
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxml2-utils
+        timeout-minutes: 3
+
+      - name: Asset lint (SVG)
+        run: |
+          set -eu
+          for file in assets/*.svg; do
+            xmllint --noout "$file"
+          done
+          python3 scripts/lint_assets.py assets
+        timeout-minutes: 3
+
+      - name: Asset lint self-test
+        run: |
+          set -eu
+          if python3 scripts/lint_assets.py scripts/fixtures/svg-lint-bad; then
+            echo "FAIL: SVG lint accepted deliberately invalid fixtures"
+            exit 1
+          fi
+          echo "PASS: SVG lint rejected deliberately invalid fixtures"
+          python3 scripts/lint_assets.py assets
+        timeout-minutes: 3
+
       - name: Confirm runner-provided ShellCheck
         run: shellcheck --version
         timeout-minutes: 1
