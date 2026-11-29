@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+- Recorded owner-provided Kali and Termux device validation results for baseline commit `584c93c`; these are not CI or independent maintainer verification.
+
 ### Merged pull requests
 
 - **PR #1 — Phase 1: security foundation and verified environment evidence:** added secret/artifact ignore rules, the repository security policy, and security guidance for credentials, trust boundaries, network exposure, and safe diagnostics.
