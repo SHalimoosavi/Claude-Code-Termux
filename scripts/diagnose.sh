@@ -23,7 +23,7 @@ if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* ]]; then
   environment='Termux'
 elif [[ -z "${OS_RELEASE_FILE-}" && -d /data/data/com.termux/files/usr ]]; then
   environment='Termux'
-elif [[ -r "$os_release_file" ]] && grep -qi '^ID=kali
+elif [[ -r "$os_release_file" ]] && grep -qi "^ID=kali$" "$os_release_file"; then
   environment='Kali Linux'
 else
   environment='Linux/other'
