@@ -89,6 +89,7 @@ If you no longer need the empty directory, remove it separately only after confi
 The recommended file is outside the repository. Also ensure repository ignore rules cover common local secret files. Add patterns appropriate to your project, preserving any intentionally tracked example file:
 
 ```gitignore
+# [KALI LINUX]
 .env
 .env.*
 !.env.example
