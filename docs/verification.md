@@ -87,7 +87,7 @@ The mock suite does not replace device validation. Run the scripts on both Termu
 
 ## Owner-reported Android aarch64 evidence
 
-The repository owner reports that the three diagnostic scripts ran cleanly on the owner's Android aarch64 setup. Reported versions are examples from that device, not minimums or pinned requirements:
+The repository owner reports that the pre-revision diagnostic scripts ran cleanly on the owner's Android aarch64 setup. This is baseline evidence for the earlier revision, not a device test of the updated scripts in this PR. Reported versions are examples from that device, not minimums or pinned requirements:
 
 | Tool | Termux | Kali proot |
 |---|---:|---:|
@@ -97,6 +97,6 @@ The repository owner reports that the three diagnostic scripts ran cleanly on th
 | GitHub CLI | 2.105.0 | 2.106.0 |
 | Claude Code | Not reported | 2.1.332 |
 
-The owner reports that the route-only probe returned HTTP 400 and was labelled WARN; a live request for `llama-prompt-guard-2-22m` returned HTTP 200 with 12 PASS / 0 WARN / 0 FAIL. That model is a classifier example, not evidence of coding suitability. The owner also reproduced the earlier defects where an unknown model returned 404/WARN/exit 0 and a wrong token returned 401/WARN/exit 0. Those cases are now covered by the mock regression suite and mapped to FAIL/non-zero exit.
+The owner reports that, on the pre-revision scripts, the route-only probe returned HTTP 400 and was labelled WARN; a live request for `llama-prompt-guard-2-22m` returned HTTP 200 with 12 PASS / 0 WARN / 0 FAIL. That model is a classifier example, not evidence of coding suitability. The owner also reproduced the earlier defects where an unknown model returned 404/WARN/exit 0 and a wrong token returned 401/WARN/exit 0. Those cases are now covered by the mock regression suite and mapped to FAIL/non-zero exit.
 
 These are owner-supplied observations, not maintainer-run device tests. Re-run on Termux and Kali after this PR revision; gateway-down and wrong-token tests remain pending owner confirmation on-device.
