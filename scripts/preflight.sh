@@ -25,12 +25,12 @@ os_release_file="${OS_RELEASE_FILE:-/etc/os-release}"
 if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* || -d /data/data/com.termux/files/usr ]]; then
   environment="Termux"
 elif [[ -r "$os_release_file" ]]; then
-  # shellcheck disable=SC1091
-  . "$os_release_file"
-  if [[ "${ID-}" == "kali" ]]; then
+  os_id=$(sed -n 's/^ID=//p' "$os_release_file" | head -n 1 | tr -d '"')
+  pretty_name=$(sed -n 's/^PRETTY_NAME=//p' "$os_release_file" | head -n 1 | sed 's/^"//; s/"$//')
+  if [[ "$os_id" == "kali" ]]; then
     environment="Kali Linux"
-  elif [[ -n "${PRETTY_NAME-}" ]]; then
-    environment="$PRETTY_NAME"
+  elif [[ -n "$pretty_name" ]]; then
+    environment="$pretty_name"
   fi
 fi
 
