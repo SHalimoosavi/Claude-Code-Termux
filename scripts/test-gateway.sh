@@ -114,10 +114,8 @@ assert_catalogue() {
   local name="$1" scenario="$2" expected="$3" expected_exit="${4:-0}"
   local output rc
   if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
-  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
   output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
-  stop_mock_server
   stop_mock_server
   local extra_ok=1
   if [[ "$scenario" == 'models-available' ]]; then
@@ -168,8 +166,10 @@ assert_route_only
 assert_route_status() {
   local scenario="$1" expected_exit="$2" expected_line="$3"
   local output rc
+  if ! start_mock_server; then tests_failed=$((tests_failed + 1)); return; fi
   output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
+  stop_mock_server
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output"; then
     printf 'PASS: route-only %s status mapping (exit=%s)\n' "$scenario" "$rc"
     tests_passed=$((tests_passed + 1))
