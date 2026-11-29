@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg"><title>bad</title><rect fill="url(https://example.invalid/a)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg"><title>bad</title><rect fill="url(external.svg)"/></svg>
