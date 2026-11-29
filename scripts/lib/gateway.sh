@@ -134,7 +134,8 @@ gateway_check_catalogue() {
   local counts
   counts=$(printf '%s\n' "$parsed" | grep '^COUNTS ' || true)
   [[ -n "$counts" ]] && gateway_report INFO "$counts"
-  local listed_models=0 total_model_ids=0
+
+  local listed_models=0 total_model_ids=0 line remaining_models
   total_model_ids=$(grep -c '^MODEL ' <<< "$parsed" || true)
   while IFS= read -r line; do
     case "$line" in
@@ -147,7 +148,8 @@ gateway_check_catalogue() {
         ;;
     esac
   done <<< "$parsed"
-  local remaining_models=$((total_model_ids - listed_models))
+
+  remaining_models=$((total_model_ids - listed_models))
   if (( remaining_models > 0 )); then
     gateway_report INFO "... and $remaining_models more (see the dashboard or GET /v1/models)"
   fi
