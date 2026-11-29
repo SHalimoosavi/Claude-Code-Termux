@@ -70,6 +70,7 @@ claude
 
 - A successful connection does not prove that every tool, streaming mode, model selector, permission flow, classifier, or newer Claude Code feature works through the gateway.
 - FreeLLMAPI's pinned source documents an Anthropic Messages API adapter, but its auto-mode server-side safeguard review is explicitly unsupported when no upstream provider supplies a result. See the [pinned API reference](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/api/01-rest-api.md#L357-L390).
+- **Owner observation (Kali, Claude Code 2.1.332):** with auto mode enabled through this gateway, one command showed `Not run · auto mode's check had no usable answer`. Use Claude Code's default permission prompts for the skill workflow; do not treat auto mode as a safety safeguard. This records the observed result only and makes no broader claim about all commands or runs.
 - If `claude` is not found, re-check PATH and the official [installation troubleshooting guide](https://code.claude.com/docs/en/troubleshooting).
 - If authentication fails, confirm the variables are SET, confirm the unified key is current in the dashboard, and review [verification guidance](../../../docs/verification.md). Do not print the token while diagnosing.
 
