@@ -45,7 +45,7 @@ The default login method is browser-based. GitHub CLI prefers a supported system
 
 ### Scopes and permissions are not interchangeable
 
-Request only the scopes needed for your own operations. The gh login --scopes option adds scopes beyond the CLI defaults; add one only when a specific operation reports that it is required. Do not copy another user's scope list as a universal requirement.
+Request only the scopes needed for your own operations. The gh auth login --scopes option adds scopes beyond the CLI defaults; add one only when a specific operation reports that it is required. Do not copy another user's scope list as a universal requirement.
 
 The owner observed scopes gist, read:org, repo, and workflow. This is owner-specific evidence, not a required scope set for this guide.
 
@@ -104,12 +104,16 @@ git status --short --branch
 git remote -v
 ~~~
 
+The clone command is documented at [gh repo clone](https://cli.github.com/manual/gh_repo_clone).
+
 Create a feature branch before editing:
 
 ~~~bash
 git switch -c my-feature-branch
 git branch --show-current
 ~~~
+
+See [git switch](https://git-scm.com/docs/git-switch).
 
 Review changes, stage only intended paths, inspect the staged diff, then commit:
 
@@ -121,11 +125,15 @@ git commit -m "Describe the change"
 git status --short --branch
 ~~~
 
+See [git commit](https://git-scm.com/docs/git-commit).
+
 A commit is local. **Pushing is a separate, explicit user action.** Nothing in this project automatically pushes changes. Only after reviewing the branch, staged content, remote, and destination should the user choose to run:
 
 ~~~bash
 git push -u origin "$(git branch --show-current)"
 ~~~
+
+See [git push](https://git-scm.com/docs/git-push).
 
 Do not push directly to main. Follow the repository's feature-branch and review process. A successful push does not mean a pull request has been merged.
 
