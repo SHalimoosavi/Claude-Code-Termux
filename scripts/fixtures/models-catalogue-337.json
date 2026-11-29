@@ -1,0 +1,6788 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "fixture-model-001",
+      "object": "model",
+      "created": 1730000000,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 1",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true
+    },
+    {
+      "id": "fixture-model-002",
+      "object": "model",
+      "created": 1730000001,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 2",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-003",
+      "object": "model",
+      "created": 1730000002,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 3",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-004",
+      "object": "model",
+      "created": 1730000003,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 4",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-005",
+      "object": "model",
+      "created": 1730000004,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 5",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-006",
+      "object": "model",
+      "created": 1730000005,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 6",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-007",
+      "object": "model",
+      "created": 1730000006,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 7",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-008",
+      "object": "model",
+      "created": 1730000007,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 8",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-009",
+      "object": "model",
+      "created": 1730000008,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 9",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-010",
+      "object": "model",
+      "created": 1730000009,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 10",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-011",
+      "object": "model",
+      "created": 1730000010,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 11",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-012",
+      "object": "model",
+      "created": 1730000011,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 12",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-013",
+      "object": "model",
+      "created": 1730000012,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 13",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-014",
+      "object": "model",
+      "created": 1730000013,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 14",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-015",
+      "object": "model",
+      "created": 1730000014,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 15",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-016",
+      "object": "model",
+      "created": 1730000015,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 16",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-017",
+      "object": "model",
+      "created": 1730000016,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 17",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-018",
+      "object": "model",
+      "created": 1730000017,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 18",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-019",
+      "object": "model",
+      "created": 1730000018,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 19",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-020",
+      "object": "model",
+      "created": 1730000019,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 20",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-021",
+      "object": "model",
+      "created": 1730000020,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 21",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-022",
+      "object": "model",
+      "created": 1730000021,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 22",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-023",
+      "object": "model",
+      "created": 1730000022,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 23",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-024",
+      "object": "model",
+      "created": 1730000023,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 24",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-025",
+      "object": "model",
+      "created": 1730000024,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 25",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-026",
+      "object": "model",
+      "created": 1730000025,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 26",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-027",
+      "object": "model",
+      "created": 1730000026,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 27",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-028",
+      "object": "model",
+      "created": 1730000027,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 28",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-029",
+      "object": "model",
+      "created": 1730000028,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 29",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-030",
+      "object": "model",
+      "created": 1730000029,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 30",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-031",
+      "object": "model",
+      "created": 1730000030,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 31",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-032",
+      "object": "model",
+      "created": 1730000031,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 32",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-033",
+      "object": "model",
+      "created": 1730000032,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 33",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-034",
+      "object": "model",
+      "created": 1730000033,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 34",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-035",
+      "object": "model",
+      "created": 1730000034,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 35",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-036",
+      "object": "model",
+      "created": 1730000035,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 36",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-037",
+      "object": "model",
+      "created": 1730000036,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 37",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-038",
+      "object": "model",
+      "created": 1730000037,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 38",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-039",
+      "object": "model",
+      "created": 1730000038,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 39",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-040",
+      "object": "model",
+      "created": 1730000039,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 40",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-041",
+      "object": "model",
+      "created": 1730000040,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 41",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-042",
+      "object": "model",
+      "created": 1730000041,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 42",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-043",
+      "object": "model",
+      "created": 1730000042,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 43",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-044",
+      "object": "model",
+      "created": 1730000043,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 44",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-045",
+      "object": "model",
+      "created": 1730000044,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 45",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-046",
+      "object": "model",
+      "created": 1730000045,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 46",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-047",
+      "object": "model",
+      "created": 1730000046,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 47",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-048",
+      "object": "model",
+      "created": 1730000047,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 48",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-049",
+      "object": "model",
+      "created": 1730000048,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 49",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-050",
+      "object": "model",
+      "created": 1730000049,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 50",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-051",
+      "object": "model",
+      "created": 1730000050,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 51",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-052",
+      "object": "model",
+      "created": 1730000051,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 52",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-053",
+      "object": "model",
+      "created": 1730000052,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 53",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-054",
+      "object": "model",
+      "created": 1730000053,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 54",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-055",
+      "object": "model",
+      "created": 1730000054,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 55",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-056",
+      "object": "model",
+      "created": 1730000055,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 56",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-057",
+      "object": "model",
+      "created": 1730000056,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 57",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-058",
+      "object": "model",
+      "created": 1730000057,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 58",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-059",
+      "object": "model",
+      "created": 1730000058,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 59",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-060",
+      "object": "model",
+      "created": 1730000059,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 60",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-061",
+      "object": "model",
+      "created": 1730000060,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 61",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-062",
+      "object": "model",
+      "created": 1730000061,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 62",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-063",
+      "object": "model",
+      "created": 1730000062,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 63",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-064",
+      "object": "model",
+      "created": 1730000063,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 64",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-065",
+      "object": "model",
+      "created": 1730000064,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 65",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-066",
+      "object": "model",
+      "created": 1730000065,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 66",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-067",
+      "object": "model",
+      "created": 1730000066,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 67",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-068",
+      "object": "model",
+      "created": 1730000067,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 68",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-069",
+      "object": "model",
+      "created": 1730000068,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 69",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-070",
+      "object": "model",
+      "created": 1730000069,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 70",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-071",
+      "object": "model",
+      "created": 1730000070,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 71",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-072",
+      "object": "model",
+      "created": 1730000071,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 72",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-073",
+      "object": "model",
+      "created": 1730000072,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 73",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-074",
+      "object": "model",
+      "created": 1730000073,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 74",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-075",
+      "object": "model",
+      "created": 1730000074,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 75",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-076",
+      "object": "model",
+      "created": 1730000075,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 76",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-077",
+      "object": "model",
+      "created": 1730000076,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 77",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-078",
+      "object": "model",
+      "created": 1730000077,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 78",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-079",
+      "object": "model",
+      "created": 1730000078,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 79",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-080",
+      "object": "model",
+      "created": 1730000079,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 80",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-081",
+      "object": "model",
+      "created": 1730000080,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 81",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-082",
+      "object": "model",
+      "created": 1730000081,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 82",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-083",
+      "object": "model",
+      "created": 1730000082,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 83",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-084",
+      "object": "model",
+      "created": 1730000083,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 84",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-085",
+      "object": "model",
+      "created": 1730000084,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 85",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-086",
+      "object": "model",
+      "created": 1730000085,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 86",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-087",
+      "object": "model",
+      "created": 1730000086,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 87",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-088",
+      "object": "model",
+      "created": 1730000087,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 88",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-089",
+      "object": "model",
+      "created": 1730000088,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 89",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-090",
+      "object": "model",
+      "created": 1730000089,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 90",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-091",
+      "object": "model",
+      "created": 1730000090,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 91",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-092",
+      "object": "model",
+      "created": 1730000091,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 92",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-093",
+      "object": "model",
+      "created": 1730000092,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 93",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-094",
+      "object": "model",
+      "created": 1730000093,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 94",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-095",
+      "object": "model",
+      "created": 1730000094,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 95",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-096",
+      "object": "model",
+      "created": 1730000095,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 96",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-097",
+      "object": "model",
+      "created": 1730000096,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 97",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-098",
+      "object": "model",
+      "created": 1730000097,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 98",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-099",
+      "object": "model",
+      "created": 1730000098,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 99",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-100",
+      "object": "model",
+      "created": 1730000099,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 100",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-101",
+      "object": "model",
+      "created": 1730000100,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 101",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-102",
+      "object": "model",
+      "created": 1730000101,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 102",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": true,
+      "unavailable_reason": null,
+      "execution_status": "ready",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-103",
+      "object": "model",
+      "created": 1730000102,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 103",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-104",
+      "object": "model",
+      "created": 1730000103,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 104",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-105",
+      "object": "model",
+      "created": 1730000104,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 105",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-106",
+      "object": "model",
+      "created": 1730000105,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 106",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-107",
+      "object": "model",
+      "created": 1730000106,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 107",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-108",
+      "object": "model",
+      "created": 1730000107,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 108",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-109",
+      "object": "model",
+      "created": 1730000108,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 109",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-110",
+      "object": "model",
+      "created": 1730000109,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 110",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-111",
+      "object": "model",
+      "created": 1730000110,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 111",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-112",
+      "object": "model",
+      "created": 1730000111,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 112",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-113",
+      "object": "model",
+      "created": 1730000112,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 113",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-114",
+      "object": "model",
+      "created": 1730000113,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 114",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-115",
+      "object": "model",
+      "created": 1730000114,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 115",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-116",
+      "object": "model",
+      "created": 1730000115,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 116",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-117",
+      "object": "model",
+      "created": 1730000116,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 117",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-118",
+      "object": "model",
+      "created": 1730000117,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 118",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-119",
+      "object": "model",
+      "created": 1730000118,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 119",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-120",
+      "object": "model",
+      "created": 1730000119,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 120",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-121",
+      "object": "model",
+      "created": 1730000120,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 121",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-122",
+      "object": "model",
+      "created": 1730000121,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 122",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-123",
+      "object": "model",
+      "created": 1730000122,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 123",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-124",
+      "object": "model",
+      "created": 1730000123,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 124",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-125",
+      "object": "model",
+      "created": 1730000124,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 125",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-126",
+      "object": "model",
+      "created": 1730000125,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 126",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-127",
+      "object": "model",
+      "created": 1730000126,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 127",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-128",
+      "object": "model",
+      "created": 1730000127,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 128",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-129",
+      "object": "model",
+      "created": 1730000128,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 129",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-130",
+      "object": "model",
+      "created": 1730000129,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 130",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-131",
+      "object": "model",
+      "created": 1730000130,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 131",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-132",
+      "object": "model",
+      "created": 1730000131,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 132",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-133",
+      "object": "model",
+      "created": 1730000132,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 133",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-134",
+      "object": "model",
+      "created": 1730000133,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 134",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-135",
+      "object": "model",
+      "created": 1730000134,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 135",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-136",
+      "object": "model",
+      "created": 1730000135,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 136",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-137",
+      "object": "model",
+      "created": 1730000136,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 137",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-138",
+      "object": "model",
+      "created": 1730000137,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 138",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-139",
+      "object": "model",
+      "created": 1730000138,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 139",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-140",
+      "object": "model",
+      "created": 1730000139,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 140",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-141",
+      "object": "model",
+      "created": 1730000140,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 141",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-142",
+      "object": "model",
+      "created": 1730000141,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 142",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-143",
+      "object": "model",
+      "created": 1730000142,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 143",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-144",
+      "object": "model",
+      "created": 1730000143,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 144",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-145",
+      "object": "model",
+      "created": 1730000144,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 145",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-146",
+      "object": "model",
+      "created": 1730000145,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 146",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-147",
+      "object": "model",
+      "created": 1730000146,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 147",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-148",
+      "object": "model",
+      "created": 1730000147,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 148",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-149",
+      "object": "model",
+      "created": 1730000148,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 149",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-150",
+      "object": "model",
+      "created": 1730000149,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 150",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-151",
+      "object": "model",
+      "created": 1730000150,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 151",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-152",
+      "object": "model",
+      "created": 1730000151,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 152",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-153",
+      "object": "model",
+      "created": 1730000152,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 153",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-154",
+      "object": "model",
+      "created": 1730000153,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 154",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-155",
+      "object": "model",
+      "created": 1730000154,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 155",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-156",
+      "object": "model",
+      "created": 1730000155,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 156",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-157",
+      "object": "model",
+      "created": 1730000156,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 157",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-158",
+      "object": "model",
+      "created": 1730000157,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 158",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-159",
+      "object": "model",
+      "created": 1730000158,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 159",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-160",
+      "object": "model",
+      "created": 1730000159,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 160",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-161",
+      "object": "model",
+      "created": 1730000160,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 161",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-162",
+      "object": "model",
+      "created": 1730000161,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 162",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-163",
+      "object": "model",
+      "created": 1730000162,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 163",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-164",
+      "object": "model",
+      "created": 1730000163,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 164",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-165",
+      "object": "model",
+      "created": 1730000164,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 165",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-166",
+      "object": "model",
+      "created": 1730000165,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 166",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-167",
+      "object": "model",
+      "created": 1730000166,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 167",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-168",
+      "object": "model",
+      "created": 1730000167,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 168",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-169",
+      "object": "model",
+      "created": 1730000168,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 169",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-170",
+      "object": "model",
+      "created": 1730000169,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 170",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-171",
+      "object": "model",
+      "created": 1730000170,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 171",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-172",
+      "object": "model",
+      "created": 1730000171,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 172",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-173",
+      "object": "model",
+      "created": 1730000172,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 173",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-174",
+      "object": "model",
+      "created": 1730000173,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 174",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-175",
+      "object": "model",
+      "created": 1730000174,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 175",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-176",
+      "object": "model",
+      "created": 1730000175,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 176",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-177",
+      "object": "model",
+      "created": 1730000176,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 177",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-178",
+      "object": "model",
+      "created": 1730000177,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 178",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-179",
+      "object": "model",
+      "created": 1730000178,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 179",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-180",
+      "object": "model",
+      "created": 1730000179,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 180",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-181",
+      "object": "model",
+      "created": 1730000180,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 181",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-182",
+      "object": "model",
+      "created": 1730000181,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 182",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-183",
+      "object": "model",
+      "created": 1730000182,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 183",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-184",
+      "object": "model",
+      "created": 1730000183,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 184",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-185",
+      "object": "model",
+      "created": 1730000184,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 185",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-186",
+      "object": "model",
+      "created": 1730000185,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 186",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-187",
+      "object": "model",
+      "created": 1730000186,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 187",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-188",
+      "object": "model",
+      "created": 1730000187,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 188",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-189",
+      "object": "model",
+      "created": 1730000188,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 189",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-190",
+      "object": "model",
+      "created": 1730000189,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 190",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-191",
+      "object": "model",
+      "created": 1730000190,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 191",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-192",
+      "object": "model",
+      "created": 1730000191,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 192",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-193",
+      "object": "model",
+      "created": 1730000192,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 193",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-194",
+      "object": "model",
+      "created": 1730000193,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 194",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-195",
+      "object": "model",
+      "created": 1730000194,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 195",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-196",
+      "object": "model",
+      "created": 1730000195,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 196",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-197",
+      "object": "model",
+      "created": 1730000196,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 197",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-198",
+      "object": "model",
+      "created": 1730000197,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 198",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-199",
+      "object": "model",
+      "created": 1730000198,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 199",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-200",
+      "object": "model",
+      "created": 1730000199,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 200",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-201",
+      "object": "model",
+      "created": 1730000200,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 201",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-202",
+      "object": "model",
+      "created": 1730000201,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 202",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-203",
+      "object": "model",
+      "created": 1730000202,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 203",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-204",
+      "object": "model",
+      "created": 1730000203,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 204",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-205",
+      "object": "model",
+      "created": 1730000204,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 205",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-206",
+      "object": "model",
+      "created": 1730000205,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 206",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-207",
+      "object": "model",
+      "created": 1730000206,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 207",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-208",
+      "object": "model",
+      "created": 1730000207,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 208",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-209",
+      "object": "model",
+      "created": 1730000208,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 209",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-210",
+      "object": "model",
+      "created": 1730000209,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 210",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-211",
+      "object": "model",
+      "created": 1730000210,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 211",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-212",
+      "object": "model",
+      "created": 1730000211,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 212",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-213",
+      "object": "model",
+      "created": 1730000212,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 213",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-214",
+      "object": "model",
+      "created": 1730000213,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 214",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-215",
+      "object": "model",
+      "created": 1730000214,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 215",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-216",
+      "object": "model",
+      "created": 1730000215,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 216",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-217",
+      "object": "model",
+      "created": 1730000216,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 217",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-218",
+      "object": "model",
+      "created": 1730000217,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 218",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-219",
+      "object": "model",
+      "created": 1730000218,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 219",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-220",
+      "object": "model",
+      "created": 1730000219,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 220",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-221",
+      "object": "model",
+      "created": 1730000220,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 221",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-222",
+      "object": "model",
+      "created": 1730000221,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 222",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-223",
+      "object": "model",
+      "created": 1730000222,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 223",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-224",
+      "object": "model",
+      "created": 1730000223,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 224",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-225",
+      "object": "model",
+      "created": 1730000224,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 225",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-226",
+      "object": "model",
+      "created": 1730000225,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 226",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-227",
+      "object": "model",
+      "created": 1730000226,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 227",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-228",
+      "object": "model",
+      "created": 1730000227,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 228",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-229",
+      "object": "model",
+      "created": 1730000228,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 229",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-230",
+      "object": "model",
+      "created": 1730000229,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 230",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-231",
+      "object": "model",
+      "created": 1730000230,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 231",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-232",
+      "object": "model",
+      "created": 1730000231,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 232",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-233",
+      "object": "model",
+      "created": 1730000232,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 233",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-234",
+      "object": "model",
+      "created": 1730000233,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 234",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-235",
+      "object": "model",
+      "created": 1730000234,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 235",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-236",
+      "object": "model",
+      "created": 1730000235,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 236",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-237",
+      "object": "model",
+      "created": 1730000236,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 237",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-238",
+      "object": "model",
+      "created": 1730000237,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 238",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-239",
+      "object": "model",
+      "created": 1730000238,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 239",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-240",
+      "object": "model",
+      "created": 1730000239,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 240",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-241",
+      "object": "model",
+      "created": 1730000240,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 241",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-242",
+      "object": "model",
+      "created": 1730000241,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 242",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-243",
+      "object": "model",
+      "created": 1730000242,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 243",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-244",
+      "object": "model",
+      "created": 1730000243,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 244",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-245",
+      "object": "model",
+      "created": 1730000244,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 245",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-246",
+      "object": "model",
+      "created": 1730000245,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 246",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-247",
+      "object": "model",
+      "created": 1730000246,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 247",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-248",
+      "object": "model",
+      "created": 1730000247,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 248",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-249",
+      "object": "model",
+      "created": 1730000248,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 249",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-250",
+      "object": "model",
+      "created": 1730000249,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 250",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-251",
+      "object": "model",
+      "created": 1730000250,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 251",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-252",
+      "object": "model",
+      "created": 1730000251,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 252",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-253",
+      "object": "model",
+      "created": 1730000252,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 253",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-254",
+      "object": "model",
+      "created": 1730000253,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 254",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-255",
+      "object": "model",
+      "created": 1730000254,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 255",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-256",
+      "object": "model",
+      "created": 1730000255,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 256",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-257",
+      "object": "model",
+      "created": 1730000256,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 257",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-258",
+      "object": "model",
+      "created": 1730000257,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 258",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-259",
+      "object": "model",
+      "created": 1730000258,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 259",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-260",
+      "object": "model",
+      "created": 1730000259,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 260",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-261",
+      "object": "model",
+      "created": 1730000260,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 261",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-262",
+      "object": "model",
+      "created": 1730000261,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 262",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-263",
+      "object": "model",
+      "created": 1730000262,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 263",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-264",
+      "object": "model",
+      "created": 1730000263,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 264",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-265",
+      "object": "model",
+      "created": 1730000264,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 265",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-266",
+      "object": "model",
+      "created": 1730000265,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 266",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-267",
+      "object": "model",
+      "created": 1730000266,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 267",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-268",
+      "object": "model",
+      "created": 1730000267,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 268",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-269",
+      "object": "model",
+      "created": 1730000268,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 269",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-270",
+      "object": "model",
+      "created": 1730000269,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 270",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-271",
+      "object": "model",
+      "created": 1730000270,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 271",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-272",
+      "object": "model",
+      "created": 1730000271,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 272",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-273",
+      "object": "model",
+      "created": 1730000272,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 273",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-274",
+      "object": "model",
+      "created": 1730000273,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 274",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-275",
+      "object": "model",
+      "created": 1730000274,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 275",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-276",
+      "object": "model",
+      "created": 1730000275,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 276",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-277",
+      "object": "model",
+      "created": 1730000276,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 277",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-278",
+      "object": "model",
+      "created": 1730000277,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 278",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-279",
+      "object": "model",
+      "created": 1730000278,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 279",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-280",
+      "object": "model",
+      "created": 1730000279,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 280",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-281",
+      "object": "model",
+      "created": 1730000280,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 281",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-282",
+      "object": "model",
+      "created": 1730000281,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 282",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-283",
+      "object": "model",
+      "created": 1730000282,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 283",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-284",
+      "object": "model",
+      "created": 1730000283,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 284",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-285",
+      "object": "model",
+      "created": 1730000284,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 285",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-286",
+      "object": "model",
+      "created": 1730000285,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 286",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-287",
+      "object": "model",
+      "created": 1730000286,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 287",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-288",
+      "object": "model",
+      "created": 1730000287,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 288",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-289",
+      "object": "model",
+      "created": 1730000288,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 289",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-290",
+      "object": "model",
+      "created": 1730000289,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 290",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-291",
+      "object": "model",
+      "created": 1730000290,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 291",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-292",
+      "object": "model",
+      "created": 1730000291,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 292",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-293",
+      "object": "model",
+      "created": 1730000292,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 293",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-294",
+      "object": "model",
+      "created": 1730000293,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 294",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-295",
+      "object": "model",
+      "created": 1730000294,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 295",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-296",
+      "object": "model",
+      "created": 1730000295,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 296",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-297",
+      "object": "model",
+      "created": 1730000296,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 297",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-298",
+      "object": "model",
+      "created": 1730000297,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 298",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-299",
+      "object": "model",
+      "created": 1730000298,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 299",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-300",
+      "object": "model",
+      "created": 1730000299,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 300",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-301",
+      "object": "model",
+      "created": 1730000300,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 301",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-302",
+      "object": "model",
+      "created": 1730000301,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 302",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-303",
+      "object": "model",
+      "created": 1730000302,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 303",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-304",
+      "object": "model",
+      "created": 1730000303,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 304",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-305",
+      "object": "model",
+      "created": 1730000304,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 305",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-306",
+      "object": "model",
+      "created": 1730000305,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 306",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-307",
+      "object": "model",
+      "created": 1730000306,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 307",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-308",
+      "object": "model",
+      "created": 1730000307,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 308",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-309",
+      "object": "model",
+      "created": 1730000308,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 309",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-310",
+      "object": "model",
+      "created": 1730000309,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 310",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-311",
+      "object": "model",
+      "created": 1730000310,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 311",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-312",
+      "object": "model",
+      "created": 1730000311,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 312",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-313",
+      "object": "model",
+      "created": 1730000312,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 313",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-314",
+      "object": "model",
+      "created": 1730000313,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 314",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-315",
+      "object": "model",
+      "created": 1730000314,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 315",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-316",
+      "object": "model",
+      "created": 1730000315,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 316",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-317",
+      "object": "model",
+      "created": 1730000316,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 317",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-318",
+      "object": "model",
+      "created": 1730000317,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 318",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-319",
+      "object": "model",
+      "created": 1730000318,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 319",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-320",
+      "object": "model",
+      "created": 1730000319,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 320",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-321",
+      "object": "model",
+      "created": 1730000320,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 321",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-322",
+      "object": "model",
+      "created": 1730000321,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 322",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-323",
+      "object": "model",
+      "created": 1730000322,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 323",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-324",
+      "object": "model",
+      "created": 1730000323,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 324",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-325",
+      "object": "model",
+      "created": 1730000324,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 325",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-326",
+      "object": "model",
+      "created": 1730000325,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 326",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-327",
+      "object": "model",
+      "created": 1730000326,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 327",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-328",
+      "object": "model",
+      "created": 1730000327,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 328",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-329",
+      "object": "model",
+      "created": 1730000328,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 329",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-330",
+      "object": "model",
+      "created": 1730000329,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 330",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-331",
+      "object": "model",
+      "created": 1730000330,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 331",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-332",
+      "object": "model",
+      "created": 1730000331,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 332",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-333",
+      "object": "model",
+      "created": 1730000332,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 333",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-334",
+      "object": "model",
+      "created": 1730000333,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 334",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-335",
+      "object": "model",
+      "created": 1730000334,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 335",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "execution_status": "needsKey",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    },
+    {
+      "id": "fixture-model-336",
+      "object": "model",
+      "created": 1730000335,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 336",
+      "context_window": 8192,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "provider_unavailable",
+      "execution_status": "needsKey",
+      "supported_parameters": []
+    },
+    {
+      "id": "fixture-model-337",
+      "object": "model",
+      "created": 1730000336,
+      "owned_by": "fixture-provider",
+      "name": "Fixture model 337",
+      "context_window": null,
+      "context_length": 8192,
+      "max_context_window": 32768,
+      "available": false,
+      "unavailable_reason": "no_key",
+      "supported_parameters": [
+        [
+          "temperature",
+          "top_p"
+        ],
+        [
+          "max_tokens"
+        ]
+      ]
+    }
+  ]
+}

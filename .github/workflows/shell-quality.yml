@@ -1,0 +1,59 @@
+name: Shell and Python Quality
+
+on:
+  push:
+    branches:
+      - main
+      - phase-2-scripts-ci
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        timeout-minutes: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+        timeout-minutes: 2
+
+      - name: Confirm runner-provided ShellCheck
+        run: shellcheck --version
+        timeout-minutes: 1
+
+      - name: Bash syntax check all shell files
+        if: always()
+        run: |
+          find . -type f -name '*.sh' -print0 | xargs -0 -r -n 1 bash -n
+        timeout-minutes: 2
+
+      - name: ShellCheck all shell files
+        if: always()
+        run: |
+          find . -type f -name '*.sh' -print0 | xargs -0 -r shellcheck --severity=style
+        timeout-minutes: 3
+
+      - name: Compile Python helpers
+        if: always()
+        run: |
+          find scripts -type f -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+        timeout-minutes: 2
+
+      - name: Gateway regression suite
+        if: always()
+        run: bash scripts/test-gateway.sh
+        timeout-minutes: 5
