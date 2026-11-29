@@ -39,25 +39,28 @@ A route-only probe never reports PASS.
 
 ### Model catalogue: GET /v1/models
 
-The scripts also make an authenticated GET request to `/v1/models`. The following fields are **observed on one FreeLLMAPI build** and are not assumed to be universal gateway fields:
+The scripts also make an authenticated GET request to `/v1/models`. The following catalogue fields are **observed on one FreeLLMAPI build only** and are not universal gateway guarantees:
 
-- `available` (boolean)
-- `unavailable_reason` (for example, `no_key`)
-- `execution_status` (for example, `needsKey`)
+- `available` (boolean; the only availability field used for the PASS/WARN decision)
+- `unavailable_reason` (optional; counted when it is a recognized string)
+- `execution_status` (optional; absence does not invalidate an entry)
+- `supported_parameters` (optional; may contain nested arrays and is not required by this check)
 
-The script uses `available` and `unavailable_reason` only when present with the expected types. It prints counts and validated model IDs, never credentials or raw response bodies. Missing expected fields, invalid JSON, or an unfamiliar schema degrade to WARN.
+The parser uses Python's JSON decoder and traverses the decoded `data` array, so JSON key order, whitespace/line layout, nested arrays, null values, and heterogeneous entry shapes do not affect counting. A missing or non-boolean `available` field is counted separately and causes WARN. Missing `unavailable_reason` or `execution_status` does not cause WARN. If JSON or the expected top-level `data` array cannot be parsed, the script reports **“Could not parse catalogue”** and emits no fabricated counts. If Python 3 is unavailable, it degrades to WARN without parsing. Counts and validated available model IDs may be printed; credentials and raw response bodies are never printed.
 
 | Catalogue result | Script result | Exit effect |
 |---|---|---|
 | HTTP 200, valid data array, at least one `available=true` | PASS — token accepted and available entry exists | no failure |
 | Empty list | WARN — catalogue empty | zero |
 | No entries with `available=true` | WARN — unavailable reason counts shown where present | zero |
-| One or more entries missing an observed metadata field (`available`, `unavailable_reason`, or `execution_status`) | WARN — build-specific field absent | zero |
+| One or more entries missing a boolean `available` field | WARN — availability cannot be determined for those entries | zero |
+| Missing optional `unavailable_reason` or `execution_status` | No schema warning; counts use only fields present | no effect |
+| JSON/schema parse failure | WARN — “Could not parse catalogue”; no counts emitted | zero |
 | 401 or 403 | FAIL — gateway rejected credentials | non-zero |
 | Connection/DNS/TLS/timeout error | FAIL — catalogue transport failure | non-zero |
 | Other non-200 response | WARN unless 5xx, which is FAIL | as mapped |
 
-When `ANTHROPIC_MODEL` is unset, available IDs are printed as suggestions. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models; select a model appropriate to the intended task.
+When `ANTHROPIC_MODEL` is unset, available catalogue IDs are printed for inspection only; the script does not recommend or map catalogue names to products or model families. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models. A PASS on the Messages request proves only that the gateway answered a structurally valid request for that ID; it does not prove coding suitability.
 
 ### Credentials and temporary files
 
@@ -65,7 +68,9 @@ The scripts set `umask 077` before creating temporary files, write the bearer he
 
 ## Environment and version interpretation
 
-`OS_RELEASE_FILE` is a test-only override used by the regression suite to point detection at a fixture. When set, it takes precedence over host-only Termux filesystem indicators; the normal runtime default remains `/etc/os-release`. The fixture suite covers Kali, Debian, and Termux with no os-release file.\n\nKali detection reads `/etc/os-release`; it does not require `PREFIX`. Termux detection uses Termux-specific environment/path indicators. Tool versions vary between Termux and Kali and are informational, not single-version requirements.
+`OS_RELEASE_FILE` is a test-only override used by the regression suite to point detection at a fixture. When set, it takes precedence over host-only Termux filesystem indicators; the normal runtime default remains `/etc/os-release`. The fixture suite covers Kali, Debian, and Termux with no os-release file.
+
+Kali detection reads `/etc/os-release`; it does not require `PREFIX`. Termux detection uses Termux-specific environment/path indicators. Tool versions vary between Termux and Kali and are informational, not single-version requirements.
 
 Inside proot, the kernel reported by `uname` is the Android host kernel, not a separate Kali kernel. This is expected and must not be interpreted as a Kali kernel version.
 
