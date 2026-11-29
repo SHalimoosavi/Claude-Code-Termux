@@ -39,54 +39,18 @@ jobs:
 
       - name: Asset lint (SVG)
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import subprocess
-          import sys
-
-          files = sorted(Path("assets").glob("*.svg"))
-          if not files:
-              sys.exit("No assets/*.svg files found")
-
-          failed = False
-          for path in files:
-              raw = path.read_bytes()
-              text = raw.decode("utf-8")
-              if len(raw) > 100 * 1024:
-                  print(f"FAIL {path}: exceeds 100 KB ({len(raw)} bytes)")
-                  failed = True
-              if re.search(r"<\s*(?:script|foreignObject)\b", text, re.IGNORECASE):
-                  print(f"FAIL {path}: forbidden script or foreignObject element")
-                  failed = True
-
-              without_svg_namespace = re.sub(
-                  r"""\bxmlns\s*=\s*(["'])http://www\.w3\.org/2000/svg\1""",
-                  "",
-                  text,
-              )
-              if re.search(r"https?://", without_svg_namespace, re.IGNORECASE):
-                  print(f"FAIL {path}: external HTTP(S) reference")
-                  failed = True
-
-              for match in re.finditer(r"url\(\s*([^)]*)\)", text, re.IGNORECASE):
-                  reference = match.group(1).strip().strip("\\"'")
-                  if not reference.startswith("#"):
-                      print(f"FAIL {path}: external url() reference: {reference}")
-                      failed = True
-
-              result = subprocess.run(["xmllint", "--noout", str(path)], check=False)
-              if result.returncode:
-                  print(f"FAIL {path}: xmllint rejected XML")
-                  failed = True
-              else:
-                  print(f"PASS {path}: XML valid, {len(raw)} bytes")
-
-          if failed:
-              sys.exit(1)
-          PY
+          set -eu
+          for file in assets/*.svg; do
+            xmllint --noout "$file"
+          done
+          if python3 scripts/lint_assets.py scripts/fixtures/svg-lint-bad; then
+            echo "FAIL: SVG lint accepted deliberately invalid fixtures"
+            exit 1
+          else
+            echo "PASS: SVG lint rejected deliberately invalid fixtures"
+          fi
+          python3 scripts/lint_assets.py assets
         timeout-minutes: 3
-
 
       - name: Confirm runner-provided ShellCheck
         run: shellcheck --version
