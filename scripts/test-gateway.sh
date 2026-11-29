@@ -18,6 +18,8 @@ server_pid=''
 cleanup_test() {
   if [[ -n "$server_pid" ]]; then
     kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    server_pid=''
   fi
   rm -rf -- "$tmpdir"
 }
@@ -130,7 +132,7 @@ tests_failed=0
 assert_case() {
   local name="$1" scenario="$2" expected_exit="$3" expected_line="$4" timeout_override="${5:-}"
   local output rc
-  output=$(env ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL='mock-model' \
+  output=$(run_bounded env ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL='mock-model' \
     GATEWAY_MESSAGE_TIMEOUT="${timeout_override:-20}" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
@@ -162,7 +164,7 @@ print(s.getsockname()[1])
 s.close()
 PY
 )
-output=$(env ANTHROPIC_BASE_URL="http://127.0.0.1:$closed_port" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model bash "$root/scripts/verify-installation.sh" 2>&1)
+output=$(run_bounded env ANTHROPIC_BASE_URL="http://127.0.0.1:$closed_port" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model bash "$root/scripts/verify-installation.sh" 2>&1)
 rc=$?
 if [[ "$rc" -eq 1 ]] && grep -Fq 'FAIL  Messages API request failed' <<< "$output" && ! grep -Fq "$sentinel" <<< "$output"; then
   printf 'PASS: connection refused (exit=1)\n'; tests_passed=$((tests_passed + 1))
@@ -173,7 +175,7 @@ fi
 assert_catalogue() {
   local name="$1" scenario="$2" expected="$3" expected_exit="${4:-0}"
   local output rc
-  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
+  output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   local extra_ok=1
   if [[ "$scenario" == 'models-available' ]]; then
@@ -200,7 +202,7 @@ assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejec
 
 assert_route_only() {
   local output rc
-  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/default-route" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
+  output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/default-route" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq 0 ]] && grep -Fq 'WARN  Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid' <<< "$output"; then
     printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\n'
@@ -216,7 +218,7 @@ assert_route_only
 assert_route_status() {
   local scenario="$1" expected_exit="$2" expected_line="$3"
   local output rc
-  output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
+  output=$(run_bounded env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/$scenario" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq "$expected_exit" ]] && grep -Fq "$expected_line" <<< "$output"; then
     printf 'PASS: route-only %s status mapping (exit=%s)\n' "$scenario" "$rc"
@@ -255,7 +257,7 @@ fi
 printf '\nKali detection with env -i and PREFIX unset:\n'
 printf 'ID=kali\nPRETTY_NAME=Kali GNU/Linux (mock test fixture)\n' > "$tmpdir/kali-os-release"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
-  clean_output=$(env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/kali-os-release" bash "$root/scripts/$script" 2>&1)
+  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/kali-os-release" bash "$root/scripts/$script" 2>&1)
   if grep -Fq 'Kali Linux' <<< "$clean_output"; then
     printf 'PASS: %s detects Kali from os-release with PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
   else
@@ -265,7 +267,7 @@ done
 
 printf '\nSecret sentinel checks across all three scripts:\n'
 for script in preflight.sh verify-installation.sh diagnose.sh; do
-  output=$(env ANTHROPIC_BASE_URL="$base/models-available" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model \
+  output=$(run_bounded env ANTHROPIC_BASE_URL="$base/models-available" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model \
     GIT_CONFIG_GLOBAL=/dev/null bash "$root/scripts/$script" 2>&1)
   if ! grep -Fq "$sentinel" <<< "$output"; then printf 'PASS: %s does not print sentinel\n' "$script"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: %s printed sentinel\n' "$script"; tests_failed=$((tests_failed + 1)); fi
 done
