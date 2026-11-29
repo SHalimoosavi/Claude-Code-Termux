@@ -48,17 +48,20 @@ gateway_temp_file() {
 # Sets GATEWAY_HTTP_CODE and GATEWAY_RESPONSE_FILE. Never emits response body.
 gateway_request() {
   local method="$1" endpoint="$2" request_body="$3" timeout="$4"
+  local include_anthropic_version="${5:-no}"
   gateway_temp_file || return 1
   GATEWAY_RESPONSE_FILE="$GATEWAY_NEW_FILE"
-  local -a body_args=()
+  local -a body_args=() version_args=()
   if [[ -n "$request_body" ]]; then body_args=(--data "$request_body"); fi
+  if [[ "$include_anthropic_version" == yes ]]; then
+    version_args=(--header 'anthropic-version: 2023-06-01')
+  fi
   GATEWAY_HTTP_CODE=$(curl --silent --show-error --connect-timeout 3 --max-time "$timeout" \
     --output "$GATEWAY_RESPONSE_FILE" --write-out '%{http_code}' \
     --request "$method" "$endpoint" \
     --header "@$GATEWAY_HEADER_FILE" \
     --header 'Content-Type: application/json' \
-    --header 'anthropic-version: 2023-06-01' \
-    "${body_args[@]}" 2>/dev/null) || GATEWAY_HTTP_CODE='000'
+    "${version_args[@]}" "${body_args[@]}" 2>/dev/null) || GATEWAY_HTTP_CODE='000'
 }
 
 gateway_prepare_auth() {
@@ -88,7 +91,9 @@ PY
 
 gateway_check_catalogue() {
   local base_url="$1"
-  gateway_request GET "$base_url/v1/models" '' 15
+  # The gateway exposes its OpenAI-style catalogue only when this header is omitted
+  # on the observed FreeLLMAPI build. Keep this GET independent of Messages versioning.
+  gateway_request GET "$base_url/v1/models" '' 15 no
   case "$GATEWAY_HTTP_CODE" in
     000) gateway_report FAIL 'Models catalogue request failed: connection, DNS, TLS, or timeout error.'; return;;
     401|403) gateway_report FAIL "Models catalogue rejected credentials (HTTP $GATEWAY_HTTP_CODE)."; return;;
@@ -113,6 +118,18 @@ gateway_check_catalogue() {
     COULD_NOT_PARSE) gateway_report WARN 'Could not parse catalogue JSON or expected top-level data array; counts were not reported.'; return;;
     EMPTY) gateway_report WARN 'Models catalogue is empty (0 models).'; return;;
   esac
+  if grep -q '^ANTHROPIC_STYLE ' <<< "$parsed"; then
+    local anthro_count anthro_has_more anthro_paginated
+    anthro_count=$(sed -n 's/.* count=\([0-9][0-9]*\).*/\1/p' <<< "$parsed")
+    anthro_has_more=$(sed -n 's/.* has_more=\(true\|false\).*/\1/p' <<< "$parsed")
+    anthro_paginated=$(grep -q ' paginated=true' <<< "$parsed" && printf yes || printf no)
+    local anthro_message="Anthropic-style list: $anthro_count entries; availability not reported"
+    if [[ -n "$anthro_has_more" ]]; then anthro_message+="; has_more=$anthro_has_more"; fi
+    if [[ "$anthro_paginated" == yes ]]; then anthro_message+="; list is paginated and not complete"; fi
+    gateway_report INFO "$anthro_message"
+    gateway_report WARN 'Availability cannot be determined from this catalogue response.'
+    return
+  fi
 
   local counts
   counts=$(printf '%s\n' "$parsed" | grep '^COUNTS ' || true)
@@ -144,7 +161,7 @@ import json, sys
 print(json.dumps({"model": sys.argv[1], "max_tokens": 1, "messages": [{"role": "user", "content": "Reply with OK."}]}))
 PY
 ) || { gateway_report WARN 'Model request skipped: python3 is unavailable to encode the JSON request safely.'; return; }
-  gateway_request POST "$base_url/v1/messages" "$payload" "${GATEWAY_MESSAGE_TIMEOUT:-20}"
+  gateway_request POST "$base_url/v1/messages" "$payload" "${GATEWAY_MESSAGE_TIMEOUT:-20}" yes
   case "$GATEWAY_HTTP_CODE" in
     000) gateway_report FAIL 'Messages API request failed: connection refused, DNS, TLS, or timeout error.';;
     401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
@@ -171,7 +188,7 @@ PY
 # every other status => WARN. This probe NEVER PASSes and cannot validate a token.
 gateway_check_route_only() {
   local base_url="$1"
-  gateway_request POST "$base_url/v1/messages" '{}' 15
+  gateway_request POST "$base_url/v1/messages" '{}' 15 yes
   case "$GATEWAY_HTTP_CODE" in
     000) gateway_report FAIL 'Messages API route probe failed: connection, DNS, TLS, or timeout error.';;
     401|403) gateway_report FAIL "Gateway rejected credentials (HTTP $GATEWAY_HTTP_CODE).";;
