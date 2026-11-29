@@ -27,14 +27,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - name: Install ShellCheck
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes shellcheck
+        timeout-minutes: 2
+      - name: Confirm runner-provided ShellCheck
+        run: shellcheck --version
+        timeout-minutes: 1
       - name: Bash syntax checks
-        run: |
-          bash -n scripts/*.sh scripts/lib/*.sh
+        run: bash -n scripts/*.sh scripts/lib/*.sh
+        timeout-minutes: 1
       - name: Run mock gateway regression tests
         run: bash scripts/test-gateway.sh
+        timeout-minutes: 2
       - name: Run ShellCheck
         run: shellcheck --severity=style scripts/*.sh scripts/lib/*.sh
+        timeout-minutes: 1
