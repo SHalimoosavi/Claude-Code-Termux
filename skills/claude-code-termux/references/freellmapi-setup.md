@@ -9,7 +9,7 @@ Re-check this exact revision when reproducing the steps. Upstream `main` may dif
 
 ## Install and start the local development build
 
-The upstream [Local development section](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L85-L113) specifies Node.js 20+, npm, dependency installation, an encryption key, and `npm run dev`. The monorepo root `dev` script starts the server and dashboard together ([root package.json](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/package.json)).
+The upstream [Local development section](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/docs/en/install/01-install.md#L85-L113) specifies Node.js 20+, npm, dependency installation, an encryption key, and `npm run dev`. The pinned root `package.json` declares Node.js `>=20.18.0 <25.0.0` and npm `>=10.0.0`; use that manifest range for this revision rather than interpreting the guide's shorter prerequisite line as an unlimited version range. The monorepo root `dev` script starts the server and dashboard together ([root package.json](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/package.json)).
 
 For an existing checkout:
 
@@ -28,9 +28,16 @@ The owner reports using `~/freellmapi` and starting it with `npm run dev`. On th
 
 ## Database initialization
 
-The server initializes SQLite during startup: `server/src/index.ts` calls `initDb()` before the HTTP listener starts. The default database path is `server/data/freeapi.db`; `FREEAPI_DB_PATH` can override it. The startup path applies pending migrations. Sources: [server startup](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L32-L50), [database implementation](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L14-L28), [database README](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/README.md#L1-L17).
+The server initializes SQLite during startup: `server/src/index.ts` calls `initDb()` before the HTTP listener starts. The default database path is `server/data/freeapi.db`; `FREEAPI_DB_PATH` can override it. In non-development mode, `initDb()` applies pending migrations. In development mode, it checks that the migration schema already exists and exits with an instruction to run `npm run db:migration:up` if it does not. Sources: [server startup](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L32-L50), [database path](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L14-L28), [migration initialization behavior](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/db/index.ts#L207-L238).
 
-For the documented local development flow, start the server with `npm run dev`; database initialization and migrations occur as part of startup. Do not manually create SQLite tables or run destructive migration/reset commands to solve a startup error.
+For a fresh development checkout, install dependencies and initialize the schema once before the first `npm run dev`:
+
+```bash
+# [KALI LINUX]
+npm run db:migration:up
+```
+
+This migration command changes the local database. Back up any existing database before running migration or reset operations; do not run destructive migration/reset commands to solve a startup error.
 
 ## Dashboard, provider credentials, and unified key
 
