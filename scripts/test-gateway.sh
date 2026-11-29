@@ -51,9 +51,9 @@ class Handler(BaseHTTPRequestHandler):
         scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
         if self.path.endswith("/v1/models"):
             if scenario == "models-available":
-                self.send_json(200, {"data":[{"id":"available-chat-model","available":True},{"id":"locked-model","available":False,"unavailable_reason":"no_key"}]})
+                self.send_json(200, {"data":[{"id":"available-chat-model","available":True,"unavailable_reason":None,"execution_status":"ready"},{"id":"locked-model","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"}]})
             elif scenario == "models-none":
-                self.send_json(200, {"data":[{"id":"locked-a","available":False,"unavailable_reason":"no_key"},{"id":"locked-b","available":False,"unavailable_reason":"needsKey"}]})
+                self.send_json(200, {"data":[{"id":"locked-a","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"},{"id":"locked-b","available":False,"unavailable_reason":"needsKey","execution_status":"needsKey"}]})
             elif scenario == "models-empty":
                 self.send_json(200, {"data":[]})
             elif scenario == "models-field-absent":
@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             elif scenario == "models-forbidden":
                 self.send_json(403, {"error":"forbidden"})
             else:
-                self.send_json(200, {"data":[{"id":"mock-model","available":True}]})
+                self.send_json(200, {"data":[{"id":"mock-model","available":True,"unavailable_reason":None,"execution_status":"ready"}]})
         else:
             self.send_json(404, {"error":"not found"})
     def do_POST(self):
