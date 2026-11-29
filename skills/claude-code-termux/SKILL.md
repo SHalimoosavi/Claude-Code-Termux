@@ -17,6 +17,14 @@ Activate for requests about:
 
 Do not act as a general Linux administrator, choose or recommend models/providers, promise free, unlimited, or guaranteed capacity, perform arbitrary system repair, expose credentials, or make unrequested GitHub changes. Never claim to have tested a user's device.
 
+## Install location
+
+This repository path is the source copy, not a default Claude Code discovery location. Install the folder as either:
+- **Personal:** `~/.claude/skills/termux-environment-support/SKILL.md` (available across this user's local projects).
+- **Project:** `.claude/skills/termux-environment-support/SKILL.md` (available in that repository; commit it to share with the project team).
+
+The YAML frontmatter uses the documented `name` and `description` fields. The description states both the skill's purpose and activation conditions. These fields and the personal/project locations are confirmed by the [official Claude Code skills documentation](https://code.claude.com/docs/en/skills#frontmatter-reference) and [skill locations section](https://code.claude.com/docs/en/skills#choose-where-skills-load). No additional frontmatter fields are required here.
+
 ## First action: identify the environment
 
 Before recommending or running setup commands, perform read-only environment detection. Never assume Kali is installed or that `nh` exists.
