@@ -25,21 +25,23 @@ Check the installed package before installing or changing anything:
 pkg list-installed | grep -E '^(nodejs|nodejs-lts|npm)/'
 ```
 
-**Project recommendation:** use Termux's `nodejs` package. On the date this guide was reviewed (2026-11-29), the owner's observed `nodejs` version was 26.13.1, and the official Node.js release schedule classifies the 26.x line as **Active LTS**. Node.js guidance says production applications should use Active LTS or Maintenance LTS releases. The `nodejs-lts` package observed on the owner's device was 24.22.3 (Maintenance LTS). Both observed release lines are LTS; `nodejs` is recommended here because 26.x is the newer Active LTS line, not because the package name itself guarantees a release status. Re-check the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases) before future upgrades.
+**Project reference configuration:** use Termux's `nodejs-lts` package (Node.js 24 line). This is the configuration **tested on the owner's device**: Termux `nodejs-lts` 24.22.3, with the project's documented checks and scripts exercised in that environment. This is a project-tested reference configuration, not a claim that Node.js officially recommends this package over another line.
 
-If Node.js is already installed (`nodejs` or `nodejs-lts`), skip the Node.js installation step. If neither is installed, install the recommended package:
+The Termux `nodejs` package provides the Node.js 26 line. **As of 2026-11-29**, the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases) lists 26.x as an LTS line; re-check that schedule because release status changes over time. Node.js 26.13.1 was briefly installed on the owner's device during package-switch testing, but this project was **NOT TESTED** on Node.js 26. Users who choose `nodejs` / Node.js 26 do so at their own risk; compatibility with this project's scripts and tools is **UNVERIFIED**.
+
+If Node.js is already installed (`nodejs` or `nodejs-lts`), skip the Node.js installation step; do not switch a working installation just to match this guide. If neither is installed, install the project-tested reference package:
 
 ```bash
 # [TERMUX]
 pkg update
 pkg install git
 # Only if neither nodejs nor nodejs-lts is installed:
-pkg install nodejs
+pkg install nodejs-lts
 # Only if npm is not already installed:
 pkg install npm
 ```
 
-**Warning before switching:** if the package check shows `nodejs-lts` and you choose to switch to the recommended `nodejs`, expect Termux to remove `nodejs-lts`. Review the package manager's proposed changes and cancel if you do not intend to replace your current runtime. The reverse applies when switching from `nodejs` to `nodejs-lts`. Do not run a switching command just to satisfy this guide; keep an already-working installation unless you have a reason to change it.
+**Warning before switching:** installing `nodejs` when `nodejs-lts` is installed (or installing `nodejs-lts` when `nodejs` is installed) removes the other package. Review the package manager's proposed changes and cancel if you do not intend to replace your current runtime. Do not switch a working installation just to match this guide; keep it unless you have a specific reason to change it.
 
 **Owner device observation (not a universal package guarantee):** the device had `nodejs-lts` 24.22.3 installed. Running `pkg install git nodejs` reported that `nodejs-lts` would be removed and replaced it with `nodejs` 26.13.1; running `pkg install nodejs-lts` later removed `nodejs` and restored 24.22.3. The device also reported that `npm` depends on `nodejs | nodejs-lts`.
 
