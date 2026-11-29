@@ -19,7 +19,7 @@
 | Python compilation | PASS | 3/3 PASS |
 | Bash syntax | PASS | Passed |
 | GitHub CLI authentication | PASS | `gh` authentication active |
-| ShellCheck | PASS (exit 0) | Owner-provided post-baseline check on commit `125ef3c`, 30 November 2026; ShellCheck 0.11.0; command used: <owner to confirm exact command and severity>. |
+| ShellCheck | PASS (exit 0) | Owner-provided post-baseline check on commit `125ef3c`, 30 November 2026; ShellCheck 0.11.0; checked `scripts/*.sh` and `scripts/lib/*.sh`; command used: <owner to confirm exact command and severity>. |
 | Claude Code connection | PASS | Claude Code 2.1.332 returned exactly `CLAUDE_GATEWAY_OK` once. This was one real inference request through the gateway, run from the repository root; it does not establish which upstream model answered. |
 | Git working tree | CLEAN | Clean |
 
