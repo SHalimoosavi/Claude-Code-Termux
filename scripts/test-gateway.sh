@@ -90,9 +90,14 @@ for script in verify-installation.sh diagnose.sh; do
   output=$(run_bounded env GATEWAY_LIBRARY_PATH="$tmpdir/unparseable-gateway.sh" bash "$root/scripts/$script" 2>&1)
   rc=$?
   if [[ "$rc" -eq 1 ]] &&
-     grep -Fq 'FAIL  Could not load scripts/lib/gateway.sh' <<< "$output" &&
-     { [[ "$script" == verify-installation.sh ]] && grep -Fq 'Summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output"; } ||
-     { [[ "$script" == diagnose.sh ]] && grep -Fq 'Gateway summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output"; }; then
+     grep -Fq 'FAIL  Could not load scripts/lib/gateway.sh' <<< "$output"; then
+    if [[ "$script" == verify-installation.sh ]]; then
+      grep -Fq 'Summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output" || rc=99
+    else
+      grep -Fq 'Gateway summary: 0 PASS, 0 WARN, 1 FAIL' <<< "$output" || rc=99
+    fi
+  fi
+  if [[ "$rc" -eq 1 ]]; then
     printf 'PASS: %s fails closed when gateway library is unparsable (exit=1)\\n' "$script"
     tests_passed=$((tests_passed + 1))
   else
