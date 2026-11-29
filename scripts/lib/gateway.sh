@@ -170,7 +170,7 @@ PY
     esac
   done <<< "$parsed"
   if grep -q '^SCHEMA_MISSING$' <<< "$parsed"; then
-    gateway_report WARN 'Models catalogue is missing the available boolean on one or more entries; availability fields are build-specific.'
+    gateway_report WARN 'Models catalogue is missing one or more observed metadata fields (available, unavailable_reason, execution_status); fields are build-specific.'
   elif grep -q '^HAS_AVAILABLE$' <<< "$parsed"; then
     gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
   else
