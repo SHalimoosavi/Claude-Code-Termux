@@ -41,16 +41,15 @@ gateway_is_loopback_url() {
 }
 
 gateway_temp_file() {
-  local file
-  file=$(mktemp) || return 1
-  GATEWAY_TMP_FILES+=("$file")
-  printf '%s' "$file"
+  GATEWAY_NEW_FILE=$(mktemp) || return 1
+  GATEWAY_TMP_FILES+=("$GATEWAY_NEW_FILE")
 }
 
 # Sets GATEWAY_HTTP_CODE and GATEWAY_RESPONSE_FILE. Never emits response body.
 gateway_request() {
   local method="$1" endpoint="$2" request_body="$3" timeout="$4"
-  GATEWAY_RESPONSE_FILE=$(gateway_temp_file) || return 1
+  gateway_temp_file || return 1
+  GATEWAY_RESPONSE_FILE="$GATEWAY_NEW_FILE"
   local -a body_args=()
   if [[ -n "$request_body" ]]; then body_args=(--data "$request_body"); fi
   GATEWAY_HTTP_CODE=$(curl --silent --show-error --connect-timeout 3 --max-time "$timeout" \
@@ -66,7 +65,8 @@ gateway_prepare_auth() {
   local token="$1"
   # umask applies before mktemp creates any file; cleanup traps cover normal exit and signals.
   umask 077
-  GATEWAY_HEADER_FILE=$(gateway_temp_file) || return 1
+  gateway_temp_file || return 1
+  GATEWAY_HEADER_FILE="$GATEWAY_NEW_FILE"
   printf 'Authorization: Bearer %s\n' "$token" > "$GATEWAY_HEADER_FILE"
   chmod 600 "$GATEWAY_HEADER_FILE"
 }
