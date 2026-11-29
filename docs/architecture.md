@@ -35,7 +35,7 @@ The owner's common workflow is Android → Termux → Kali proot → Claude Code
 | Termux | Primary Android shell and package environment for Git, Node.js, and gh. | Owner observed no /etc/os-release, denied writes to /tmp, and restricted ss. Use $TMPDIR/$PREFIX/tmp for temporary files. |
 | Kali proot | Optional Linux userspace entered from Termux using nh or nethunter if present. | Shares Android host kernel. Owner observed ss restrictions. Home and installed tools are separate from Termux. |
 | Claude Code | CLI client that reads project files and sends requests to configured API endpoint. | Owner tested a basic connection on one setup. Broader feature compatibility through gateway is **UNTESTED**. |
-| Local gateway | FreeLLMAPI server/dashboard; holds unified client key and configured upstream credentials. | Owner observed client endpoint 127.0.0.1:3001. Effective server bind address is **UNVERIFIED** pending device test. |
+| Local gateway | FreeLLMAPI server/dashboard; holds unified client key and configured upstream credentials. | Effective listener/bind address on the owner's device is **UNVERIFIED** pending device test. For upstream bind defaults and loopback-only guidance, see [FreeLLMAPI gateway setup](../skills/claude-code-termux/references/freellmapi-setup.md); upstream defaults do not establish the device's effective listener. |
 | Providers | Receive requests routed by gateway and return responses/errors. | Availability, quotas, privacy, retention, and compatibility vary. No provider is asserted or recommended. |
 
 ## Repository layout
@@ -59,7 +59,7 @@ This repository documents and validates the local workflow. The gateway is a sep
 
 These credentials have different purposes and must not be interchanged:
 
-1. **GitHub CLI credential:** authenticates gh and, after gh auth setup-git, HTTPS Git operations. gh prefers a supported system credential store. Without one, it can fall back to plaintext hosts.yml under its configuration directory, normally $HOME/.config/gh/hosts.yml. Termux and Kali use separate homes. Never print this file or run token-display commands.
+1. **GitHub CLI credential:** authenticates gh and, after gh auth setup-git, HTTPS Git operations. Owner observed no keyring in either environment: both Termux and Kali use their separate plaintext `$HOME/.config/gh/hosts.yml` credential files. Owner-checked modes were 0700 for `~/.config/gh` and 0600 for `hosts.yml`. Never print this file or run token-display commands; keep `~/.config/gh` out of Git and backups that leave the device. See [GitHub CLI setup](../skills/claude-code-termux/references/github-cli-setup.md) for safe permission checks and revocation.
 2. **Gateway unified API key:** authenticates Claude Code or another compatible client to the local gateway. It belongs in the user's private shell/environment configuration and is sent as a Bearer token. Project scripts avoid printing it.
 3. **Provider credentials:** **[WEB DASHBOARD]** credentials are entered in the local FreeLLMAPI dashboard and stored by the gateway in its SQLite database, normally server/data/freeapi.db. They authenticate the gateway to upstream services; they are not the unified client key.
 4. **Gateway encryption key:** the pinned FreeLLMAPI revision uses ENCRYPTION_KEY to encrypt stored provider credentials. In the documented development fallback, a key file may be created at server/data/.encryption-key if an explicit key is not supplied. The owner did not establish that this fallback file existed in the observed instance. Back up the database and its matching key together. Do not delete or rotate the key without the upstream re-encryption procedure.
@@ -70,7 +70,7 @@ Never commit credentials, include them in screenshots, paste them into chat, or 
 
 - **Android ↔ Termux:** Termux has app-private storage. Shared-storage permissions broaden file exposure; keep source and secrets in private home directories.
 - **Termux ↔ Kali proot:** separate user environments. Processes, variables, credentials, and packages in one are not automatically present in the other.
-- **Claude Code ↔ local gateway:** client sends prompts, source snippets, and credentials to configured gateway. Actual listener address is **UNVERIFIED** until owner completes bind test.
+- **Claude Code ↔ local gateway:** client sends prompts, source snippets, and credentials to configured gateway. Effective listener/bind address is **UNVERIFIED** until owner completes the device test. See [FreeLLMAPI gateway setup](../skills/claude-code-termux/references/freellmapi-setup.md) for upstream bind and loopback-only guidance; this architecture document does not assert a gateway bind address.
 - **Gateway ↔ providers:** prompts and request data may be forwarded to third parties. Review each provider's privacy, retention, policy, regional, and quota terms independently.
 - **GitHub CLI ↔ GitHub:** authentication does not imply repository write access. Account role, token scopes/fine-grained access, SSO, and branch rules are separate controls.
 - **Scripts ↔ host:** scripts are intended to be read-only. Run only from a trusted checkout and inspect outputs.
