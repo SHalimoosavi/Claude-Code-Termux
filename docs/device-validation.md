@@ -39,23 +39,27 @@ Run each block from the repository root in both environments. These checks do no
 **Termux**
 
 ```bash
+bash <<'EOF'
 # [TERMUX]
 cd "$HOME/Claude-Code-Termux" || exit 1
 find scripts -type f -name '*.sh' -exec bash -n {} +
 bash scripts/test-gateway.sh
 python3 scripts/lint_assets.py assets
 bash scripts/preflight.sh
+EOF
 ```
 
 **Kali**
 
 ```bash
+bash <<'EOF'
 # [KALI LINUX]
 cd "$HOME/Claude-Code-Termux" || exit 1
 find scripts -type f -name '*.sh' -exec bash -n {} +
 bash scripts/test-gateway.sh
 python3 scripts/lint_assets.py assets
 bash scripts/preflight.sh
+EOF
 ```
 
 Expected interpretation:
@@ -178,10 +182,12 @@ The script refuses to send the bearer token to a non-loopback URL. Do not change
 **Run with the route-only path first:**
 
 ```bash
+bash <<'EOF'
 # [KALI LINUX]
 cd "$HOME/Claude-Code-Termux" || exit 1
 env -u ANTHROPIC_MODEL bash scripts/verify-installation.sh
 env -u ANTHROPIC_MODEL bash scripts/diagnose.sh
+EOF
 ```
 
 Record each script's actual PASS/WARN/FAIL lines. Do not call the route-only probe a successful token or model test.
@@ -189,10 +195,12 @@ Record each script's actual PASS/WARN/FAIL lines. Do not call the route-only pro
 **Optional model-set inference:** only if the owner deliberately chooses a configured model and explicitly accepts possible quota/charges. If `ANTHROPIC_MODEL` is already set in the shell, running either script normally selects the real one-token inference path. Do not run it merely to complete the checklist.
 
 ```bash
+bash <<'EOF'
 # [KALI LINUX]
 cd "$HOME/Claude-Code-Termux" || exit 1
 bash scripts/verify-installation.sh
 bash scripts/diagnose.sh
+EOF
 ```
 
 Use the status mapping in [verification.md](verification.md):
@@ -241,10 +249,17 @@ In a Termux session, create an empty temporary directory and start a simple HTTP
 
 ```bash
 # [TERMUX]
-TEST_DIR="$(mktemp -d)" || exit 1
+if ! TEST_DIR="$(mktemp -d)" || [ ! -d "$TEST_DIR" ]; then
+  printf "%s\n" "Could not create the temporary test directory; stop here."
+else
 printf 'Temporary empty test directory: %s\n' "$TEST_DIR"
-cd "$TEST_DIR" || exit 1
-python3 -m http.server 8099 --bind 0.0.0.0
+  if ! cd "$TEST_DIR"; then
+    printf "%s\n" "Could not enter the temporary test directory; stop here."
+  else
+    # This command runs in the foreground; this Termux session stays occupied by the server until Ctrl+C.
+    python3 -m http.server 8099 --bind 0.0.0.0
+  fi
+fi
 ```
 
 In a **second Termux session**, enter the phone's current Wi-Fi IPv4 address when prompted. The input is validated as an IPv4 address before it is used in the URL.
@@ -261,12 +276,14 @@ curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 3 --max-time 5 
 
 **Expected positive-control result: HTTP 200.** This proves that the selected address and this phone-local test-server method work for this test. If it fails, record the actual curl error/status and mark the gateway IP comparison **INVALID**; do not interpret a gateway timeout as proof of loopback binding.
 
-Stop the Python server with **Ctrl+C** in its first session. Then remove only the empty temporary directory created in that same session:
+The first Termux shell session remains occupied by the foreground Python server until you press **Ctrl+C**; do not close that session to stop it. After Ctrl+C returns you to its prompt, remove only the empty temporary directory created in that same session:
 
 ```bash
+bash <<'EOF'
 # [TERMUX]
 cd "$HOME" || exit 1
 rmdir "$TEST_DIR"
+EOF
 ```
 
 If `rmdir` says the directory is not empty, stop and inspect it; do not replace this with recursive deletion.
@@ -297,9 +314,11 @@ Stop the default FreeLLMAPI process with Ctrl+C in its foreground session.
 From the reviewed FreeLLMAPI checkout, restart with the documented explicit loopback bind. This changes the listener configuration for this process only; it does not alter the gateway's stored credentials or provider configuration.
 
 ```bash
+bash <<'EOF'
 # [KALI LINUX]
 cd "$HOME/freellmapi" || exit 1
 HOST=127.0.0.1 npm run dev
+EOF
 ```
 
 With the server running, repeat the two unauthenticated requests from the phone. Re-enter the current Wi-Fi IP; do not reuse a stale address after changing networks.
