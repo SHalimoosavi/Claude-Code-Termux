@@ -24,6 +24,15 @@ def main():
         print("EMPTY")
         return 0
 
+    # Validate the required catalogue structure before reporting any counts.
+    # Optional metadata is deliberately ignored: FreeLLMAPI entries are heterogeneous.
+    if any(not isinstance(item, dict) for item in data):
+        print("COULD_NOT_PARSE")
+        return 0
+    if any("available" in item and not isinstance(item["available"], bool) for item in data):
+        print("COULD_NOT_PARSE")
+        return 0
+
     available = 0
     unavailable = 0
     missing_available = 0
@@ -33,7 +42,7 @@ def main():
     ids = []
 
     for item in data:
-        if not isinstance(item, dict) or not isinstance(item.get("available"), bool):
+        if "available" not in item:
             missing_available += 1
             continue
         if "unavailable_reason" not in item:
