@@ -51,6 +51,7 @@ The owner reports that, without the Anthropic version header on one FreeLLMAPI b
 - `unavailable_reason` and `execution_status` are optional and counted only when present.
 - Missing `available` values are counted separately and cause WARN; they are not treated as unavailable.
 - A PASS requires at least one entry with `available=true`.
+- Catalogue availability is not a guarantee that a subsequent `POST /v1/messages` request will succeed. On one gateway build, the owner observed requests for entries marked `available=true` returning HTTP 404 (model/route not found), HTTP 502 (provider error), and HTTP 429 (rate limited). These are owner-reported observations from that build, not universal behavior or a model ranking. The catalogue flag describes what the catalogue reports; the Messages request is the actual runtime check.
 
 **Anthropic-style model list**
 
@@ -70,7 +71,7 @@ The parser uses Python's JSON decoder and validates the top-level `data` array a
 | Connection/DNS/TLS/timeout error | FAIL — catalogue transport failure | non-zero |
 | Other non-200 response | WARN unless 5xx, which is FAIL | as mapped |
 
-When `ANTHROPIC_MODEL` is unset, available catalogue IDs from an OpenAI-style response are printed for inspection only; the script does not recommend or map catalogue names to products or model families. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are classifiers, including prompt-guard models. A PASS on the Messages request proves only that the gateway answered a structurally valid request for that ID; it does not prove coding suitability.
+When `ANTHROPIC_MODEL` is unset, available catalogue IDs from an OpenAI-style response are printed for inspection only; the script does not recommend or map catalogue names to products or model families. A catalogue entry being available does not establish that it is a chat or coding model. Some catalogue entries are safety or guard classifiers. A PASS on the Messages request proves only that the gateway answered a structurally valid request for that ID; it does not prove coding suitability.
 
 ### Credentials and temporary files
 
@@ -112,6 +113,6 @@ The repository owner reports that the pre-revision diagnostic scripts ran cleanl
 | GitHub CLI | 2.105.0 | 2.106.0 |
 | Claude Code | Not reported | 2.1.332 |
 
-The owner reports that, on the pre-revision scripts, the route-only probe returned HTTP 400 and was labelled WARN; a live request for `llama-prompt-guard-2-22m` returned HTTP 200 with 12 PASS / 0 WARN / 0 FAIL. That model is a classifier example, not evidence of coding suitability. The owner also reproduced the earlier defects where an unknown model returned 404/WARN/exit 0 and a wrong token returned 401/WARN/exit 0. Those cases are now covered by the mock regression suite and mapped to FAIL/non-zero exit.
+The owner reports that, on the pre-revision scripts, the route-only probe returned HTTP 400 and was labelled WARN; a live request returned HTTP 200 with 12 PASS / 0 WARN / 0 FAIL. The owner also reproduced the earlier defects where an unknown model returned 404/WARN/exit 0 and a wrong token returned 401/WARN/exit 0. Those cases are now covered by the mock regression suite and mapped to FAIL/non-zero exit.
 
 These are owner-supplied observations, not maintainer-run device tests. Re-run on Termux and Kali after this PR revision; gateway-down and wrong-token tests remain pending owner confirmation on-device.
