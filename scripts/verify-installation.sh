@@ -18,7 +18,7 @@ report() {
 os_release_file="${OS_RELEASE_FILE:-/etc/os-release}"
 if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* || -d /data/data/com.termux/files/usr ]]; then
   report PASS 'Environment detected: Termux'
-elif [[ -r "$os_release_file" ]] && grep -qi '^ID=kali
+elif [[ -r "$os_release_file" ]] && grep -qi '^ID=kali$' "$os_release_file"; then
   report PASS 'Environment detected: Kali Linux'
 else
   report WARN 'Environment is Linux/other; Termux and Kali are the primary targets.'
