@@ -20,7 +20,7 @@ version_or_missing() {
 os_release_file="${OS_RELEASE_FILE:-/etc/os-release}"
 if [[ -n "${TERMUX_VERSION-}" || "${PREFIX-}" == *com.termux* || -d /data/data/com.termux/files/usr ]]; then
   environment='Termux'
-elif [[ -r "$os_release_file" ]] && grep -qi '^ID=kali
+elif [[ -r "$os_release_file" ]] && grep -qi '^ID=kali$' "$os_release_file"; then
   environment='Kali Linux'
 else
   environment='Linux/other'
