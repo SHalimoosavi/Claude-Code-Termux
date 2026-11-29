@@ -283,14 +283,6 @@ gateway_exit_code() {
   (( GATEWAY_FAIL > 0 )) && return 1
   return 0
 }
- <<< "$parsed"; then
-    gateway_report WARN 'Models catalogue entries are missing a boolean available field; field is observed on one FreeLLMAPI build.'
-  elif grep -q '^HAS_AVAILABLE
-    gateway_report PASS 'Models catalogue reachable, token accepted, and at least one entry has available=true.'
-  else
-    gateway_report WARN 'Models catalogue is reachable, but no entries have available=true.'
-  fi
-}
 
 # Messages status mapping (see docs/verification.md):
 # 2xx + JSON type=message/content[] => PASS; malformed 2xx => WARN;
