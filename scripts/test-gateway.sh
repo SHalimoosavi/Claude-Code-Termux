@@ -9,6 +9,7 @@ root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 command -v python3 >/dev/null 2>&1 || { printf 'FAIL: python3 is required for mock-server tests\n'; exit 1; }
 command -v curl >/dev/null 2>&1 || { printf 'FAIL: curl is required for mock-server tests\n'; exit 1; }
 command -v timeout >/dev/null 2>&1 || { printf 'FAIL: timeout is required to bound each mock test\n'; exit 1; }
+command -v git >/dev/null 2>&1 || { printf 'FAIL: git is required for identity-sentinel checks\n'; exit 1; }
 
 run_bounded() {
   timeout --signal=TERM --kill-after=2s 30s "$@"
@@ -270,11 +271,17 @@ for script in preflight.sh verify-installation.sh diagnose.sh; do
   fi
 done
 
-printf '\nSecret sentinel checks across all three scripts:\n'
+printf '\nSecret and Git identity sentinel checks across all three scripts:\n'
+git_email_sentinel='GIT_EMAIL_SENTINEL_73c91a@example.invalid'
+git config --file "$tmpdir/gitconfig" user.email "$git_email_sentinel"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
   output=$(run_bounded env ANTHROPIC_BASE_URL="$base/models-available" ANTHROPIC_AUTH_TOKEN="$sentinel" ANTHROPIC_MODEL=mock-model \
-    GIT_CONFIG_GLOBAL=/dev/null bash "$root/scripts/$script" 2>&1)
-  if ! grep -Fq "$sentinel" <<< "$output"; then printf 'PASS: %s does not print sentinel\n' "$script"; tests_passed=$((tests_passed + 1)); else printf 'FAIL: %s printed sentinel\n' "$script"; tests_failed=$((tests_failed + 1)); fi
+    GIT_CONFIG_GLOBAL="$tmpdir/gitconfig" bash "$root/scripts/$script" 2>&1)
+  if ! grep -Fq "$sentinel" <<< "$output" && ! grep -Fq "$git_email_sentinel" <<< "$output"; then
+    printf 'PASS: %s does not print token or Git email sentinels\n' "$script"; tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: %s printed a token or Git email sentinel\n' "$script"; tests_failed=$((tests_failed + 1))
+  fi
 done
 
 printf '\nTOTAL: %d PASS, %d FAIL\n' "$tests_passed" "$tests_failed"
