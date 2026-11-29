@@ -41,7 +41,7 @@ Run the read-only checks in the environment you plan to use. They report paths a
 
 ```bash
 # [TERMUX]
-printf 'HOME=%s\nPREFIX=%s\nTMPDIR=%s\n' "$HOME" "$PREFIX" "$TMPDIR"
+printf 'HOME=%s\\nPREFIX=%s\\nTMPDIR=%s\\n' "$HOME" "$PREFIX" "$TMPDIR"
 uname -m
 node --version
 npm --version
@@ -50,7 +50,7 @@ git --version
 
 ```bash
 # [KALI LINUX]
-printf 'HOME=%s\n' "$HOME"
+printf 'HOME=%s\\n' "$HOME"
 uname -m
 command -v node
 command -v npm
@@ -82,3 +82,13 @@ See [Verification and test expectations](verification.md) for what these checks 
 - Termux does not provide the conventional Linux `/etc/os-release` file. Do not use its absence as an installation failure.
 - On the owner's Termux device, writing to `/tmp` failed with permission denied. Use `$TMPDIR` or `$PREFIX/tmp` for temporary files.
 - Network, package mirror, regional, provider, and terms-of-service restrictions may affect availability. No free, unlimited, or guaranteed capacity is promised.
+
+## Claude Code platform position
+
+**Official requirements checked: 30 November 2026.** Anthropic's [Claude Code setup page](https://code.claude.com/docs/en/setup), under “System requirements”, lists these operating systems: macOS 13.0 or later; Windows 10 version 1809 or later or Windows Server 2019 or later; Ubuntu 20.04 or later; Debian 10 or later; and Alpine Linux 3.19 or later. It lists 4 GB or more RAM and an x64 or ARM64 processor, an internet connection, and Bash, Zsh, PowerShell, or CMD as supported shells. It also points users to Anthropic's supported-countries list. Its additional-dependencies subsection says ripgrep is usually included and Git is optional. **Android and Termux are not listed.** Kali Linux and Kali NetHunter proot are not named in that platform list either. See the [official requirements](https://code.claude.com/docs/en/setup#system-requirements).
+
+The project's validated Claude Code path is the owner's Kali NetHunter environment under proot: Claude Code 2.1.332, with one successful request through the configured FreeLLMAPI gateway. This is owner-observed validation on that setup, not an Anthropic support claim or broad compatibility guarantee.
+
+Native Claude Code in Termux is **UNVERIFIED** and is **not recommended by this project**. The owner has not installed or tested it there. Third-party community installers and patched-binary approaches exist, but reports conflict: some users report successful runs while others report installation or runtime failures. These methods are not endorsed by this project. Many publish instructions that download a remote script and pipe it directly to a shell; this project will not recommend that practice unless the reader first downloads and reviews the script.
+
+Termux's role in this project is the repository checkout, project scripts, optional FreeLLMAPI gateway, and launcher into the Kali proot environment. If the owner experiments with Claude Code directly in Termux, that work must be recorded separately with the actual device/environment, version, commands, and output. Such an experiment must not be represented as a project-supported installation or validated project path. See the upstream [Anthropic Android/Termux compatibility issue](https://github.com/anthropics/claude-code/issues/50270) for the evolving community discussion; it is not an installation recommendation.

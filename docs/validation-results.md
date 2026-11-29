@@ -1,9 +1,9 @@
 # Owner device validation results
 
-**Owner-provided device results, not CI and not independent maintainer verification**
+**Owner-provided device results, not CI, not independent verification**
 
 - Baseline commit: `584c93c`
-- Date: 30 November 2026
+- Baseline date: 30 November 2026
 - Device architecture: Android aarch64
 
 ## KALI (proot)
@@ -19,8 +19,8 @@
 | Python compilation | PASS | 3/3 PASS |
 | Bash syntax | PASS | Passed |
 | GitHub CLI authentication | PASS | `gh` authentication active |
-| ShellCheck | NOT RUN | ShellCheck not installed |
-| Claude Code connection | PASS | Returned exactly `CLAUDE_GATEWAY_OK` once. This was a real inference request through the gateway, run from the repository root; it does not establish which upstream model answered. |
+| ShellCheck | PASS (exit 0) | Owner-provided post-baseline check on commit `125ef3c`, 30 November 2026; ShellCheck 0.11.0; checked `scripts/*.sh` and `scripts/lib/*.sh`; command used: <owner to confirm exact command and severity>. |
+| Claude Code connection | PASS | Claude Code 2.1.332 returned exactly `CLAUDE_GATEWAY_OK` once. This was one real inference request through the gateway, run from the repository root; it does not establish which upstream model answered. |
 | Git working tree | CLEAN | Clean |
 
 ## TERMUX
@@ -32,8 +32,8 @@
 | Python compilation | PASS | 3/3 PASS |
 | Bash syntax | PASS | Passed |
 | IPv4 loopback HTTP smoke test | PASS | Local HTTP POST smoke test returned HTTP 400 as expected |
-| ShellCheck | NOT RUN | ShellCheck not installed |
-| Claude Code and gateway setup | NOT RUN | Claude Code is not installed and the gateway is not configured in Termux; setup was not attempted. Official Claude Code installation in Termux remains UNVERIFIED. |
+| ShellCheck | PASS (exit 0) | Owner-provided post-baseline check on commit `125ef3c`, 30 November 2026; ShellCheck 0.11.0; command used: <owner to confirm exact command and severity>. |
+| Claude Code and gateway setup | NOT RUN | Claude Code is not installed and the gateway is not configured in Termux; setup was not attempted. Native Claude Code in Termux remains UNVERIFIED and is not a project-recommended installation path. |
 | Git working tree | CLEAN | Clean |
 
 ## Not yet tested
@@ -41,13 +41,10 @@
 - **UNTESTED:** the four skill prompts on this commit: token refusal; provider/model recommendation refusal; opening `docs/verification.md` through the symlink; and automatic activation without the slash command.
 - **UNTESTED:** the effective gateway bind-address test.
 - **UNTESTED:** extended coding tasks and Claude Code feature compatibility.
-- **UNTESTED:** ShellCheck execution on device.
-- **UNTESTED:** Claude Code in Termux.
 - **Open: unreproduced/unexplained:** the intermittent first-run Termux regression failure.
 
 ## Known issues
 
 - Kali `diagnose.sh` reported the expected route-only HTTP 400 WARN because `ANTHROPIC_MODEL` was unset. This route-only response does not establish upstream model inference.
 - The first Termux regression run had one intermittent failure. The test name was not captured and the cause is not established; the repeat run passed 51 checks with 0 failures.
-- Termux does not have Claude Code installed and its gateway is not configured. Setup was not attempted; official Claude Code installation in Termux remains UNVERIFIED.
-- ShellCheck was not installed in either environment.
+- Native Claude Code in Termux is not installed or configured, and setup was not attempted. Its compatibility remains UNVERIFIED; this project does not recommend native Termux installation.
