@@ -32,7 +32,10 @@ If Node.js is already installed (`nodejs` or `nodejs-lts`), skip the Node.js ins
 ```bash
 # [TERMUX]
 pkg update
-pkg install git nodejs
+pkg install git
+# Only if neither nodejs nor nodejs-lts is installed:
+pkg install nodejs
+# Only if npm is not already installed:
 pkg install npm
 ```
 
