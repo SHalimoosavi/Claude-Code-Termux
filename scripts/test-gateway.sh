@@ -16,7 +16,9 @@ server_log="$tmpdir/server.log"
 server_pid=''
 
 cleanup_test() {
-  [[ -n "$server_pid" ]] && kill "$server_pid" 2>/dev/null || true
+  if [[ -n "$server_pid" ]]; then
+    kill "$server_pid" 2>/dev/null || true
+  fi
   rm -rf -- "$tmpdir"
 }
 trap cleanup_test EXIT
@@ -181,7 +183,7 @@ assert_route_only() {
   output=$(env -u ANTHROPIC_MODEL ANTHROPIC_BASE_URL="$base/default-route" ANTHROPIC_AUTH_TOKEN="$sentinel" bash "$root/scripts/verify-installation.sh" 2>&1)
   rc=$?
   if [[ "$rc" -eq 0 ]] && grep -Fq 'WARN  Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid' <<< "$output"; then
-    printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\\n'
+    printf 'PASS: route-only HTTP 400 is WARN and never validates token (exit=0)\n'
     tests_passed=$((tests_passed + 1))
   else
     printf 'FAIL: route-only HTTP 400 mapping (exit=%s)\\n%s\\n' "$rc" "$output"
