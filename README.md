@@ -31,7 +31,7 @@
 
 Claude Code Termux is a community project for people setting up Claude Code from an Android phone.
 It documents Termux first; Kali NetHunter Rootless in proot is optional.
-It includes beginner-oriented setup references, a Claude Code skill, and read-only preflight, verification and diagnostic scripts.
+It includes beginner-oriented setup references, a Claude Code skill, a local preflight script, and consent-aware verification and diagnostic scripts.
 The workflow connects Claude Code to a separately installed local FreeLLMAPI gateway.
 It explains the boundary between Android, Termux, Kali, the gateway and external providers.
 It helps report environment and gateway status without printing credential values.
