@@ -14,26 +14,26 @@ This project targets a shell environment on Android through Termux, with an opti
 
 Use the [Termux F-Droid listing](https://f-droid.org/packages/com.termux/) or follow the official [Termux installation guidance](https://github.com/termux/termux-app#installation). Keep Termux and its add-ons from the same distribution source: F-Droid and GitHub builds use different signing keys and must not be mixed.
 
+**Do not use the Google Play build as the supported/current stable installation for this guide.** The official Termux Package Management page states: “Playstore builds are deprecated and no longer supported.” The Termux app's official README separately labels its Google Play distribution an “Experimental branch” and says it has missing functionality and bugs compared with the stable F-Droid build. Use F-Droid or the official GitHub release source described by the [installation guidance](https://github.com/termux/termux-app#installation). See [Package Management](https://github.com/termux/termux-packages/wiki/Package-Management) and the [Google Play status section](https://github.com/termux/termux-app#google-play-store-experimental-branch).
+
 After opening Termux, continue with [Termux installation and base tools](../skills/claude-code-termux/references/termux-installation.md).
 
 **If installation or package updates fail:** check the source/signature of any existing Termux app before changing sources. Do not uninstall an existing Termux installation as a casual repair; its app-private data can be lost. See the official [Termux app installation notes](https://github.com/termux/termux-app#installation).
 
 ## 2. Optional: use Kali NetHunter Rootless
 
-Kali is optional. The owner uses Kali NetHunter Rootless through proot and enters it with a personal `nh` alias. **Do not assume that alias exists on another device.**
+Kali is optional. The owner uses Kali NetHunter Rootless through proot. On the owner's device, both `nh` and `nethunter` are executable files in `$PREFIX/bin`; neither is an alias or shell function. Do not assume both commands exist on another device.
 
 Read [Linux and Kali environment notes](../skills/claude-code-termux/references/linux-environment.md) before using Kali. For installation, use the current official [Kali NetHunter Rootless guide](https://www.kali.org/docs/nethunter/nethunter-rootless/). Its installation process can download and execute an installer; review the current official instructions and the installer source before choosing to proceed. This project does not provide a copied or unreviewed remote installer command.
 
-**If you already have Kali installed:** discover the command your setup provides instead of assuming `nh`:
+**Discover the available launcher:**
 
 ```bash
 # [TERMUX]
 type -a nh nethunter
-command -v nh
-command -v nethunter
 ```
 
-The official NetHunter guide documents `nethunter` and notes that `nh` may be used as its abbreviation. Your shell may instead provide a personal alias or wrapper.
+Use whichever executable is present. The Kali guide's exact note is: “The command `nethunter` can be abbreviated to `nh`.” This describes the documented command abbreviation; the owner's device independently has both executable paths under `$PREFIX/bin`.
 
 ## 3. Verify the environment
 
