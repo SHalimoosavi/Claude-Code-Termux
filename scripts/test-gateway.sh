@@ -120,17 +120,23 @@ server.serve_forever()
 PY
 server_pid=$!
 
-for _ in {1..50}; do
-  [[ -s "$port_file" ]] && break
+ready_code=000
+for _ in {1..100}; do
+  if [[ -s "$port_file" ]]; then
+    candidate_port=$(cat "$port_file")
+    ready_code=$(curl --silent --output /dev/null --connect-timeout 0.2 --max-time 0.5 --write-out '%{http_code}' "http://127.0.0.1:$candidate_port/readiness" 2>/dev/null || true)
+    if [[ "$ready_code" != '000' && -n "$ready_code" ]]; then break; fi
+  fi
   sleep 0.1
 done
-if [[ ! -s "$port_file" ]]; then
+if [[ ! -s "$port_file" || "$ready_code" == '000' ]]; then
   printf 'FAIL: mock server did not start\n'
   cat "$server_log"
   exit 1
 fi
 port=$(cat "$port_file")
 base="http://127.0.0.1:$port"
+printf 'PASS: mock server ready on ephemeral loopback port\n'
 sentinel='TEST_SENTINEL_DO_NOT_PRINT_9f6c2d'
 tests_passed=0
 tests_failed=0
@@ -260,14 +266,28 @@ else
   printf 'FAIL: could not create auth header\n'; tests_failed=$((tests_failed + 1))
 fi
 
-printf '\nKali detection with env -i and PREFIX unset:\n'
+printf '\nEnvironment detection fixtures (env -i; PREFIX unset):\n'
 printf 'ID=kali\nPRETTY_NAME=Kali GNU/Linux (mock test fixture)\n' > "$tmpdir/kali-os-release"
+printf 'ID=debian\nPRETTY_NAME=Debian GNU/Linux (mock test fixture)\n' > "$tmpdir/debian-os-release"
+missing_os_release="$tmpdir/termux-no-os-release"
 for script in preflight.sh verify-installation.sh diagnose.sh; do
   clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/kali-os-release" bash "$root/scripts/$script" 2>&1)
   if grep -Fq 'Kali Linux' <<< "$clean_output"; then
-    printf 'PASS: %s detects Kali from os-release with PREFIX unset\n' "$script"; tests_passed=$((tests_passed + 1))
+    printf 'PASS: %s detects Kali fixture on any host\n' "$script"; tests_passed=$((tests_passed + 1))
   else
-    printf 'FAIL: %s Kali env -i detection\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
+    printf 'FAIL: %s Kali fixture detection\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
+  fi
+  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" OS_RELEASE_FILE="$tmpdir/debian-os-release" bash "$root/scripts/$script" 2>&1)
+  if { [[ "$script" == preflight.sh ]] && grep -Fq 'Debian GNU/Linux' <<< "$clean_output"; } || { [[ "$script" != preflight.sh ]] && grep -Fq 'Linux/other' <<< "$clean_output"; }; then
+    printf 'PASS: %s handles Debian fixture\n' "$script"; tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: %s Debian fixture detection\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
+  fi
+  clean_output=$(run_bounded env -i PATH="$PATH" HOME="$HOME" TERMUX_VERSION='0.test' OS_RELEASE_FILE="$missing_os_release" bash "$root/scripts/$script" 2>&1)
+  if grep -Fq 'Termux' <<< "$clean_output"; then
+    printf 'PASS: %s detects Termux without os-release\n' "$script"; tests_passed=$((tests_passed + 1))
+  else
+    printf 'FAIL: %s Termux-without-os-release fixture\n%s\n' "$script" "$clean_output"; tests_failed=$((tests_failed + 1))
   fi
 done
 
