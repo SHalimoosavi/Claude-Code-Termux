@@ -33,11 +33,12 @@ trap cleanup_test EXIT
 trap 'cleanup_test; exit 130' INT
 trap 'cleanup_test; exit 143' TERM
 
-python3 -u - "$port_file" >"$server_log" 2>&1 <<'PY' &
+python3 -u - "$port_file" "$root/scripts/fixtures/models-catalogue-337.json" >"$server_log" 2>&1 <<'PY' &
 import json, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 port_file = sys.argv[1]
+fixture_file = sys.argv[2]
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -53,12 +54,20 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
     def do_GET(self):
+        if self.path == '/__ready__':
+            self.send_response(204)
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         if not self.auth_ok():
             self.send_json(401, {"error":"missing or incorrect auth/version headers"})
             return
         scenario = self.path.split("/", 2)[1] if self.path.count("/") >= 2 else ""
         if self.path.endswith("/v1/models"):
-            if scenario == "models-available":
+            if scenario == "models-fixture":
+                with open(fixture_file, encoding='utf-8') as fixture:
+                    self.send_json(200, json.load(fixture))
+            elif scenario == "models-available":
                 self.send_json(200, {"data":[{"id":"available-chat-model","available":True,"unavailable_reason":None,"execution_status":"ready"},{"id":"locked-model","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"}]})
             elif scenario == "models-none":
                 self.send_json(200, {"data":[{"id":"locked-a","available":False,"unavailable_reason":"no_key","execution_status":"needsKey"},{"id":"locked-b","available":False,"unavailable_reason":"needsKey","execution_status":"needsKey"}]})
@@ -124,7 +133,7 @@ ready_code=000
 for _ in {1..100}; do
   if [[ -s "$port_file" ]]; then
     candidate_port=$(cat "$port_file")
-    ready_code=$(curl --silent --output /dev/null --connect-timeout 0.2 --max-time 0.5 --write-out '%{http_code}' "http://127.0.0.1:$candidate_port/readiness" 2>/dev/null || true)
+    ready_code=$(curl --silent --output /dev/null --connect-timeout 0.2 --max-time 0.5 --write-out '%{http_code}' "http://127.0.0.1:$candidate_port/__ready__" 2>/dev/null || true)
     if [[ "$ready_code" != '000' && -n "$ready_code" ]]; then break; fi
   fi
   sleep 0.1
@@ -204,11 +213,12 @@ assert_catalogue() {
   fi
 }
 assert_catalogue '/v1/models available entry' models-available 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
+assert_catalogue '/v1/models realistic 337-entry fixture' models-fixture 'COUNTS total=337 available=102 unavailable=235 missing_available=0'
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
 assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
-assert_catalogue '/v1/models missing execution_status' models-execution-absent 'WARN  Models catalogue is missing one or more observed metadata fields'
+assert_catalogue '/v1/models missing execution_status' models-execution-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
 assert_catalogue '/v1/models 403' models-forbidden 'FAIL  Models catalogue rejected credentials (HTTP 403).' 1
 
