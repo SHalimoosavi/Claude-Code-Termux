@@ -186,6 +186,8 @@ Preflight prints environment and command information and reports credentials onl
 
 See [full status mapping and test expectations](docs/verification.md). A route-only probe never reports PASS.
 
+For owner-run Termux and Kali checks, see the [device-validation protocol](docs/device-validation.md).
+
 ## Claude Code skill
 
 The skill is at [skills/claude-code-termux](skills/claude-code-termux/SKILL.md). It guides environment detection, setup references, consent-aware verification, safe troubleshooting and GitHub CLI workflows.
