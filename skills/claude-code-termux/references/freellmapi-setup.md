@@ -88,11 +88,13 @@ The owner observed different `/v1/models` response shapes with and without `anth
 
 ## Bind address
 
-At this pinned revision, the server reads `HOST` from the environment and otherwise defaults to the IPv6 unspecified address `::`. If IPv6 is unavailable and `HOST` is unset, the startup code retries on `0.0.0.0` (IPv4). An explicit `HOST` overrides that default. See the pinned [configuration source](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85) and [server listen and IPv4 fallback](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145). This describes upstream defaults, not the effective bind address on the owner's device; that runtime value remains **UNVERIFIED** until the owner completes device testing. The observed `127.0.0.1:3001` is a client endpoint only.
+At the pinned revision, `loadConfig()` reads the `HOST` environment variable and defaults to `'::'` when it is unset. The exact configuration line is `host: process.env.HOST ?? '::',` ([`server/src/lib/config.ts`, lines 78–85](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85)). The upstream config test also sets `process.env.HOST = '0.0.0.0'` and checks that the loaded host is `0.0.0.0` ([`config.test.ts`, lines 21–26](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/__tests__/lib/config.test.ts#L21-L26)).
+
+The server first calls `app.listen(Number(PORT), HOST, ...)`. Only when `HOST` is unset and that bind fails with `EAFNOSUPPORT` or `EADDRNOTAVAIL` does it retry on `0.0.0.0`. That address binds all IPv4 interfaces; consequently, a device on the same network could reach the gateway if network routing/firewall rules permit it. An explicitly set `HOST` is not overridden by this fallback; other bind errors, including an explicit `HOST` that cannot bind, retain the fail-fast behavior. See [`server/src/index.ts`, lines 128–145](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145). This is the upstream behavior only; it does **not** establish which path occurs on the owner's device. Effective runtime binding remains **UNVERIFIED** pending the owner's test.
 
 ### Restrict the server to loopback
 
-The pinned source supports an explicit `HOST` override. To bind the FreeLLMAPI server to IPv4 loopback only, set `HOST=127.0.0.1` in the server process environment before starting it. For a one-time development launch:
+Recommended development start: explicitly set `HOST=127.0.0.1` so the server listens on IPv4 loopback only:
 
 ```bash
 # [KALI LINUX]
@@ -100,7 +102,7 @@ cd "$HOME/freellmapi"
 HOST=127.0.0.1 npm run dev
 ```
 
-The root `npm run dev` script passes its environment to the server process; `loadConfig()` reads `process.env.HOST`, and `app.listen()` uses the resulting host. Because `HOST` is explicitly set, the IPv6-unavailable fallback is not taken. This limits the server listener to IPv4 loopback; it is not a firewall rule and does not change the separate client URL configuration. Source: [HOST override](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85), [listen and fallback behavior](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145).
+Because `HOST` is explicitly set, the IPv6-unavailable fallback is not taken. This limits the server listener to IPv4 loopback; it is not a firewall rule and does not change the separate client URL configuration. The dashboard is expected to remain available at `http://localhost:5173`, but that behavior with this launch command is **UNTESTED** until the owner reports device results. Sources: [HOST configuration](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/lib/config.ts#L78-L85), [server listen and fallback](https://github.com/tashfeenahmed/freellmapi/blob/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5/server/src/index.ts#L128-L145).
 
 ## Stop, restart, and diagnose
 
