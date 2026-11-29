@@ -37,7 +37,7 @@ printf '\n[ -r "$HOME/.config/claude-code-termux/gateway.env" ] && . "$HOME/.con
 . "$HOME/.bashrc"
 ```
 
-Verify SET/UNSET only. Never use `echo $TOKEN`, `env | grep`, `printenv`, `cat` on the secret file, or shell tracing such as `set -x`.
+Verify SET/UNSET only. Never print environment values, dump the environment, display the secret file, or enable shell tracing while credentials are loaded.
 
 ```bash
 # [KALI LINUX]
