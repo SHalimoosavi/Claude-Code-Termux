@@ -172,6 +172,9 @@ PY
   fi
 }
 
+# Messages status mapping (see docs/verification.md):
+# 2xx + JSON type=message/content[] => PASS; malformed 2xx => WARN;
+# 401/403, 404, 5xx, and transport failures => FAIL; 429 => WARN.
 gateway_check_messages() {
   local base_url="$1" model="$2"
   local payload
@@ -203,6 +206,8 @@ PY
   esac
 }
 
+# Route-only mapping: 400 => WARN; 401/403, 5xx, transport => FAIL;
+# every other status => WARN. This probe NEVER PASSes and cannot validate a token.
 gateway_check_route_only() {
   local base_url="$1"
   gateway_request POST "$base_url/v1/messages" '{}' 15
