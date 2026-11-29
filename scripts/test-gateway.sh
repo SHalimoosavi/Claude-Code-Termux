@@ -148,6 +148,9 @@ assert_catalogue() {
     grep -Fq 'Could not parse catalogue' <<< "$output" || extra_ok=0
     if grep -Fq 'COUNTS ' <<< "$output"; then extra_ok=0; fi
   fi
+  if [[ "$scenario" == 'models-field-absent' || "$scenario" == 'models-anthropic-fixture' ]]; then
+    if grep -Fq 'COUNTS ' <<< "$output"; then extra_ok=0; fi
+  fi
   if [[ "$scenario" == 'models-anthropic-fixture' ]]; then
     grep -Fq 'Anthropic-style list: 101 entries; availability not reported; has_more=true; list is paginated and not complete' <<< "$output" || extra_ok=0
     grep -Fq 'Availability cannot be determined from this catalogue response' <<< "$output" || extra_ok=0
@@ -165,7 +168,7 @@ assert_catalogue '/v1/models Anthropic-style 101-entry fixture' models-anthropic
 assert_catalogue '/v1/models none available' models-none 'WARN  Models catalogue is reachable, but no entries have available=true.'
 assert_catalogue '/v1/models empty list' models-empty 'WARN  Models catalogue is empty (0 models).'
 assert_catalogue '/v1/models invalid JSON emits no counts' models-invalid-json 'WARN  Could not parse catalogue JSON or expected top-level data array; counts were not reported.'
-assert_catalogue '/v1/models missing available field' models-field-absent 'WARN  Some catalogue entries lack a boolean available field'
+assert_catalogue '/v1/models unrecognized shape emits no counts' models-field-absent 'WARN  Could not parse catalogue JSON or expected top-level data array; counts were not reported.'
 assert_catalogue '/v1/models missing unavailable_reason' models-reason-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models missing execution_status' models-execution-absent 'PASS  Models catalogue reachable, token accepted, and at least one entry has available=true.'
 assert_catalogue '/v1/models 401' models-unauthorized 'FAIL  Models catalogue rejected credentials (HTTP 401).' 1
