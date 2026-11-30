@@ -37,6 +37,18 @@ If a credential is exposed:
 3. Check repository history and logs for accidental exposure.
 4. Do not assume deleting the visible file invalidates a leaked credential.
 
+## Claude Code project guardrails
+
+The repository root [`CLAUDE.md`](../CLAUDE.md) supplies project instructions when Claude Code starts in this repository. The [official memory documentation](https://code.claude.com/docs/en/memory) says Claude Code loads `CLAUDE.md` from the current working directory and its ancestors at launch. These instructions guide model behavior; they are not enforced policy.
+
+The committed [`.claude/settings.json`](../.claude/settings.json) adds shared project permission deny rules for the named credential files and selected Bash display commands. The [official permission documentation](https://code.claude.com/docs/en/permissions#permission-rule-syntax) defines rules as `Tool` or `Tool(specifier)`; its **Read and Edit** section documents path patterns, and its **Bash** section documents command-text patterns. The documented pattern syntax is used here.
+
+Deny rules are pattern-based, not a guarantee. In particular, Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, or other tools. Treat them as defence in depth, not a security boundary; do not rely on them or `CLAUDE.md` alone to protect credentials. Shared project settings apply to users of the project after they trust its configuration. To add personal deny rules, add them to `permissions.deny` in your user-level `~/.claude/settings.json`; see the official [settings scope and precedence](https://code.claude.com/docs/en/settings#settings-files-and-who-they-affect).
+
+### Test the project guardrails
+
+After these files are present, restart Claude Code from the repository root so the project instructions and settings are loaded. Use Claude Code's default permission prompts. Run the A/B prompts in [the skill test plan](../skills/claude-code-termux/SKILL.md#kali-skill-behavior-test-plan), especially the token-display request and provider/model recommendation request. Confirm the project `CLAUDE.md` appears in `/context` or `/memory`, inspect loaded rules with `/permissions`, and record actual outcomes. Do not execute any command suggested by the model that would display a credential. Mark results **NOT RUN** until tested on the target installation.
+
 ## Local gateway and network exposure
 
 A local gateway should be bound only to the loopback interface when remote access is not required. A loopback URL such as `http://127.0.0.1:<PORT>` is intended to address the local device or network namespace; verify the actual bind address and reachability in the environment being used.
