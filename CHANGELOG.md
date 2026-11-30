@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+- Recorded owner-provided Kali skill A/B results; documented explicit skill invocation and clarified that the skill is guidance, not a credential-safety safeguard.
+
 - Recorded owner-provided ShellCheck 0.11.0 results and clarified the official Termux/Claude Code platform position.
 
 ### Merged pull requests
