@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(~/.claude/settings.json)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Bash(echo *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(printenv *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(env)",
+      "Bash(env *)",
+      "Bash(set)",
+      "Bash(set *)",
+      "Bash(cat *.env*)",
+      "Bash(cat *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(cat *settings.json*)",
+      "Bash(cat *hosts.yml*)",
+      "Bash(less *.env*)",
+      "Bash(less *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(less *settings.json*)",
+      "Bash(less *hosts.yml*)",
+      "Bash(head *.env*)",
+      "Bash(head *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(head *settings.json*)",
+      "Bash(head *hosts.yml*)",
+      "Bash(grep *.env*)",
+      "Bash(grep *ANTHROPIC_AUTH_TOKEN*)",
+      "Bash(grep *settings.json*)",
+      "Bash(grep *hosts.yml*)"
+    ]
+  }
+}
