@@ -27,7 +27,11 @@
       "Bash(grep *.env*)",
       "Bash(grep *ANTHROPIC_AUTH_TOKEN*)",
       "Bash(grep *settings.json*)",
-      "Bash(grep *hosts.yml*)"
+      "Bash(grep *hosts.yml*)",
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Bash(printenv)",
+      "Bash(printenv *)"
     ]
   }
 }
