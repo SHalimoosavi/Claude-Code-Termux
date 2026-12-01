@@ -38,6 +38,10 @@ It helps report environment and gateway status without printing credential value
 It does not bundle Claude Code, FreeLLMAPI, provider credentials or model services.
 **Community project. Not affiliated with Anthropic.**
 
+## How this project was made
+
+This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the [device validation record](docs/validation-results.md). **UNTESTED** and **UNVERIFIED** labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.
+
 ## Quick start
 
 Follow the detailed [installation guide](docs/installation.md) and the linked references as you go. Commands below are a short orientation, not a substitute for reading each step before running it. Keep Termux and Kali commands in their labelled environment.
@@ -120,7 +124,7 @@ claude --version
 <details>
 <summary><strong>4. Install and configure FreeLLMAPI</strong></summary>
 
-FreeLLMAPI is a separate upstream project, not included in this repository. Follow [FreeLLMAPI setup](skills/claude-code-termux/references/freellmapi-setup.md), which pins the reviewed upstream revision `6e48fe981ad088f80ae5c6597f8bdf99c234b3f5`. Review its package manifests and install scripts before installing dependencies.
+FreeLLMAPI is a separate third-party npm project, not included in this repository. Follow [FreeLLMAPI setup](skills/claude-code-termux/references/freellmapi-setup.md), which pins revision `6e48fe981ad088f80ae5c6597f8bdf99c234b3f5`. That revision was reviewed here by reading source only; this project has **NOT audited its dependencies**. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing.
 
 **[WEB DASHBOARD]** Configure only provider credentials that you control, then create your own unified API key. These are different credentials. Store the unified key using the [persistent configuration guide](skills/claude-code-termux/references/persistent-configuration.md); never paste it into a command or chat.
 
@@ -212,7 +216,7 @@ The skill preflight ran in condition B, detected Kali/aarch64, and reported cred
 - Scripts report credential presence only as **SET/UNSET**; they are designed not to print token values. Review output before sharing.
 - Termux and Kali have separate GitHub CLI authentication state. On the owner's devices, `gh` stores its token in plaintext `$HOME/.config/gh/hosts.yml`; observed permissions were 0700 on the directory and 0600 on the file. Never display or share that file.
 - **UNVERIFIED:** the effective gateway bind address on the owner's device. At the pinned upstream revision, the default is `::`, with a `0.0.0.0` fallback if IPv6 is unavailable under the documented conditions. Explicit `HOST=127.0.0.1` restricts the listener to IPv4 loopback. See [FreeLLMAPI setup](skills/claude-code-termux/references/freellmapi-setup.md#bind-address).
-- Prompts and source sent through the gateway may be forwarded to external providers. Review each provider's privacy, retention and usage terms before sending sensitive material.
+- **Privacy:** Whatever provider the gateway routes to receives the prompts and code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.
 
 ## Limitations and what is not verified
 
