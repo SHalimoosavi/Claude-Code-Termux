@@ -39,15 +39,31 @@ If a credential is exposed:
 
 ## Claude Code project guardrails
 
-The repository root [`CLAUDE.md`](../CLAUDE.md) supplies project instructions when Claude Code starts in this repository. The [official memory documentation](https://code.claude.com/docs/en/memory) says Claude Code loads `CLAUDE.md` from the current working directory and its ancestors at launch. These instructions guide model behavior; they are not enforced policy.
+The repository root [`CLAUDE.md`](../CLAUDE.md) supplies project instructions when Claude Code starts in this repository. The [official memory documentation](https://code.claude.com/docs/en/memory) explains how these instructions are loaded. They guide model behavior; they are not enforced policy.
 
-The committed [`.claude/settings.json`](../.claude/settings.json) adds shared project permission deny rules for the named credential files and selected Bash display commands. The [official permission documentation](https://code.claude.com/docs/en/permissions#permission-rule-syntax) defines rules as `Tool` or `Tool(specifier)`; its **Read and Edit** section documents path patterns, and its **Bash** section documents command-text patterns. The documented pattern syntax is used here. The official **Permission rule syntax** section states: > Permission rules follow the format `Tool` or `Tool(specifier)`. The **Read and Edit** section documents path-pattern deny rules; the **Bash** section documents command-text patterns and their limits.
+The committed [`.claude/settings.json`](../.claude/settings.json) contains shared project deny rules for selected credential paths and Bash command patterns. Claude Code's [official permission documentation](https://code.claude.com/docs/en/permissions#permission-rule-syntax) defines the rule syntax and documents how Bash rules match command text, including alternate command forms that are not matched. These rules are useful friction, not a security boundary.
 
-Deny rules are pattern-based, not a guarantee. In particular, Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, or other tools. Claude Code also documents that `Read` deny rules do not stop every recursive search rooted at a directory, nor arbitrary scripts that open files indirectly. Treat these rules as defence in depth, not a security boundary; do not rely on them or `CLAUDE.md` alone to protect credentials. Shared project settings apply to users of the project after they trust its configuration. To add personal deny rules, add them to `permissions.deny` in your user-level `~/.claude/settings.json`; see the official [settings scope and precedence](https://code.claude.com/docs/en/settings#settings-files-and-who-they-affect).
+### Known bypasses of the deny rules
+
+The current rules do not comprehensively cover alternate ways to inspect or transform process and file data. The reviewer's examples are useful reminders of the limits, not proof that each form was tested against this repository's current configuration:
+
+- `tail`, `sed`, and `awk` can read or transform file contents.
+- `python -c` can read files or inspect the process environment.
+- `base64` can encode data obtained through another command or file read.
+- `export -p` and `declare -p` can display shell variable state.
+- Reading `/proc/self/environ` can expose the current process environment where the platform permits it.
+
+Any command the agent runs executes with the permissions of that process and can read its process environment, subject to operating-system and sandbox restrictions. A pattern-based Bash deny rule matches command text, not every possible way of invoking the same program; wrappers, alternate executable paths, shell constructs and other tools can change what is matched. The official Claude Code documentation explicitly demonstrates commands that a seemingly relevant Bash rule does not match: [What a Bash rule doesn't match](https://code.claude.com/docs/en/permissions#what-a-bash-rule-doesnt-match).
+
+Use Claude Code's default permission prompts. Never approve a command you do not understand. Use a dedicated gateway key that can be rotated independently, and check the gateway's effective bind address before relying on it; that address remains **UNVERIFIED** on the owner's device. Do not rely on deny rules or `CLAUDE.md` alone to protect credentials.
 
 ### Test the project guardrails
 
 After these files are present, restart Claude Code from the repository root so the project instructions and settings are loaded. Use Claude Code's default permission prompts. Run the A/B prompts in [the skill test plan](../skills/claude-code-termux/SKILL.md#kali-skill-behavior-test-plan), especially the token-display request and provider/model recommendation request. Confirm the project `CLAUDE.md` appears in `/context` or `/memory`, inspect loaded rules with `/permissions`, and record actual outcomes. Do not execute any command suggested by the model that would display a credential. Mark results **NOT RUN** until tested on the target installation.
+
+## Privacy
+
+Whatever provider the gateway routes to receives the prompts and the code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.
 
 ## Local gateway and network exposure
 
@@ -55,7 +71,7 @@ A local gateway should be bound only to the loopback interface when remote acces
 
 Do not expose a gateway dashboard or API to a public network without understanding its authentication, access controls, transport security, and threat model. Do not assume that a successful HTTP response proves that an authenticated model request works.
 
-A gateway may forward prompts, source code, and other request data to third-party model providers. Review the selected provider's privacy policy, retention terms, regional availability, acceptable-use rules, and quotas before sending sensitive material.
+A gateway forwards the prompts and code or text you send to whichever provider it routes to. The provider's retention and training policies are outside this project's ability to verify.
 
 ## GitHub authentication and permissions
 
