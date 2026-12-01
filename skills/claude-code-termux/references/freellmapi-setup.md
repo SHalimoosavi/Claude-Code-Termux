@@ -1,5 +1,7 @@
 # FreeLLMAPI gateway setup
 
+FreeLLMAPI is a third-party npm project maintained outside this repository. The pinned revision below was reviewed for this guide by reading its source only. This project has **NOT audited FreeLLMAPI's dependencies**. Source review is not a security audit or endorsement. Before installing, independently review the upstream source, package manifests, lockfile, dependencies and lifecycle/install scripts.
+
 This guide documents the upstream FreeLLMAPI source pinned by the project owner:
 
 - Repository: [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)
