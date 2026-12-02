@@ -17,6 +17,7 @@
 ## Contents
 
 - [What this project is](#what-this-project-is)
+- [Website and troubleshooting guides](#website-and-troubleshooting-guides)
 - [Quick start](#quick-start)
 - [How the pieces fit](#how-the-pieces-fit)
 - [Verify your setup](#verify-your-setup)
@@ -37,6 +38,15 @@ It explains the boundary between Android, Termux, Kali, the gateway and external
 It helps report environment and gateway status without printing credential values.
 It does not bundle Claude Code, FreeLLMAPI, provider credentials or model services.
 **Community project. Not affiliated with Anthropic.**
+
+## Website and troubleshooting guides
+
+This searchable website provides step-by-step troubleshooting guides for documented errors, built from this repository's docs.
+
+- [Website](https://shalimoosavi.github.io/CLAUDE-TERMUX/)
+- [Troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
+
+This repository's files remain the source of truth.
 
 ## How this project was made
 
@@ -232,6 +242,8 @@ The skill preflight ran in condition B, detected Kali/aarch64, and reported cred
 ## Troubleshooting
 
 Start with the matching reference; do not delete configuration or reinstall packages as a first response.
+
+- [Searchable troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
 
 | Problem | First check |
 |---|---|
