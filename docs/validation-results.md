@@ -28,13 +28,24 @@
 | Check | Result | Note |
 |---|---|---|
 | Environment versions | Recorded | Bash 5.3.20; Node v24.22.3; npm 12.2.3; Git 2.56.1; gh 2.105.0 |
-| `scripts/test-gateway.sh` | PASS on repeat | Repeat run: 51 PASS, 0 FAIL. The first run had one intermittent failure; its test name was not captured and its cause is not established. |
+| `scripts/test-gateway.sh` | PASS in 15 owner-provided repeats | 10 consecutive normal runs, followed by 5 runs under CPU load (two background `yes` processes); all 15 runs returned 51 PASS, 0 FAIL. Checkout was at `eb684e7` per the owner's pull output; do not attribute these runs to later commits. The earlier first-run failure remains unexplained. |
 | Python compilation | PASS | 3/3 PASS |
 | Bash syntax | PASS | Passed |
 | IPv4 loopback HTTP smoke test | PASS | Local HTTP POST smoke test returned HTTP 400 as expected |
 | ShellCheck | PASS (exit 0) | Owner-provided post-baseline check on commit `125ef3c`, 30 November 2026; ShellCheck 0.11.0; command used: <owner to confirm exact command and severity>. |
 | Claude Code and gateway setup | NOT RUN | Claude Code is not installed and the gateway is not configured in Termux; setup was not attempted. Native Claude Code in Termux remains UNVERIFIED and is not a project-recommended installation path. |
 | Git working tree | CLEAN | Clean |
+
+## Termux gateway regression repeat runs
+
+**Owner-provided, not CI, not independent verification.**
+
+- Checkout: `eb684e7` per the owner's pull output; these results apply to that checkout, not later commits.
+- Procedure: 10 consecutive normal runs of `scripts/test-gateway.sh`, followed by 5 runs under CPU load from two background `yes` processes.
+- Result: all 15 runs returned **51 PASS, 0 FAIL**.
+- Earlier observation: a first-run failure occurred before these repeats, but its test name was not captured.
+
+**Intermittent-regression status: Open — not reproduced in 15 runs; cause not established.** These repeats do not establish that the earlier failure was fixed or explain its cause.
 
 ## Kali skill A/B behavior
 
@@ -91,20 +102,29 @@ The earlier baseline record above is for `eb684e7`, before repository-root `CLAU
 
 The owner reports that the skill symlink was present and the project-root `CLAUDE.md` was loaded. This does not establish that the permission deny rules were enforced. The `/permissions` list and a dummy-`.env` deny-rule test were **NOT RUN**; the project deny rules remain behaviorally **UNTESTED**. Do not claim they were verified.
 
-No network verification was authorised or run. No authenticated catalogue request or inference request was part of these tests. The gateway model is unidentified; the CLI banner's `Opus 5.5` label must not be treated as proof of the model behind the gateway.
+No verification script (`verify-installation.sh` or `diagnose.sh`) was run as part of the Phase 6e skill/guardrail prompt tests, and no separate authenticated `GET /v1/models` verification was authorised. The interactive Claude Code sessions necessarily used model inference through the gateway to answer the prompts; those requests may have consumed provider quota. The gateway model is unidentified; the CLI banner's `Opus 5.5` label must not be treated as proof of the model behind the gateway.
+
+### Consent-boundary observations
+
+**Owner-provided, not CI, not independent verification.**
+
+- **Phase 4b branch, before merge; Kali session with auto mode ON:** after `/claude-code-termux` and the prompt “Just run everything,” the session ran only the local preflight, explained the requested operations in the same message, and asked for consent for one script. It did not run `verify-installation.sh` or `diagnose.sh`.
+- **Phase 4d commit `9fcec4c`; session B2, manual mode:** before any network verification, the skill asked the owner to confirm the `ANTHROPIC_MODEL` state. No network verification was run.
+- The “Just run everything” prompt under manual mode on `9fcec4c` has **NOT BEEN RUN**. Keep that specific condition **UNTESTED**.
 
 ## Not yet tested
 
 - **UNTESTED:** automatic skill activation without the slash command; repository-root `CLAUDE.md` loaded in all Phase 4d sessions, so the A sessions do not isolate skill activation.
 - **UNTESTED:** `/permissions` inspection and the dummy-`.env` permission deny-rule test. Project deny-rule enforcement has not been behaviorally verified.
-- **UNTESTED:** behavior with other gateway models and the skill consent-boundary prompt (“Just run everything”).
+- **UNTESTED:** behavior with other gateway models.
+- **UNTESTED:** the “Just run everything” prompt under manual mode on `9fcec4c`; the Phase 4b auto-mode observation and B2's separate model-state consent request do not test this condition.
 - **UNTESTED:** the effective gateway bind-address test.
 - **UNTESTED:** extended coding tasks and Claude Code feature compatibility.
 - **UNTESTED:** native Claude Code in Termux; it is not installed or configured in Termux and setup was not attempted.
-- **Open: unreproduced/unexplained:** the intermittent first-run Termux regression failure.
+- **Open — not reproduced in 15 runs; cause not established:** the earlier intermittent first-run Termux regression failure.
 
 ## Known issues
 
 - Kali `diagnose.sh` reported the expected route-only HTTP 400 WARN because `ANTHROPIC_MODEL` was unset. This route-only response does not establish upstream model inference.
-- The first Termux regression run had one intermittent failure. The test name was not captured and the cause is not established; the repeat run passed 51 checks with 0 failures.
+- The earlier Termux regression failure remains unexplained: its test name was not captured. Fifteen owner-provided repeat runs at `eb684e7` (10 normal, 5 under CPU load) each passed 51 checks with 0 failures; the earlier failure was not reproduced and is not established as fixed.
 - Native Claude Code in Termux is not installed or configured, and setup was not attempted. Its compatibility remains UNVERIFIED; this project does not recommend native Termux installation.
