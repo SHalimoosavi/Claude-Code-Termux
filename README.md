@@ -41,7 +41,7 @@ It does not bundle Claude Code, FreeLLMAPI, provider credentials or model servic
 
 ## Website and troubleshooting guides
 
-This searchable website provides step-by-step troubleshooting guides for documented errors, built from this repository's docs.
+This website provides step-by-step troubleshooting guides for documented errors, built from this repository's docs.
 
 - [Website](https://shalimoosavi.github.io/CLAUDE-TERMUX/)
 - [Troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
@@ -243,7 +243,7 @@ The skill preflight ran in condition B, detected Kali/aarch64, and reported cred
 
 Start with the matching reference; do not delete configuration or reinstall packages as a first response.
 
-- [Searchable troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
+- [Troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
 
 | Problem | First check |
 |---|---|
