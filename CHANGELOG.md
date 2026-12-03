@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
-- Recorded owner-provided Phase 6e skill and guardrail prompt results for Phase 4d commit `9fcec4c`; automatic skill activation and direct permission-deny behavior remain untested.
+- Corrected Phase 6e inference wording and recorded owner-provided Phase 6f consent-boundary observations and 15 Termux gateway repeats at `eb684e7` (51 PASS, 0 FAIL each); the earlier intermittent failure remains unexplained.
 
 - Recorded owner-provided ShellCheck 0.11.0 results and clarified the official Termux/Claude Code platform position.
 
