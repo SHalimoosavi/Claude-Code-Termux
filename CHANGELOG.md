@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
-- Recorded owner-provided Kali skill A/B results; documented explicit skill invocation and clarified that the skill is guidance, not a credential-safety safeguard.
+- Recorded owner-provided Phase 6e skill and guardrail prompt results for Phase 4d commit `9fcec4c`; automatic skill activation and direct permission-deny behavior remain untested.
 
 - Recorded owner-provided ShellCheck 0.11.0 results and clarified the official Termux/Claude Code platform position.
 
