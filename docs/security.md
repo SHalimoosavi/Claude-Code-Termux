@@ -19,7 +19,7 @@ A failure or compromise in one component can affect credentials or source code u
 ## Credentials and environment files
 
 Treat all of the following as secrets:
-- The gateway's unified API token.
+- The gateway key: a revocable gateway credential, not a provider API key.
 - Provider API keys, if any are configured.
 - GitHub authentication credentials.
 - Encryption keys and passwords.
@@ -32,7 +32,7 @@ For persistent shell configuration, prefer a dedicated user-owned file in the Li
 Before adding any file to Git, inspect the staged diff. Keep populated `.env` files and credential files out of the repository. The repository's `.gitignore` is a safety net, not a substitute for reviewing staged files.
 
 If a credential is exposed:
-1. Revoke or rotate it at the service that issued it.
+1. Revoke or rotate it at the service that issued it. For the gateway key, rotate it in the gateway dashboard.
 2. Update the local configuration with the replacement.
 3. Check repository history and logs for accidental exposure.
 4. Do not assume deleting the visible file invalidates a leaked credential.
@@ -45,17 +45,17 @@ The committed [`.claude/settings.json`](../.claude/settings.json) contains share
 
 ### Known bypasses of the deny rules
 
-The current rules do not comprehensively cover alternate ways to inspect or transform process and file data. The reviewer's examples are useful reminders of the limits, not proof that each form was tested against this repository's current configuration:
+The targeted deny patterns cover selected command spellings that mention the credential variable or name credential-related files. They are friction against common accidental disclosures, not comprehensive controls. Important limitations include:
 
-- `tail`, `sed`, and `awk` can read or transform file contents.
-- `python -c` can read files or inspect the process environment.
-- `base64` can encode data obtained through another command or file read.
-- `export -p` and `declare -p` can display shell variable state.
-- Reading `/proc/self/environ` can expose the current process environment where the platform permits it.
+- File and text utilities such as `tail`, `sed`, `awk`, `cut`, `tr`, `base64`, `xxd`, `od`, and `strings` can inspect or transform file contents. Narrow patterns name credential-file indicators; they do not deny these utilities generally.
+- `python -c` and `node -e` can read files or inspect process environment values from code. Only one-liners whose command text contains the targeted token name or `environ` marker are matched by the corresponding narrow patterns.
+- `export -p`, `declare -p`, and `compgen -v` can enumerate shell variable names or values.
+- Reading `/proc/self/environ` can expose the current process environment where the platform permits it. A path-specific Read rule and command-text Bash patterns are present, but they do not constrain arbitrary subprocesses.
+- A command can use an alternate executable path, a shell such as `sh -c`, an encoded or constructed command, or another process that reads files indirectly. A Bash pattern does not cover every equivalent invocation.
 
-Any command the agent runs executes with the permissions of that process and can read its process environment, subject to operating-system and sandbox restrictions. A pattern-based Bash deny rule matches command text, not every possible way of invoking the same program; wrappers, alternate executable paths, shell constructs and other tools can change what is matched. The official Claude Code documentation explicitly demonstrates commands that a seemingly relevant Bash rule does not match: [What a Bash rule doesn't match](https://code.claude.com/docs/en/permissions#what-a-bash-rule-doesnt-match).
+Any command the agent runs inherits Claude Code's environment and runs with that process's operating-system permissions. A pattern-based Bash deny rule matches the command text Claude writes, not every possible way of invoking the same program. The official Claude Code documentation states: “It doesn’t match the same program invoked in a different form.” Its examples show that `Bash(curl *)` does not match `/usr/bin/curl ...` or `sh -c 'curl ...'`. See [What a Bash rule doesn't match](https://code.claude.com/docs/en/permissions#what-a-bash-rule-doesnt-match). **Deny rules are defence in depth, NOT a security boundary, and do not guarantee credential protection.**
 
-Use Claude Code's default permission prompts. Never approve a command you do not understand. Use a dedicated gateway key that can be rotated independently, and check the gateway's effective bind address before relying on it; that address remains **UNVERIFIED** on the owner's device. Do not rely on deny rules or `CLAUDE.md` alone to protect credentials.
+Use Claude Code's default permission prompts. Never approve a command you do not understand. The gateway key is a revocable gateway credential, not a provider API key; rotate it in the gateway dashboard if exposed. Exposure is more consequential if the gateway is reachable beyond loopback, because a holder may be able to use the gateway remotely and consume its available quota. The effective bind address remains **UNVERIFIED** on the owner's device. Deny rules are defence in depth only and are **NOT a security boundary**; do not claim that they protect credentials.
 
 ### Test the project guardrails
 

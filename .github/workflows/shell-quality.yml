@@ -57,6 +57,14 @@ jobs:
           python3 scripts/lint_assets.py assets
         timeout-minutes: 3
 
+      - name: Claude settings policy check
+        run: python3 scripts/check_settings.py
+        timeout-minutes: 1
+
+      - name: Claude settings policy self-test
+        run: python3 scripts/check_settings.py --self-test
+        timeout-minutes: 1
+
       - name: Confirm runner-provided ShellCheck
         run: shellcheck --version
         timeout-minutes: 1

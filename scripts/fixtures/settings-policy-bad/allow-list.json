@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pwd)"
+    ],
+    "deny": [
+      "Read(.env)"
+    ]
+  }
+}
