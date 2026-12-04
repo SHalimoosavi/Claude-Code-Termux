@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(python *)",
+      "Bash(node *)",
+      "Bash(awk *)",
+      "Bash(sed *)"
+    ]
+  }
+}
