@@ -71,7 +71,8 @@
       "Bash(python -c *ANTHROPIC_AUTH_TOKEN*)",
       "Bash(python -c *environ*)",
       "Bash(node -e *ANTHROPIC_AUTH_TOKEN*)",
-      "Bash(node -e *environ*)"
+      "Bash(node -e *environ*)",
+      "Read(~/.config/freellmapi/claude.env)"
     ]
   }
 }
