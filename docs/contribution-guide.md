@@ -124,7 +124,7 @@ Animated SVGs must include a `prefers-reduced-motion` rule that disables animati
 
 ## Submitting evidence from a new device
 
-Follow [the owner device-validation protocol](device-validation.md) and use its evidence log. Record the device/Android version, Termux source/version, architecture, whether Kali proot is used, relevant tool versions, repository commit, exact check, observed output/status, and exit code.
+Follow [the owner device-validation protocol](device-validation.md) and use its evidence log. For any Claude Code skill or prompt test, use a **fresh clone** and run `ls -a .claude` from the repository root before starting Claude Code. Stray project skills under `.claude/skills/` can change skill loading and test results; record what is present rather than assuming the environment is isolated. See Anthropic's [official skills documentation](https://code.claude.com/docs/en/skills) for project skill locations and loading behaviour. Record the device/Android version, Termux source/version, architecture, whether Kali proot is used, relevant tool versions, repository commit, exact check, observed output/status, and exit code.
 
 Only submit observations you actually made. Mark checks not performed `UNTESTED`; do not infer gateway binding, skill behavior, or rendering results from CI. Before sharing evidence, redact:
 
@@ -149,6 +149,10 @@ A label is removed only when the exact claim it qualifies is supported by releva
 - A claim about another device or platform needs evidence from that device or platform.
 
 Update the documentation and evidence together. Do not remove a label because a test is planned, because a similar test passed elsewhere, or because a command appears correct by inspection.
+
+## GitHub issue forms
+
+Use the repository's [bug report form](../.github/ISSUE_TEMPLATE/bug-report.yml) for reproducible defects and its [device report form](../.github/ISSUE_TEMPLATE/device-report.yml) for owner-collected local-check results. Do not open blank issues; use the appropriate form and redact private details. These forms use GitHub's documented [issue form syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
 
 ## Security reports
 
