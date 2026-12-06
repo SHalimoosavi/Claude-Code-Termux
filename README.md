@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<p align="center">A phone-first guide, verification scripts and Claude Code skill for using Claude Code with a local FreeLLMAPI gateway from Android Termux, with optional Kali NetHunter proot.</p>
+<p align="center">A setup guide, local diagnostics and Claude Code skill for the owner-tested Termux → Kali NetHunter proot → Claude Code → local FreeLLMAPI gateway workflow.</p>
 
 <p align="center">
   <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/actions/workflows/shell-quality.yml"><img src="https://github.com/SHalimoosavi/Claude-Code-Termux/actions/workflows/shell-quality.yml/badge.svg?branch=main" alt="Shell and Python quality workflow"></a>
