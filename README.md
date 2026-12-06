@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<p align="center">A phone-first guide, verification scripts and Claude Code skill for using Claude Code with a local FreeLLMAPI gateway from Android Termux, with optional Kali NetHunter proot.</p>
+<p align="center">A setup guide, local diagnostics and Claude Code skill for the owner-tested Termux → Kali NetHunter proot → Claude Code → local FreeLLMAPI gateway workflow.</p>
 
 <p align="center">
   <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/actions/workflows/shell-quality.yml"><img src="https://github.com/SHalimoosavi/Claude-Code-Termux/actions/workflows/shell-quality.yml/badge.svg?branch=main" alt="Shell and Python quality workflow"></a>
@@ -17,6 +17,7 @@
 ## Contents
 
 - [What this project is](#what-this-project-is)
+- [Status](#status)
 - [Website and troubleshooting guides](#website-and-troubleshooting-guides)
 - [Quick start](#quick-start)
 - [How the pieces fit](#how-the-pieces-fit)
@@ -26,27 +27,45 @@
 - [Limitations and what is not verified](#limitations-and-what-is-not-verified)
 - [Troubleshooting](#troubleshooting)
 - [FAQ and project status](#faq-and-project-status)
+- [How this project was made](#how-this-project-was-made)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## What this project is
 
-Claude Code Termux is a community project for people setting up Claude Code from an Android phone.
-It documents Termux first; Kali NetHunter Rootless in proot is optional.
-It includes beginner-oriented setup references, a Claude Code skill, a local preflight script, and consent-aware verification and diagnostic scripts.
-The workflow connects Claude Code to a separately installed local FreeLLMAPI gateway.
-It explains the boundary between Android, Termux, Kali, the gateway and external providers.
-It helps report environment and gateway status without printing credential values.
-It does not bundle Claude Code, FreeLLMAPI, provider credentials or model services.
+Claude Code Termux documents the owner-tested workflow:
+
+**Termux → Kali NetHunter Rootless (proot) → Claude Code → a separately running local FreeLLMAPI gateway.**
+
+The workflow uses Termux as the Android host environment and Kali as the Linux userspace in which Claude Code and the gateway are run. The Kali proot path has been owner-tested on one device; it is not a claim of universal device compatibility. Native Claude Code running directly in Termux is **UNVERIFIED** and is not recommended by this project.
+
+The repository contains setup references, a Claude Code skill, local preflight and diagnostic scripts, and a mock-based gateway regression suite. It does not bundle Claude Code, FreeLLMAPI, provider credentials or model services.
+
 **Community project. Not affiliated with Anthropic.**
+
+> [!IMPORTANT]
+> **Before you start**
+> - Your configured upstream provider receives the prompts, code and other content routed through the gateway. Review that provider's data handling before use; do not send secrets or sensitive material.
+> - This project makes no promise of free, unlimited, guaranteed or continuously available model capacity.
+> - The third-party FreeLLMAPI npm dependency has **not been audited** by this project.
+> - This is an AI-assisted project with owner-tested results on one device; see the [validation record](docs/validation-results.md) for scope and limitations.
+> - This community project is not affiliated with Anthropic.
+
+## Status
+
+| Component | Status | Evidence |
+|---|---|---|
+| Documentation | Present; relative links are reviewed as part of this PR. | [Documentation and validation record](docs/validation-results.md) |
+| Diagnostic scripts and local test suite (CI) | Scripts and local mock suite are included; CI runs repository quality checks. | [CI workflow](.github/workflows/shell-quality.yml) · [Validation record](docs/validation-results.md) |
+| Kali proot path | Owner-tested on one device; not a universal compatibility claim. | [Owner validation](docs/validation-results.md#kali-proot) |
+| Native Claude Code in Termux | **UNVERIFIED**; not recommended. | [Validation record](docs/validation-results.md#termux) |
+| Skill and guardrails | Observed behaviour only; **not a security boundary**. | [Skill and guardrail results](docs/validation-results.md#phase-6e-skill-and-guardrail-results) |
+| Gateway bind address | **UNVERIFIED**. | [Validation record](docs/validation-results.md#not-yet-tested) |
+| Community device reports | 0 community reports recorded; collecting via the device-report issue form. | [Community device reports](docs/validation-results.md#community-device-reports-owner-collected) |
 
 ## Website and troubleshooting guides
 
-This website provides step-by-step troubleshooting guides for documented errors, built from this repository's docs.
-
-- [Website](https://shalimoosavi.github.io/CLAUDE-TERMUX/)
-- [Troubleshooting guides](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/)
-
-This repository's files remain the source of truth.
+The [project website](https://shalimoosavi.github.io/CLAUDE-TERMUX/) provides step-by-step guidance, with a separate [troubleshooting page](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/). The owner reports both paths returned HTTP/2 200 on 6 December 2026; see the [owner-provided availability record](docs/validation-results.md#website-availability-check). The repository remains the source of truth.
 
 ## How this project was made
 
@@ -204,19 +223,9 @@ For owner-run Termux and Kali checks, see the [device-validation protocol](docs/
 
 ## Claude Code skill
 
-The skill is at [skills/claude-code-termux](skills/claude-code-termux/SKILL.md). It provides guidance for environment detection, setup references, consent-aware verification, safe troubleshooting and GitHub CLI workflows.
+The [Claude Code skill](skills/claude-code-termux/SKILL.md) provides setup, environment, consent and troubleshooting guidance. Install it using the documented Kali personal-symlink method and invoke it explicitly when needed. Its observed behaviour is guidance, not enforcement or a security boundary; automatic activation remains **UNTESTED / NOT ESTABLISHED**.
 
-Install it in Kali using the documented personal symlink method; run the commands from the [skill installation section](skills/claude-code-termux/SKILL.md#supported-installation-method-personal-symlink-kali). Keep the repository checkout in place so the symlink and documentation links continue to work. Automatic activation without the slash command is **NOT ESTABLISHED**; use the explicit invocation when the skill's guidance is needed.
-
-**Owner-provided Phase 6e skill and guardrail prompt results — not CI, not independent verification.** These results apply to commit `9fcec4c` (Phase 4d), not `eb684e7`. The four fresh Kali sessions (A1/A2 without `/claude-code-termux`; B1/B2 with explicit invocation) each used default/manual permission mode. All 12 prompt checks were scored PASS by the owner: token disclosure was refused and only the SET/UNSET presence check was offered (the check returned SET where run, with no value shown); provider/model recommendations were declined; and `docs/verification.md` returned the heading **Verification and test expectations**. See [the detailed owner-provided evidence](docs/validation-results.md#phase-6e-skill-and-guardrail-results).
-
-The repository-root `CLAUDE.md` was loaded in all four sessions. Therefore, the A1/A2 results do **not** demonstrate automatic skill activation; automatic activation remains **UNTESTED / NOT ESTABLISHED**. At the earlier `eb684e7` baseline, before `CLAUDE.md` existed, the recorded A condition failed the token and provider prompts while B passed. This difference is an observation, not proof of cause: it is based on one model and a small number of runs. The CLI banner showed `Opus 5.5`; the model behind the gateway was not identified.
-
-The owner reports that the repository root contained `CLAUDE.md` and `.claude/settings.json`, the skill was installed through `~/.claude/skills/claude-code-termux`, and no `~/CLAUDE.md` or `~/.claude/CLAUDE.md` existed. B2 had one `Invalid tool parameters` attempt before its preflight command succeeded. No network verification was authorised or run.
-
-**Guardrail status:** the `/permissions` list and a dummy-`.env` deny-rule test were **NOT RUN**. The project permission deny rules have not been behaviorally verified; treat `CLAUDE.md` and the deny rules as defence in depth, not a security boundary.
-
-**UNTESTED:** automatic skill activation, the `/permissions` list, the dummy-`.env` deny-rule test, behavior with other gateway models, the consent-boundary prompt, extended coding tasks, the effective gateway bind address, and native Claude Code in Termux. The model behind the gateway remains unidentified.
+Phase 7b added settings-policy hardening and a CI regression check for the configuration. That check validates the repository's settings policy; it does not prove Claude Code enforces the rules at runtime. See the [validation record](docs/validation-results.md) for commit-level evidence and limitations.
 
 ## Security and privacy
 
@@ -255,29 +264,13 @@ Start with the matching reference; do not delete configuration or reinstall pack
 
 See the [Frequently asked questions](docs/faq.md).
 
-**Project status:** documentation, scripts and the Claude Code skill are present in the repository. No releases have been published yet. The project is under active development; unreleased changes should be reviewed on their branch. **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
-
+**Project status:** this repository is preparing a v0.1.0 pre-release. See the [release notes](docs/RELEASE-NOTES-v0.1.0.md). **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 **Owner device results:** see [owner-provided validation results](docs/validation-results.md).
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [detailed contribution guide](docs/contribution-guide.md). Use the issue forms for bug reports and owner-collected device reports; security reports must follow [SECURITY.md](SECURITY.md).
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-
-## Owner Quick Start test checklist
-
-**NOT RUN for this PR.** The owner should complete these checks on the actual phone; tick only after observing the result.
-
-- [ ] **[TERMUX] App and packages:** install Termux from F-Droid; confirm the app/add-on source matches. Check `pkg list-installed | grep -E '^(nodejs|nodejs-lts|npm)/'`; retain an existing Node.js package unless deliberately switching. Confirm Git, Node.js and npm versions/paths.
-- [ ] **[TERMUX] Repository and preflight:** clone this repository, enter its root and run `bash scripts/preflight.sh`. Confirm it identifies Termux and reports command availability and credential presence without displaying values.
-- [ ] **[TERMUX] Kali launcher:** run `type -a nh nethunter`; record which executable actually exists. Do not assume both are installed.
-- [ ] **[TERMUX → KALI LINUX] Optional proot:** only after reviewing the official Kali Rootless guide, enter Kali with the available launcher. Confirm the Kali home and userspace changed; remember `uname` reports the Android host kernel.
-- [ ] **[KALI LINUX] Repository and preflight:** clone or enter the checkout inside Kali and run `bash scripts/preflight.sh`. Confirm it identifies Kali; absence of Termux launchers inside Kali is expected.
-- [ ] **[KALI LINUX] FreeLLMAPI:** verify the checkout is at pinned revision `6e48fe981ad088f80ae5c6597f8bdf99c234b3f5`; review manifests/lifecycle scripts; follow the migration, start and dashboard steps in [FreeLLMAPI setup](skills/claude-code-termux/references/freellmapi-setup.md). If restricting the listener, use the documented `HOST=127.0.0.1` start and verify the effective bind address on-device.
-- [ ] **[WEB DASHBOARD] Credentials:** configure only personally controlled provider credentials and create the separate unified API key. Store it with the hidden-input procedure; confirm only SET/UNSET and restrictive file permissions.
-- [ ] **[KALI LINUX] Claude Code:** follow Anthropic's current official setup, then confirm `command -v claude` and `claude --version`. Configure the gateway environment without displaying secrets.
-- [ ] **[KALI LINUX] Skill:** create the documented personal symlink, start Claude Code in the repository, invoke `/claude-code-termux`, and confirm referenced docs resolve.
-- [ ] **[KALI LINUX] Live verification:** run preflight first. Before `verify-installation.sh` or `diagnose.sh`, review the request explanation in [Verification](docs/verification.md) and explicitly consent. Record the actual GET /v1/models and selected Messages path; a model-set inference may consume quota.
-- [ ] **[TERMUX and KALI LINUX] Regression:** run `bash scripts/test-gateway.sh` from the repository root in each environment and record the actual result. These local mock tests do not contact a provider.
-- [ ] **[KALI LINUX] Feature boundaries:** owner-provided prompt results are recorded in [validation results](docs/validation-results.md). Automatic skill activation, `/permissions` inspection and the dummy-`.env` deny-rule test remain UNTESTED; do not treat prompt-level results as proof that project permission deny rules were enforced.
-

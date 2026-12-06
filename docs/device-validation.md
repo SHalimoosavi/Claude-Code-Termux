@@ -4,6 +4,8 @@
 
 **Execution status while this document is authored: NOT RUN.** The maintainer/assistant cannot execute commands on the owner's phone. This is a procedure and evidence template, not a report of successful tests. Record only real outputs. Mark every test not actually performed **UNTESTED**.
 
+For Claude Code skill or prompt tests, start from a **fresh clone** of the repository. Before launching Claude Code, run `ls -a .claude` from the repository root and record what is present. Stray project skills under `.claude/skills/` can change which skill Claude Code loads and therefore change test results; do not assume a test is isolated if extra project skills are present. See Anthropic's [official skills documentation](https://code.claude.com/docs/en/skills) for project skill locations and loading behaviour.
+
 Run Termux and Kali sections in their respective environments. Keep the repository checkout in place. Read [verification and test expectations](verification.md) and the [FreeLLMAPI setup reference](../skills/claude-code-termux/references/freellmapi-setup.md) before live or bind-address checks.
 
 <details open>

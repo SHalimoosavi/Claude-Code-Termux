@@ -13,7 +13,7 @@ Please keep changes relevant to this repository's documented scope.
 
 ## Report a bug
 
-Open a GitHub issue with:
+Use the repository's [bug report issue form](.github/ISSUE_TEMPLATE/bug-report.yml). For device observations, use the [device report issue form](.github/ISSUE_TEMPLATE/device-report.yml). These are GitHub issue forms using the [documented YAML syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms); blank issues are disabled. The forms request:
 
 - The environment: Android/device details where relevant, Termux or Kali, and architecture.
 - Relevant tool versions (for example Bash, Python, Git, curl, Node.js, and Claude Code).
@@ -36,6 +36,8 @@ Before requesting review:
 - [ ] Back factual claims with reproducible evidence, or mark them `UNVERIFIED` / `UNTESTED`.
 - [ ] Never fabricate test results, device observations, screenshots, or CI status.
 - [ ] Review the complete diff and confirm every relative documentation link resolves.
+
+For Claude Code skill or prompt tests, use a fresh clone and run `ls -a .claude` from the repository root before launching Claude Code. Stray project skills under `.claude/skills/` can change skill loading and test results; see Anthropic's [official skills documentation](https://code.claude.com/docs/en/skills).
 
 See the [contribution guide](docs/contribution-guide.md) for repository conventions, local checks, asset rules, and evidence requirements.
 
