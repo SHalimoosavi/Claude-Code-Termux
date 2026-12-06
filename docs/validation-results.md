@@ -128,3 +128,13 @@ No verification script (`verify-installation.sh` or `diagnose.sh`) was run as pa
 - Kali `diagnose.sh` reported the expected route-only HTTP 400 WARN because `ANTHROPIC_MODEL` was unset. This route-only response does not establish upstream model inference.
 - The earlier Termux regression failure remains unexplained: its test name was not captured. Fifteen owner-provided repeat runs at `eb684e7` (10 normal, 5 under CPU load) each passed 51 checks with 0 failures; the earlier failure was not reproduced and is not established as fixed.
 - Native Claude Code in Termux is not installed or configured, and setup was not attempted. Its compatibility remains UNVERIFIED; this project does not recommend native Termux installation.
+
+
+## Website availability check
+
+**Owner-provided check, not CI, not independent verification.** On 6 December 2026, the owner reports that both published website paths returned HTTP/2 200 when checked with `curl -I`:
+
+- [Project website](https://shalimoosavi.github.io/CLAUDE-TERMUX/) — HTTP/2 200
+- [Troubleshooting page](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/) — HTTP/2 200
+
+The exact curl response headers were not supplied. This records the reported availability check only; it does not change any UNTESTED or UNVERIFIED status above.
