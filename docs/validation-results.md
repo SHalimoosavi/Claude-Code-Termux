@@ -138,3 +138,7 @@ No verification script (`verify-installation.sh` or `diagnose.sh`) was run as pa
 - [Troubleshooting page](https://shalimoosavi.github.io/CLAUDE-TERMUX/troubleshooting/) — HTTP/2 200
 
 The exact curl response headers were not supplied. This records the reported availability check only; it does not change any UNTESTED or UNVERIFIED status above.
+
+## Community device reports (owner-collected)
+
+**0 community reports recorded; collecting via the device-report issue form.** No device rows were supplied for this release-readiness update.
