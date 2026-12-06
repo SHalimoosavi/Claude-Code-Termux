@@ -37,7 +37,7 @@ The validation record retains these statuses; this pre-release does not change t
 - **UNTESTED / NOT ESTABLISHED:** automatic skill activation without explicit invocation.
 - **UNTESTED:** inspection of the `/permissions` list and the dummy-`.env` deny-rule test; runtime enforcement of project deny rules is not behaviorally verified.
 - **UNTESTED:** behavior with other gateway models.
-- **UNTESTED:** the “Just run everything” prompt under manual mode on commit `9fcec4c`.
+- **UNTESTED:** the “Just run everything” prompt under manual mode on commit `9fcec4c`; the separate consent-boundary prompt condition remains untested.
 - **UNTESTED:** effective gateway bind-address test.
 - **UNTESTED:** extended coding tasks and Claude Code feature compatibility.
 - **UNTESTED:** native Claude Code in Termux; setup was not attempted. Native Termux compatibility remains **UNVERIFIED** and is not recommended by this project.
