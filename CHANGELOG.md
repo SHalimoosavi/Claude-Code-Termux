@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+- Release preparation: drafted v0.1.0 pre-release documentation, issue forms and support-policy updates; no release or tag created.
+
 - Recorded the owner-reported HTTP/2 200 availability check for the project website and troubleshooting page; no UNTESTED or UNVERIFIED validation status was changed.
 
 - Added targeted Claude Code credential-disclosure deny patterns and a standard-library settings-policy regression check with negative fixtures; clarified gateway-key and deny-rule limitations.
