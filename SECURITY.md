@@ -22,7 +22,8 @@ Do not test against infrastructure or accounts that you do not own or have permi
 
 ## Supported versions
 
-No released version is currently designated as supported. The project is under development. Treat unreleased branches and instructions as experimental until reviewed and published by the owner.
+- `v0.1.0` pre-release — supported for issue intake and security reports during pre-release evaluation; experimental and not a stable release.
+- `main` — supported development branch for current repository content.
 
 ## Secret-handling expectations
 
